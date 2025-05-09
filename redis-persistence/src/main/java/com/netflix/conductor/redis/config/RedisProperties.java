@@ -12,18 +12,17 @@
  */
 package com.netflix.conductor.redis.config;
 
-import java.time.Duration;
-import java.time.temporal.ChronoUnit;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.convert.DurationUnit;
-
 import com.netflix.conductor.core.config.ConductorProperties;
 import com.netflix.conductor.redis.dynoqueue.RedisQueuesShardingStrategyProvider;
 import com.netflix.dyno.connectionpool.RetryPolicy.RetryPolicyFactory;
 import com.netflix.dyno.connectionpool.impl.RetryNTimes;
 import com.netflix.dyno.connectionpool.impl.RunOnce;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.convert.DurationUnit;
+
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 
 @ConfigurationProperties("conductor.redis")
 public class RedisProperties {
@@ -69,7 +68,7 @@ public class RedisProperties {
      * The maximum number of connections that can be managed by the connection pool on a given
      * instance
      */
-    private int maxConnectionsPerHost = 10;
+    private int maxConnectionsPerHost = 20;
 
     /**
      * The maximum amount of time to wait for a connection to become available from the connection

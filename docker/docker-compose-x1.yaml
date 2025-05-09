@@ -1,0 +1,103 @@
+version: '3.4'
+
+services:
+  conductor-redis-internal:
+    image: redis:latest
+    container_name: conductor-redis-server-int
+    networks:
+      - internal
+    ports:
+      - "6379:6379"
+    volumes:
+      - ../server/config/redis.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  conductor-elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.11
+    container_name: conductor-elasticsearch
+    environment:
+      - ES_JAVA_OPTS=-Xms4g -Xmx8g
+      - xpack.security.enabled=false
+      - discovery.type=single-node
+    volumes:
+      - esdata-conductor:/usr/share/elasticsearch/data
+    networks:
+      - internal
+    ports:
+      - "9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9300/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "1k"
+        max-file: "3"
+
+  conductor-server:
+    build:
+      context: ../
+      dockerfile: docker/backend/Dockerfile
+    container_name: conductor-server
+    environment:
+      - JAVA_OPTS=-Dpolyglot.engine.WarnInterpreterOnly=false -Xmx30g
+      - CONFIG_PROP=config-redis.properties
+    deploy:
+      resources:
+        limits:
+          memory: 32g
+          cpus: '8.0'
+        reservations:
+          memory: 24g
+    ports:
+      - "8080:8080"
+    networks:
+      - internal
+    links:
+      - conductor-elasticsearch:es
+      - conductor-redis-internal:rs
+    depends_on:
+      - conductor-elasticsearch
+      - conductor-redis-internal
+    healthcheck:
+      test: ["CMD", "curl", "-I", "-XGET", "http://localhost:8080/health"]
+      interval: 60s
+      timeout: 30s
+      retries: 12
+    logging:
+      driver: json-file
+      options:
+        max-size: "1k"
+        max-file: "3"
+
+  conductor-ui:
+    image: conductor:ui
+    container_name: conductor-ui
+    build:
+      context: ../
+      dockerfile: docker/ui/Dockerfile
+      args:
+        YARN_OPTS: ${YARN_OPTS}
+    ports:
+      - "5000:5000"
+    networks:
+      - internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "1k"
+        max-file: "3"
+
+volumes:
+  esdata-conductor:
+    driver: local
+
+networks:
+  internal:

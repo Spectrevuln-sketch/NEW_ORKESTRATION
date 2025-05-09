@@ -15,6 +15,7 @@ package com.netflix.conductor.redislock.config;
 import java.util.Arrays;
 
 import org.redisson.Redisson;
+import org.redisson.api.RedissonClient;
 import org.redisson.config.Config;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,6 +27,7 @@ import org.springframework.context.annotation.Configuration;
 import com.netflix.conductor.core.sync.Lock;
 import com.netflix.conductor.redislock.config.RedisLockProperties.REDIS_SERVER_TYPE;
 import com.netflix.conductor.redislock.lock.RedisLock;
+import org.springframework.context.annotation.Primary;
 
 @Configuration
 @EnableConfigurationProperties(RedisLockProperties.class)
@@ -35,6 +37,7 @@ public class RedisLockConfiguration {
     private static final Logger LOGGER = LoggerFactory.getLogger(RedisLockConfiguration.class);
 
     @Bean
+//    @Primary
     public Redisson getRedisson(RedisLockProperties properties) {
         RedisLockProperties.REDIS_SERVER_TYPE redisServerType;
         try {
@@ -106,4 +109,13 @@ public class RedisLockConfiguration {
     public Lock provideLock(Redisson redisson, RedisLockProperties properties) {
         return new RedisLock(redisson, properties);
     }
+
+//    @Bean(destroyMethod = "shutdown")
+//    public RedissonClient redissonClient() {
+//        Config config = new Config();
+//        config.useSingleServer()
+//                .setAddress("redis://localhost:6379");  // Update as needed
+//        return Redisson.create(config);
+//    }
+
 }

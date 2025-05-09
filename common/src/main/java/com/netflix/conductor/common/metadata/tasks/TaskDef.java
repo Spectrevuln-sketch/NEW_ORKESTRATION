@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.netflix.conductor.annotations.protogen.ProtoEnum;
 import com.netflix.conductor.annotations.protogen.ProtoField;
 import com.netflix.conductor.annotations.protogen.ProtoMessage;
@@ -34,6 +35,7 @@ import jakarta.validation.constraints.NotNull;
 @ProtoMessage
 @TaskTimeoutConstraint
 @Valid
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class TaskDef extends Auditable {
 
     @ProtoEnum
