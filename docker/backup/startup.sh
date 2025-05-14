@@ -1,40 +1,29 @@
 #!/bin/sh
-#
-#  Copyright 2023 Conductor authors
-#  <p>
-#  Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
-#  the License. You may obtain a copy of the License at
-#  <p>
-#  http://www.apache.org/licenses/LICENSE-2.0
-#  <p>
-#  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on
-#  an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the
-#  specific language governing permissions and limitations under the License.
-#
 
-# startup.sh - startup script for the server docker image
+# ---------------------------------------------------------------------------------------------------
+# Conductor Server Startup Script
+# ---------------------------------------------------------------------------------------------------
+# License: Apache 2.0 (2023)
+# ---------------------------------------------------------------------------------------------------
 
-echo "Starting Conductor server"
+set -e  # Exit immediately if a command exits with a non-zero status
 
-echo "Running Nginx in background"
-# Start nginx as daemon
+echo "[INFO] Starting Conductor server..."
+
+# Start NGINX in the background
+echo "[INFO] Launching NGINX..."
 nginx
 
-# Start the server
-cd /app/libs
-echo "Property file: $CONFIG_PROP"
-echo $CONFIG_PROP
-export config_file=
+# Define working directory
+cd /app/libs || exit 1
 
-if [ -z "$CONFIG_PROP" ];
-  then
-    echo "Using default configuration file";
-    export config_file=/app/config/config.properties
-  else
-    echo "Using '$CONFIG_PROP'";
-    export config_file=/app/config/$CONFIG_PROP
-fi
+# Determine config file path
+CONFIG_PATH="/app/config/${CONFIG_PROP:-config.properties}"
+echo "[INFO] Using config file: $CONFIG_PATH"
 
-echo "Using java options config: $JAVA_OPTS"
+# Display JAVA options
+echo "[INFO] Using JAVA_OPTS: $JAVA_OPTS"
 
-java ${JAVA_OPTS} -jar -DCONDUCTOR_CONFIG_FILE=$config_file conductor-server.jar 2>&1 | tee -a /app/logs/server.log
+# Start the Conductor server
+exec java $JAVA_OPTS -DCONDUCTOR_CONFIG_FILE="$CONFIG_PATH" -jar conductor-server.jar \
+  2>&1 | tee -a /app/logs/server.log

@@ -1,61 +1,86 @@
-version: '3.4'
+version: '3.8'
 
 services:
+
   conductor-redis-internal:
     image: redis:latest
-    container_name: conductor-redis-server-int
-    networks:
-      - internal
+    deploy:
+      replicas: 1  # Do not scale Redis unless using Redis Sentinel or Cluster
+      resources:
+        limits:
+          memory: 16g
+        reservations:
+          memory: 8g
     ports:
       - "6379:6379"
     volumes:
+      - redis-data:/data
       - ../server/config/redis.conf:/usr/local/etc/redis/redis.conf
-    command: redis-server --appendonly yes
+    command: redis-server /usr/local/etc/redis/redis.conf --appendonly yes --appendfsync everysec
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "10"
 
   conductor-elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.17.11
-    container_name: conductor-elasticsearch
     environment:
       - ES_JAVA_OPTS=-Xms4g -Xmx8g
       - xpack.security.enabled=false
       - discovery.type=single-node
-    volumes:
-      - esdata-conductor:/usr/share/elasticsearch/data
-    networks:
-      - internal
+      - bootstrap.memory_lock=true
+    deploy:
+      replicas: 1  # Do not scale without an Elasticsearch cluster
+      resources:
+        limits:
+          memory: 16g
+        reservations:
+          memory: 8g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
     ports:
       - "9200:9200"
+    volumes:
+      - esdata-conductor:/usr/share/elasticsearch/data
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:9300/_cluster/health || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - internal
     logging:
       driver: json-file
       options:
-        max-size: "1k"
-        max-file: "3"
+        max-size: "50m"
+        max-file: "10"
 
   conductor-server:
     build:
       context: ../
       dockerfile: docker/backend/Dockerfile
-    container_name: conductor-server
     environment:
-      - JAVA_OPTS=-Dpolyglot.engine.WarnInterpreterOnly=false -Xmx30g
+      - JAVA_OPTS=-Dpolyglot.engine.WarnInterpreterOnly=false
       - CONFIG_PROP=config-redis.properties
     deploy:
+      replicas: 1  # Scalable
       resources:
         limits:
-          memory: 32g
-          cpus: '8.0'
+          memory: 8g
+          cpus: 4.0
         reservations:
-          memory: 24g
+          memory: 4g
+          cpus: 2.0
     ports:
       - "8080:8080"
     networks:
@@ -74,30 +99,40 @@ services:
     logging:
       driver: json-file
       options:
-        max-size: "1k"
-        max-file: "3"
+        max-size: "50m"
+        max-file: "10"
 
   conductor-ui:
     image: conductor:ui
-    container_name: conductor-ui
     build:
       context: ../
       dockerfile: docker/ui/Dockerfile
       args:
         YARN_OPTS: ${YARN_OPTS}
+    deploy:
+      replicas: 1  # Scalable UI
+      resources:
+        limits:
+          memory: 2g
+        reservations:
+          memory: 1g
     ports:
-      - "5000:5000"
+      - "5000:80"
+#      - "8080:8080"
     networks:
       - internal
     logging:
       driver: json-file
       options:
-        max-size: "1k"
-        max-file: "3"
+        max-size: "50m"
+        max-file: "10"
 
 volumes:
   esdata-conductor:
     driver: local
+  redis-data:
+    driver: local
 
 networks:
   internal:
+    driver: bridge

@@ -1,83 +1,47 @@
-#
-# conductor:server - Build Conductor Server
-#
-# ===========================================================================================================
-# 0. Builder stage 1
-# ===========================================================================================================
+# -------------------------------------------------------------------------------------------------------
+# Stage 1: Build the Conductor Server using a full JDK
+# -------------------------------------------------------------------------------------------------------
 FROM openjdk:17-bullseye AS builder
-
 LABEL maintainer="Orkes OSS <oss@orkes.io>"
 
-# Copy the project directly onto the image
-COPY . /conductor
+# Set working directory
 WORKDIR /conductor
 
-# Build the server on run
-#RUN ./gradlew --status
-RUN ./gradlew --stop
-RUN ./gradlew --status
-RUN ./gradlew spotlessApply
-RUN ./gradlew build -x test
-#RUN ./gradlew build -x :conductor-cassandra-persistence:test
-WORKDIR /server/build/libs
-RUN ls -ltr
+# Copy only what's necessary for Gradle build (optional: split COPYs for caching)
+COPY . .
 
+# Stop any existing Gradle daemons, apply formatting, and build the project
+RUN ./gradlew --stop && \
+    ./gradlew spotlessApply && \
+    ./gradlew build -x test
 
-#
-# conductor:server - Build Conductor UI
-#
-# ===========================================================================================================
-# 1. Builder stage 2
-# ===========================================================================================================
-#FROM alpine:3.20 AS ui-builder
-#ARG YARN_OPTS
-#
-#LABEL maintainer="Orkes OSS <oss@orkes.io>"
-#
-## Install dependencies
-#RUN apk add --update nodejs npm yarn
-#
-#COPY . /conductor
-#WORKDIR /conductor/ui
-#
-## Include monaco sources into bundle (instead of using CDN)
-#ENV REACT_APP_MONACO_EDITOR_USING_CDN=false
-#ENV REACT_APP_ENABLE_ERRORS_INSPECTOR=true
-#RUN yarn ${YARN_OPTS} install && cp -r node_modules/monaco-editor public/ && yarn ${YARN_OPTS} build
-#RUN ls -ltr
-#RUN echo "Done building UI"
-
-
-# ===========================================================================================================
-# 2. Bin stage
-# ===========================================================================================================
-FROM alpine:3.19
-
+# -------------------------------------------------------------------------------------------------------
+# Stage 2: Final runtime image with minimal footprint
+# -------------------------------------------------------------------------------------------------------
+FROM eclipse-temurin:17-alpine AS runtime
 LABEL maintainer="Orkes OSS <oss@orkes.io>"
 
-RUN apk add openjdk17
-RUN apk add nginx
-RUN apk add curl
+# Install only what is required
+RUN apk add --no-cache curl nginx
 
-# Make app folders
+# Create application structure
 RUN mkdir -p /app/config /app/logs /app/libs
 
-# Copy the compiled output to new image
+# Copy runtime artifacts
 COPY docker/server/bin /app
 COPY docker/server/config /app/config
 COPY --from=builder /conductor/server/build/libs/*boot*.jar /app/libs/conductor-server.jar
 
-# Copy compiled UI assets to nginx www directory
-#WORKDIR /usr/share/nginx/html
-#RUN rm -rf ./*
-#COPY --from=ui-builder /conductor/ui/build .
-#COPY --from=ui-builder /conductor/docker/server/nginx/nginx.conf /etc/nginx/http.d/default.conf
-
-# Copy the files for the server into the app folders
+# Ensure startup script is executable
 RUN chmod +x /app/startup.sh
 
-HEALTHCHECK --interval=60s --timeout=30s --retries=10 CMD curl -I -XGET http://localhost:8080/health || exit 1
+# Set health check endpoint
+HEALTHCHECK --interval=60s --timeout=30s --retries=5 \
+  CMD curl -f http://localhost:8080/health || exit 1
 
-CMD [ "/app/startup.sh" ]
-ENTRYPOINT [ "/bin/sh"]
+# Set working directory (optional)
+WORKDIR /app
 
+# Default startup
+CMD ["/app/startup.sh"]
+ENTRYPOINT ["/bin/sh"]

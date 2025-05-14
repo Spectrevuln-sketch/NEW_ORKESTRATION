@@ -2,6 +2,14 @@
 
 # Backend 
 server/build/libs
+.gradle
+build
+out
+*.log
+*.tmp
+*.iml
+.idea
+.git
 
 # UI
 **/node_modules
