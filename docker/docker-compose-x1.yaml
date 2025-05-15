@@ -121,6 +121,8 @@ services:
 #      - "8080:8080"
     networks:
       - internal
+    links:
+      - conductor-server:cs
     logging:
       driver: json-file
       options:
