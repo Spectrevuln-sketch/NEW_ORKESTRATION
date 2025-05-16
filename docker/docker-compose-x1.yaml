@@ -8,9 +8,9 @@ services:
       replicas: 1  # Do not scale Redis unless using Redis Sentinel or Cluster
       resources:
         limits:
-          memory: 16g
+          memory: 3g
         reservations:
-          memory: 8g
+          memory: 2g
     ports:
       - "6379:6379"
     volumes:
@@ -33,7 +33,7 @@ services:
   conductor-elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.17.11
     environment:
-      - ES_JAVA_OPTS=-Xms4g -Xmx8g
+      - ES_JAVA_OPTS=-Xms1g -Xmx2g
       - xpack.security.enabled=false
       - discovery.type=single-node
       - bootstrap.memory_lock=true
@@ -41,9 +41,11 @@ services:
       replicas: 1  # Do not scale without an Elasticsearch cluster
       resources:
         limits:
-          memory: 16g
+          memory: 2g
+          cpus: 1.0
         reservations:
-          memory: 8g
+          memory: 1g
+          cpus: 0.8
     ulimits:
       memlock:
         soft: -1
@@ -76,11 +78,11 @@ services:
       replicas: 1  # Scalable
       resources:
         limits:
-          memory: 8g
-          cpus: 4.0
-        reservations:
-          memory: 4g
+          memory: 2g
           cpus: 2.0
+        reservations:
+          memory: 1g
+          cpus: 1.0
     ports:
       - "8080:8080"
     networks:
@@ -116,13 +118,14 @@ services:
           memory: 2g
         reservations:
           memory: 1g
-    ports:
+    ports: #port 80 is used to recognize as the conductor-ui server see nginx.conf as well & port 5000 is to publish the server and accessible externally
       - "5000:80"
-#      - "8080:8080"
     networks:
       - internal
+    depends_on:
+      - conductor-server
     links:
-      - conductor-server:cs
+      - conductor-server
     logging:
       driver: json-file
       options:
