@@ -1,0 +1,37 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+  REGISTRY: 10.99.20.51:5000
+  SONAR_TOKEN: "sqp_5ef3ec9213cb288059ebc933a953106220f069b4"
+  SONAR_HOST_URL: "http://10.1.50.170:9000"
+
+service_build:
+  stage: build
+  script:
+    - docker login 10.99.20.51:5000 -u ${REGISTRY_USER} -p ${REGISTRY_PASSWORD}
+    - docker build --no-cache -t ${REGISTRY}/newap2t-staging/conductor-opt:staging -f docker/backend/Dockerfile .
+    - docker push ${REGISTRY}/newap2t-staging/conductor-opt:staging
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "staging"'
+  tags:
+    - runner-billing-stg 
+  only:
+    - staging
+
+service_deploy:
+  stage: deploy
+  script:
+    - kubectl replace --force -f kubernetes/conductor-opt.yaml --kubeconfig ~/.kube/billing-stg
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "staging"'
+  tags:
+    - runner-billing-stg
+  only:
+    - staging
