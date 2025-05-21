@@ -19,19 +19,19 @@ service_build:
 #      when: never
 #    - if: '$CI_COMMIT_BRANCH == "staging"'
   tags:
-    - runner-billing-stg 
+    - runner-crm-stg 
   only:
     - staging
 
 service_deploy:
   stage: deploy
   script:
-    - kubectl replace --force -f kubernetes/conductor-opt.yaml --kubeconfig ~/.kube/billing-stg
+    - kubectl replace --force -f kubernetes/conductor-opt.yaml --kubeconfig ~/.kube/module-billing-stg
 #  rules:
 #    - if: '$ROLLBACK == "true"'
 #      when: never
 #    - if: '$CI_COMMIT_BRANCH == "staging"'
   tags:
-    - runner-billing-stg
+    - runner-crm-stg
   only:
     - staging
