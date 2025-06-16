@@ -36,7 +36,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 @Component
 public class WorkflowInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger(WorkflowInitializer.class);
-    @Value("${workflowInitializer:true}")
+    @Value("${workflowInitializer:false}")
     private boolean workflowInitializer;
     @Value("classpath:./prerequisites/workflows.json")
     private Resource workflows;
@@ -56,6 +56,7 @@ public class WorkflowInitializer {
     @EventListener(ApplicationReadyEvent.class)
     public void setupWorkflowInitializer() {
         try {
+            LOGGER.info("Auto load Workflow & Task Definitions: {}", workflowInitializer);
             if (workflowInitializer) {
                 LOGGER.info("Loading Workflow");
 
@@ -74,6 +75,7 @@ public class WorkflowInitializer {
                         String.class
                 );
                 LOGGER.info("Task definitions response: {}", taskResponse.getStatusCode());
+
 
                 // Step 2: Import Workflow Definitions
                 InputStream workflowStream = workflows.getInputStream();
