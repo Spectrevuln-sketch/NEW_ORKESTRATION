@@ -101,13 +101,13 @@ services:
       context: ../
       dockerfile: docker/backend/Dockerfile
     environment:
-      - JAVA_OPTS=-Dpolyglot.engine.WarnInterpreterOnly=false -Xms4g -Xmx12g -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:MaxGCPauseMillis=200 -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:ActiveProcessorCount=12 -Djava.awt.headless=true -Dfile.encoding=UTF-8
+      - JAVA_OPTS=-Dpolyglot.engine.WarnInterpreterOnly=false -Xms4g -Xmx16g -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:MaxGCPauseMillis=200 -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:ActiveProcessorCount=12 -Djava.awt.headless=true -Dfile.encoding=UTF-8
       - CONFIG_PROP=config-redis.properties
     deploy:
       replicas: 2  # Scalable
       resources:
         limits:
-          memory: 12g
+          memory: 16g
           cpus: '4.0'
         reservations:
           memory: 4g
