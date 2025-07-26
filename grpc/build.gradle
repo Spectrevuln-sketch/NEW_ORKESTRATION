@@ -56,11 +56,13 @@ switch (org.gradle.internal.os.OperatingSystem.current()) {
 
 protobuf {
     protoc {
-        artifact = artifactName
+        artifact = "com.google.protobuf:protoc:${revProtoBuf}:osx-x86_64"
+//        artifact = artifactName
     }
     plugins {
         grpc {
-            artifact = "io.grpc:protoc-gen-grpc-java:${revGrpc}"
+            artifact = "io.grpc:protoc-gen-grpc-java:${revGrpc}:osx-x86_64"
+//            artifact = "io.grpc:protoc-gen-grpc-java:${revGrpc}"
         }
     }
     generateProtoTasks {

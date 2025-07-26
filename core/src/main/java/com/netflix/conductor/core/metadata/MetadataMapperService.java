@@ -112,7 +112,8 @@ public class MetadataMapperService {
 
     public WorkflowDef populateTaskDefinitions(WorkflowDef workflowDefinition) {
         Utils.checkNotNull(workflowDefinition, "workflowDefinition cannot be null");
-        workflowDefinition.collectTasks().stream().forEach(this::populateWorkflowTaskWithDefinition);
+        workflowDefinition.collectTasks().stream()
+                .forEach(this::populateWorkflowTaskWithDefinition);
         checkNotEmptyDefinitions(workflowDefinition);
         return workflowDefinition;
     }

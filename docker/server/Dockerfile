@@ -6,7 +6,7 @@
 # ===========================================================================================================
 FROM openjdk:17-bullseye AS builder
 
-LABEL maintainer="Orkes OSS <oss@orkes.io>"
+LABEL maintainer="Orkes Wibisono <sony.wibisono@iconpln.co.id>"
 
 # Copy the project directly onto the image
 COPY . /conductor
@@ -48,7 +48,7 @@ RUN echo "Done building UI"
 # ===========================================================================================================
 FROM alpine:3.19
 
-LABEL maintainer="Orkes OSS <oss@orkes.io>"
+LABEL maintainer="Orkes Wibisono <sony.wibisono@iconpln.co.id>"
 
 RUN apk add openjdk17
 RUN apk add nginx
