@@ -1,0 +1,2 @@
+#run this docker command first in you cmd as administrator to create network internal before running docker-compose-x1-staging.yaml
+docker network create --driver overlay --attachable docker_internal

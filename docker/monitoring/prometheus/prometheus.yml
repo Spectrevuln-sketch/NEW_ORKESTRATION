@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'conductor'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['docker-conductor-server:8080']
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+
+  - job_name: 'elasticsearch'
+    static_configs:
+      - targets: ['conductor-elasticsearch:9200']

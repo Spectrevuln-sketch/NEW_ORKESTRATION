@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: conductor-opt
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: conductor-opt
+  template:
+    metadata:
+      labels:
+        app: conductor-opt
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: conductor-opt
+          image: '10.99.20.51:5000/newap2t-staging/conductor-opt:staging'
+          imagePullPolicy: "Always"
+          env:
+            - name: TZ
+              value: Asia/Jakarta
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: uploads-volume
+              mountPath: /work/uploads
+            - name: billing-volume
+              mountPath: /work
+            - name: log-volume
+              mountPath: /log
+      imagePullSecrets:
+        - name: newap2t-stg-registry-secret
+      restartPolicy: Always
+      volumes:                 
+        - name: uploads-volume
+          emptyDir: {}
+#      persistentVolumeClaim:
+#        claimName: conductor-opt-claim0
+        - name: billing-volume
+          emptyDir: {}
+#      persistentVolumeClaim:
+#        claimName: conductor-opt-claim1
+        - name: log-volume
+          hostPath:
+            path: /log
+            type: Directory
+#      persistentVolumeClaim:
+#        claimName: conductor-opt-claim2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: conductor-opt
+spec:
+  selector:
+    app: conductor-opt
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+      nodePort: 30095
+  type: NodePort
+

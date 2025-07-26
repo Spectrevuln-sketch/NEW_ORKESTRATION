@@ -1,0 +1,11 @@
+{
+  "name": "workflow_general_non_energi",
+  "version": "4",
+  "input": {
+    "data": {
+      "id": "161000000246202501",
+      "workflowName": "workflow_standar_rm_non_rm_b2_200_kva",
+      "workflowVersion": 3
+    }
+  }
+}
