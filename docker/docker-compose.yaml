@@ -17,7 +17,7 @@ services:
     ports:
       - 8080:8080
 #      - 8127:5000
-      - 5000:5000
+      - 1234:5000
     healthcheck:
       test: ["CMD", "curl","-I" ,"-XGET", "http://localhost:8080/health"]
       interval: 60s

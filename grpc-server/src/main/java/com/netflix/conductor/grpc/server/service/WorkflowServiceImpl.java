@@ -63,6 +63,7 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
 
         // TODO: better handling of optional 'version'
         final StartWorkflowRequest request = PROTO_MAPPER.fromProto(pbRequest);
+        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + request + "\n\n");
         try {
             String id =
                     workflowService.startWorkflow(
@@ -71,7 +72,7 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
                             request.getCorrelationId(),
                             request.getPriority(),
                             request.getInput(),
-                            request.getExternalInputPayloadStoragePath(),
+                            GRPC_HELPER.optional(request.getExternalInputPayloadStoragePath()),
                             request.getTaskToDomain(),
                             request.getWorkflowDef());
 
@@ -84,7 +85,7 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
                             .withDescription("No such workflow found by name=" + request.getName())
                             .asRuntimeException());
         } catch (Exception e) {
-
+            response.onError(Status.INVALID_ARGUMENT.withDescription("\n\nERROR EXEPTION DATA = " + e.getMessage()).asRuntimeException());
             GRPC_HELPER.onError(response, e);
         }
     }

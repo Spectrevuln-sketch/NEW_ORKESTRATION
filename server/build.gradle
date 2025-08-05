@@ -16,6 +16,7 @@ plugins {
 }
 
 dependencies {
+    developmentOnly("org.springframework.boot:spring-boot-devtools")
     implementation project(':conductor-core')
     implementation project(':conductor-rest')
     implementation project(':conductor-grpc-server')

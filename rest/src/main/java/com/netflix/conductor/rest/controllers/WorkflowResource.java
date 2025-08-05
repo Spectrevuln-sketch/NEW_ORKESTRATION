@@ -73,7 +73,9 @@ public class WorkflowResource {
             @RequestParam(value = "correlationId", required = false) String correlationId,
             @RequestParam(value = "priority", defaultValue = "0", required = false) int priority,
             @RequestBody Map<String, Object> input) {
-        return workflowService.startWorkflow(name, version, correlationId, priority, input);
+        String data = workflowService.startWorkflow(name, version, correlationId, priority, input);
+        System.out.println("data SERVICE: " +  data);
+        return  data;
     }
 
     @GetMapping("/{name}/correlated/{correlationId}")

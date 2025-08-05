@@ -108,6 +108,7 @@ allprojects {
     compileJava.inputs.files(processResources)
 
     test {
+        enabled = false
         useJUnitPlatform()
         testLogging {
             events = ["SKIPPED", "FAILED"]

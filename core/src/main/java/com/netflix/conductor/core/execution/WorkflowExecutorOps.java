@@ -1085,7 +1085,7 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
         // and change the workflow/task state accordingly
         adjustStateIfSubWorkflowChanged(workflow);
 
-        try {
+//        try {
             DeciderService.DeciderOutcome outcome = deciderService.decide(workflow);
             if (outcome.isComplete) {
                 endExecution(workflow, outcome.terminateTask);
@@ -1128,14 +1128,14 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
 
             return workflow;
 
-        } catch (TerminateWorkflowException twe) {
-            LOGGER.info("Execution terminated of workflow: {}", workflow, twe);
-            terminate(workflow, twe);
-            return workflow;
-        } catch (RuntimeException e) {
-            LOGGER.error("Error deciding workflow: {}", workflow.getWorkflowId(), e);
-            throw e;
-        }
+//        } catch (TerminateWorkflowException twe) {
+//            LOGGER.info("Execution terminated of workflow: {}", workflow, twe);
+//            terminate(workflow, twe);
+//            return workflow;
+//        } catch (RuntimeException e) {
+//            LOGGER.error("Error deciding workflow: {}", workflow.getWorkflowId(), e);
+//            throw e;
+//        }
     }
 
     private void adjustStateIfSubWorkflowChanged(WorkflowModel workflow) {

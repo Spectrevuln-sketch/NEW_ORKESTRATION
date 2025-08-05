@@ -47,20 +47,37 @@ switch (org.gradle.internal.os.OperatingSystem.current()) {
         artifactName = "com.google.protobuf:protoc:3.21.12"
         break;
     case org.gradle.internal.os.OperatingSystem.MAC_OS:
-        artifactName = "com.google.protobuf:protoc:3.14.0:osx-x86_64"
+//        artifactName = "com.google.protobuf:protoc:3.14.0:osx-x86_64"
+        artifactName = "com.google.protobuf:protoc:${revProtoBuf}:osx-x86_64"
         break;
     case org.gradle.internal.os.OperatingSystem.WINDOWS:
-        artifactName = "com.google.protobuf:protoc:3.21.12"
+        artifactName = "com.google.protobuf:protoc:${revProtoBuf}:windows-x86_64"
+        break;
+}
+
+def artifactGrpc = 'io.grpc:protoc-gen-grpc-java:3.14.0:osx-x86_64'
+switch (org.gradle.internal.os.OperatingSystem.current()) {
+//    case org.gradle.internal.os.OperatingSystem.LINUX:
+//        artifactGrpc = "com.google.protobuf:protoc:3.21.12"
+//        break;
+    case org.gradle.internal.os.OperatingSystem.MAC_OS:
+//        artifactName = "com.google.protobuf:protoc:3.14.0:osx-x86_64"
+        artifactGrpc = "com.google.protobuf:protoc:${revGrpc}:osx-x86_64"
+        break;
+    case org.gradle.internal.os.OperatingSystem.WINDOWS:
+        artifactGrpc = "io.grpc:protoc-gen-grpc-java:${revGrpc}:windows-x86_64"
         break;
 }
 
 protobuf {
     protoc {
-        artifact = artifactName
+//        artifact = "com.google.protobuf:protoc:${revProtoBuf}:osx-x86_64"
+          artifact = artifactName
     }
     plugins {
         grpc {
-            artifact = "io.grpc:protoc-gen-grpc-java:${revGrpc}"
+//            artifact = "io.grpc:protoc-gen-grpc-java:${revGrpc}:osx-x86_64"
+            artifact = artifactGrpc
         }
     }
     generateProtoTasks {
