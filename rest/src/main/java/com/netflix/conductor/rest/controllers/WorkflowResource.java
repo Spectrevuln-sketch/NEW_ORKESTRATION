@@ -55,6 +55,7 @@ public class WorkflowResource {
         this.workflowTestService = workflowTestService;
     }
 
+
     @PostMapping(produces = TEXT_PLAIN_VALUE)
     @Operation(
             summary =
@@ -63,7 +64,7 @@ public class WorkflowResource {
         return workflowService.startWorkflow(request);
     }
 
-    @PostMapping(value = "/{name}", produces = TEXT_PLAIN_VALUE)
+    @PostMapping(value ="/{name}", produces = TEXT_PLAIN_VALUE)
     @Operation(
             summary =
                     "Start a new workflow. Returns the ID of the workflow instance that can be later used for tracking")

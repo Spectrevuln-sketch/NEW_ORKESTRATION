@@ -49,7 +49,8 @@ public class MetadataClient extends ClientBase {
         stub.createWorkflow(
                 MetadataServicePb.CreateWorkflowRequest.newBuilder()
                         .setWorkflow(protoMapper.toProto(workflowDef))
-                        .build());
+                        .build()
+        );
     }
 
     /**

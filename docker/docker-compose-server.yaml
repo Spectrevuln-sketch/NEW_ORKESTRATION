@@ -13,8 +13,8 @@ services:
       args:
         YARN_OPTS: ${YARN_OPTS}
     networks:
-      - redis-networks
-      - postgresql-networks
+      - redis-network
+      - postgresql-network
       - internal
     ports:
       - 8080:8080
@@ -27,30 +27,30 @@ services:
       retries: 12
     links:
       - conductor-elasticsearch:es
-      - conductor-redis:rs
+      # - conductor-redis:rs
     depends_on:
       conductor-elasticsearch:
         condition: service_healthy
-      conductor-redis:
-        condition: service_healthy
+      # conductor-redis:
+      #   condition: service_healthy
     logging:
       driver: "json-file"
       options:
         max-size: "1k"
         max-file: "3"
 
-  conductor-redis:
-    image: redis:6.2.3-alpine
-    volumes:
-      - ../server/config/redis.conf:/usr/local/etc/redis/redis.conf
-    networks:
-      - redis-networks
-      - postgresql-networks
-      - internal
-    ports:
-      - 7379:6379
-    healthcheck:
-      test: [ "CMD", "redis-cli","ping" ]
+  # conductor-redis:
+  #   image: redis:6.2.3-alpine
+  #   volumes:
+  #     - ../server/config/redis.conf:/usr/local/etc/redis/redis.conf
+  #   networks:
+  #     - redis-networks
+  #     - postgresql-networks
+  #     - internal
+  #   ports:
+  #     - 7379:6379
+  #   healthcheck:
+  #     test: [ "CMD", "redis-cli","ping" ]
 
   conductor-elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.17.11
@@ -61,8 +61,8 @@ services:
     volumes:
       - esdata-conductor:/usr/share/elasticsearch/data
     networks:
-      - redis-networks
-      - postgresql-networks
+      - redis-network
+      - postgresql-network
       - internal
     ports:
       - 9201:9200
@@ -83,7 +83,7 @@ volumes:
 
 networks:
   internal:
-  redis-networks:
+  redis-network:
     external: true
-  postgresql-networks:
+  postgresql-network:
     external: true

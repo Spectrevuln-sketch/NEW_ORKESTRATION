@@ -121,11 +121,30 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
             WorkflowServicePb.GetWorkflowStatusRequest req,
             StreamObserver<WorkflowPb.Workflow> response) {
         try {
-            Workflow workflow =
-                    workflowService.getExecutionStatus(req.getWorkflowId(), req.getIncludeTasks());
-            response.onNext(PROTO_MAPPER.toProto(workflow));
+            String workflowId = req.getWorkflowId();
+            if (workflowId == null || workflowId.trim().isEmpty()) {
+                throw new IllegalArgumentException("Workflow ID must not be null or empty");
+            }
+
+            System.out.println("DATA REEQUEST WORKFLOW    " + req.getWorkflowId());
+            Workflow workflow = workflowService.getExecutionStatus(workflowId, req.getIncludeTasks());
+            if (workflow == null) {
+                throw new NotFoundException("Workflow not found for ID: " + workflowId);
+            }
+            WorkflowPb.Workflow mapperWorkflow = PROTO_MAPPER.toProto(workflow);
+            LOGGER.debug("DATA WORKFLOW {}",mapperWorkflow);
+            response.onNext(mapperWorkflow);
             response.onCompleted();
         } catch (Exception e) {
+//            LOGGER.error("Error converting workflow to proto: {}", e.getMessage());
+//            LOGGER.error("Workflow details: {}", workflow.toString());
+//
+//            // Check each potentially problematic field
+//            LOGGER.error("Input map: {}", workflow.getInput());
+//            LOGGER.error("Output map: {}", workflow.getOutput());
+//            LOGGER.error("Variables map: {}", workflow.getVariables());
+//            LOGGER.error("TaskToDomain map: {}", workflow.getTaskToDomain());
+
             GRPC_HELPER.onError(response, e);
         }
     }
@@ -390,4 +409,5 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
             StreamObserver<WorkflowServicePb.WorkflowSearchResult> responseObserver) {
         doSearchV2(true, request, responseObserver);
     }
+
 }
