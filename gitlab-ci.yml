@@ -1,5 +1,5 @@
 stages:
-  - sonarqube-check_development
+#  - sonarqube-check_development
   - build_development
   - deploy_development
   - rollback_development
@@ -10,31 +10,31 @@ stages:
 
 variables:
   DOCKER_DRIVER: overlay2
-  REGISTRY: 10.1.50.170
-  REGISTRY_STAGING: 10.99.20.51:5000
-  SONAR_TOKEN: "sqp_7ea789fc30f5f2ac51647534dcd5eec96e9d84b2"
-  SONAR_HOST_URL: "http://10.1.50.170:9000"
+  REGISTRY: 10.99.20.63
+#  REGISTRY_STAGING: 10.99.20.51:5000
+#  SONAR_TOKEN: "sqp_7ea789fc30f5f2ac51647534dcd5eec96e9d84b2"
+#  SONAR_HOST_URL: "http://10.1.50.170:9000"
 
-sonarqube-check:
-  stage: sonarqube-check_development
-  image: maven:3.6.3-jdk-11
-  variables:
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
-    GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
-  cache:
-    key: "${CI_JOB_NAME}"
-    paths:
-      - .sonar/cache
-  script: 
-    - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
-    - mvn verify sonar:sonar -Dsonar.projectKey=ap2t_conductor-opt
-  allow_failure: true
-  rules:
-    - if: '$ROLLBACK == "true"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "main"'
-  tags:
-    - runner-163
+#sonarqube-check:
+#  stage: sonarqube-check_development
+#  image: maven:3.6.3-jdk-11
+#  variables:
+#    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+#    GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+#  cache:
+#    key: "${CI_JOB_NAME}"
+#    paths:
+#      - .sonar/cache
+#  script:
+#    - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
+#    - mvn verify sonar:sonar -Dsonar.projectKey=ap2t_conductor-opt
+#  allow_failure: true
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "main"'
+#  tags:
+#    - runner-163
 
 #sonarqube-check:
 #  stage: sonarqube-check
@@ -60,12 +60,13 @@ sonarqube-check:
 
 Build development:
   stage: build_development
-  before_script:
+#  before_script:
 #    - mvn clean package -Dquarkus.package.jar.enabled=true -Dquarkus.package.type=uber-jar -Dmaven.test.skip=true
   script:
-    - CONTAINER_ID=$(docker ps -q --filter "expose=8001")
+    - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
+    - CONTAINER_ID=$(docker ps -q --filter "expose=8080")
     - docker commit $CONTAINER_ID ${REGISTRY}/new-ap2t/conductor-opt:backup-development-${CI_COMMIT_SHORT_SHA} || true
-    - docker login 10.1.50.170 -u ${HARBOR_USER} -p ${HARBOR_PASSWORD} 
+    - docker login 10.99.20.63 -u ${HARBOR_USER} -p ${HARBOR_PASSWORD}
     - docker push ${REGISTRY}/new-ap2t/conductor-opt:backup-development-${CI_COMMIT_SHORT_SHA} || true
     - docker build --no-cache -t ${REGISTRY}/new-ap2t/conductor-opt:development -f Dockerfile .
     - docker push ${REGISTRY}/new-ap2t/conductor-opt:development
@@ -76,29 +77,29 @@ Build development:
   tags:
     - runner-163
 
-Build staging:
-  stage: build_staging
-  before_script:
-#    - mvn clean package -Dquarkus.package.jar.enabled=true -Dquarkus.package.type=uber-jar -Dmaven.test.skip=true
-  script:
-#    - CONTAINER_ID=$(docker ps -q --filter "expose=8001")
-#    - docker commit $CONTAINER_ID ${REGISTRY}/new-ap2t/conductor-opt:backup-staging-${CI_COMMIT_SHORT_SHA} || true
-    - docker login 10.99.20.51:5000 -u ${REGISTRY_USER} -p ${REGISTRY_PASSWORD} 
-    - docker build --no-cache -t ${REGISTRY_STAGING}/newap2t-staging/conductor-opt:staging -f Dockerfile .
-    - docker push ${REGISTRY_STAGING}/newap2t-staging/conductor-opt:staging
-  rules:
-    - if: '$ROLLBACK == "true"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "staging"'
-  tags:
-    - runner-conductor-stg
+#Build staging:
+#  stage: build_staging
+#  before_script:
+##    - mvn clean package -Dquarkus.package.jar.enabled=true -Dquarkus.package.type=uber-jar -Dmaven.test.skip=true
+#  script:
+##    - CONTAINER_ID=$(docker ps -q --filter "expose=8001")
+##    - docker commit $CONTAINER_ID ${REGISTRY}/new-ap2t/conductor-opt:backup-staging-${CI_COMMIT_SHORT_SHA} || true
+#    - docker login 10.99.20.51:5000 -u ${REGISTRY_USER} -p ${REGISTRY_PASSWORD}
+#    - docker build --no-cache -t ${REGISTRY_STAGING}/newap2t-staging/conductor-opt:staging -f Dockerfile .
+#    - docker push ${REGISTRY_STAGING}/newap2t-staging/conductor-opt:staging
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "staging"'
+#  tags:
+#    - runner-conductor-stg
 
 
 
 deploy_development:
   stage: deploy_development
   script:
-    - docker stack deploy -c docker/docker-compose-x1.yml conductor_workflow_engine
+    - docker stack deploy -c docker/docker-compose-x1-new.yml conductor_workflow_engine
     - docker stack services conductor_workflow_engine
   rules:
     - if: '$ROLLBACK == "true"'
@@ -107,16 +108,16 @@ deploy_development:
   tags:
     - runner-163
 
-deploy_staging:
-  stage: deploy_staging
-  script:
-    - kubectl replace --force -f kubernetes/stg-newap2t-conductor.yaml --kubeconfig ~/.kube/conductor-stg
-  rules:
-    - if: '$ROLLBACK == "true"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "staging"'
-  tags:
-    - runner-conductor-stg
+#deploy_staging:
+#  stage: deploy_staging
+#  script:
+#    - kubectl replace --force -f kubernetes/stg-newap2t-conductor.yaml --kubeconfig ~/.kube/conductor-stg
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "staging"'
+#  tags:
+#    - runner-conductor-stg
 
 
 rollback:
