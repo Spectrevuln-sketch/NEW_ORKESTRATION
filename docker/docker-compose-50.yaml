@@ -1,0 +1,43 @@
+#registry
+#10.1.50.170/conductor/conductor-server:development
+version: "3.9"
+
+services:
+  conductor-server:
+    build:
+      context: ../
+      dockerfile: docker/server/Dockerfile
+    container_name: "conductor-server"
+    environment:
+      - JAVA_OPTS=-Dpolyglot.engine.WarnInterpreterOnly=false
+      - CONFIG_PROP=config-redis.properties
+    ports:
+      - "8080:8080"
+      - "9001:9001"
+    volumes:
+      - .:/app
+    networks:
+      - internal
+    image: "${DOCKER_REGISTRY:-10.1.50.170}/${DOCKER_USER:-conductor}/${DOCKER_IMAGE:-conductor-server}/${HELM_NS:-development}:${DOCKER_VERSION:-v1.0.1}"
+
+#  conductor-ui:
+#    build:
+#      context: .
+#      dockerfile: docker/frontend/Dockerfile
+#    container_name: "conductor-ui"
+#    ports:
+#      - "5000:80"
+#    volumes:
+#      - .:/app
+#    networks:
+#      - internal
+#    depends_on:
+#      - conductor-server
+#    image: "${DOCKER_REGISTRY:-10.1.50.170}/${DOCKER_USER:-conductor}/${DOCKER_IMAGE:-conductor-ui}/${HELM_NS:-development}:${DOCKER_VERSION:-v1.0.1}"
+
+networks:
+  internal:
+    driver: bridge
+
+
+

@@ -57,9 +57,10 @@ switch (org.gradle.internal.os.OperatingSystem.current()) {
 
 def artifactGrpc = 'io.grpc:protoc-gen-grpc-java:3.14.0:osx-x86_64'
 switch (org.gradle.internal.os.OperatingSystem.current()) {
-//    case org.gradle.internal.os.OperatingSystem.LINUX:
+    case org.gradle.internal.os.OperatingSystem.LINUX:
 //        artifactGrpc = "com.google.protobuf:protoc:3.21.12"
-//        break;
+        artifactGrpc  = "io.grpc:protoc-gen-grpc-java:1.63.0"
+        break;
     case org.gradle.internal.os.OperatingSystem.MAC_OS:
 //        artifactName = "com.google.protobuf:protoc:3.14.0:osx-x86_64"
         artifactGrpc = "com.google.protobuf:protoc:${revGrpc}:osx-x86_64"

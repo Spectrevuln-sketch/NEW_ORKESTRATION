@@ -10,7 +10,7 @@ RUN apk add --no-cache python3 make g++ curl
 WORKDIR /usr/src/app
 
 # Copy only package.json and lock file for better build caching
-COPY ./ui/package.json ./ui/yarn.lock ./
+# COPY ./ui/package.json ./ui/yarn.lock ./
 COPY docker/server/nginx /app/config/nginx
 
 # Install dependencies (cached if no changes in package.json/yarn.lock)
