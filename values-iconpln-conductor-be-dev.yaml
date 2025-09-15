@@ -5,13 +5,13 @@
 replicaCount: 2
 
 image:
-  repository: {repository registry}
+  repository: 10.1.50.170/conductor/conductor-server
   pullPolicy: Always
   # Overrides the image tag whose default is the chart appVersion.
   tag: "v1.0"
 
 imagePullSecrets:
-  - name: docker-registry-qurbanpro-dev
+  - name: conductor/conductor-server
 nameOverride: ""
 fullnameOverride: ""
 

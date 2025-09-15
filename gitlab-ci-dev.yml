@@ -42,18 +42,10 @@ Build development:
 deploy_development:
   stage: deploy_development
   script:
-    - touch helm-history.${HELM_NAME}.txt
-    - helm -n ${HELM_NS} ls -f '^${HELM_NAME}' | grep ${HELM_NAME} && helm -n ${HELM_NS} history ${HELM_NAME} > helm-history.${HELM_NAME}.txt || echo 'no history'
-    - echo "Deploying to Kubernetes..."
     - kubectl config use-context ${KUBE_CONTEXT}
-    - helm upgrade --install ${HELM_NAME} \
-      --set nameOverride=${HELM_NAME} \
-      --set fullnameOverride=${HELM_NAME} \
-      --version ${HELM_VERSION} \
-      --set image.repository=${REGISTRY}/conductor/conductor-server \
-      --set image.tag=v${BUILD_VERSION} \
-      --namespace ${HELM_NS} \
-      --values ${HELM_VALUES}
+    - sed -i "s|image:.*|image: ${REGISTRY}/conductor/conductor-server:v${BUILD_VERSION}|g" k8s-rendered.yaml
+#    - kubectl apply -f k8s-rendered.yaml -n ${HELM_NS}
+    - kubectl replace --force -f values-iconpln-conductor-be-dev.yaml --kubeconfig ~/.kube/module-conductor-dev
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
