@@ -1,0 +1,66 @@
+stages:
+  - build_development
+  - deploy_development
+  - rollback_development
+
+variables:
+  DOCKER_DRIVER: overlay2
+  HELM_NAME: "conductor-server"
+  HELM_NS: "development"
+  HELM_ENV: "development"
+  HELM_VALUES: "values-iconpln-conductor-be-dev.yaml"
+  HELM_CHART: "iconpln"
+  HELM_VERSION: "1.0.2"
+  REGISTRY: 10.1.50.170
+  IMAGE_NAME_SERVER: "${REGISTRY}/conductor/conductor-server"
+  IMAGE_NAME_CLIENT: "${REGISTRY}/conductor/conductor-ui"
+  BUILD_VERSION: $(./scripts/git_buildNumber.sh HEAD 2014)
+
+Build development:
+  stage: build_development
+  before_script:
+    - BUILD_VERSION=$(./scripts/git_buildNumber.sh HEAD 2014)
+  script:
+    - docker compose -f docker/docker-compose-50.yaml build
+    - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
+    - CONTAINER_ID=$(docker ps -q --filter "expose=8080")
+    - docker login -u ${HARBOR_USER} -p ${HARBOR_PASSWORD} ${REGISTRY}
+    - docker-compose -f docker-compose.yml push
+    - echo ${BUILD_VERSION} > last_successful_commit.txt
+
+  rules:
+    - if: '$ROLLBACK == "true"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "development-grpc"'
+  tags:
+    - conductor-50
+  artifacts:
+    paths:
+      - last_successful_commit.txt
+    expire_in: 7 days
+
+deploy_development:
+  stage: deploy_development
+  script:
+    - kubectl config use-context ${KUBE_CONTEXT}
+    - sed -i "s|image:.*|image: ${REGISTRY}/conductor/conductor-server:v${BUILD_VERSION}|g" k8s-rendered.yaml
+#    - kubectl apply -f k8s-rendered.yaml -n ${HELM_NS}
+    - kubectl replace --force -f values-iconpln-conductor-be-dev.yaml --kubeconfig ~/.kube/module-conductor-dev
+  rules:
+    - if: '$ROLLBACK == "true"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "development-grpc"'
+  tags:
+    - conductor-50
+
+rollback:
+  stage: rollback_development
+  script:
+    - export ROLLBACK_COMMIT_SHA=$(cat last_successful_commit.txt)
+    - echo "Rolling back to previous version ${ROLLBACK_COMMIT_SHA}..."
+    - docker service update --image ${REGISTRY}/conductor/conductor-server:backup-development-${ROLLBACK_COMMIT_SHA} conductor_workflow_engine_conductor-engine
+  rules:
+    - if: '$ROLLBACK == "true"'
+      when: always
+  tags:
+    - conductor-50
