@@ -14,12 +14,11 @@ variables:
   REGISTRY: 10.1.50.170
   IMAGE_NAME_SERVER: "${REGISTRY}/conductor/conductor-server"
   IMAGE_NAME_CLIENT: "${REGISTRY}/conductor/conductor-ui"
-  BUILD_VERSION: $(./scripts/git_buildNumber.sh HEAD 2014)
 
 Build development:
   stage: build_development
   before_script:
-    - BUILD_VERSION=$(./scripts/git_buildNumber.sh HEAD 2014)
+    - export BUILD_VERSION=$(./scripts/git_buildNumber.sh HEAD 2014)
   script:
     - docker compose -f docker/docker-compose-50.yaml build
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
