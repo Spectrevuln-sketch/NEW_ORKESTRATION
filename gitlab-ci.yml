@@ -14,18 +14,17 @@ variables:
   REGISTRY: 10.1.50.170
   IMAGE_NAME_SERVER: "${REGISTRY}/conductor/conductor-server"
   IMAGE_NAME_CLIENT: "${REGISTRY}/conductor/conductor-ui"
-  BUILD_VERSION: $(./scripts/git_buildNumber.sh HEAD 2014)
 
 Build development:
   stage: build_development
   before_script:
-    - BUILD_VERSION=$(./scripts/git_buildNumber.sh HEAD 2014)
+    - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
   script:
-    - docker compose -f docker/docker-compose-50.yaml build
+    - docker-compose -f docker/docker-compose-50.yaml build
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
     - CONTAINER_ID=$(docker ps -q --filter "expose=8080")
     - docker login -u ${HARBOR_USER} -p ${HARBOR_PASSWORD} ${REGISTRY}
-    - docker-compose -f docker-compose.yml push
+    - docker-compose -f docker/docker-compose-50.yaml push
     - echo ${BUILD_VERSION} > last_successful_commit.txt
 
   rules:
@@ -42,18 +41,8 @@ Build development:
 deploy_development:
   stage: deploy_development
   script:
-    - touch helm-history.${HELM_NAME}.txt
-    - helm -n ${HELM_NS} ls -f '^${HELM_NAME}' | grep ${HELM_NAME} && helm -n ${HELM_NS} history ${HELM_NAME} > helm-history.${HELM_NAME}.txt || echo 'no history'
-    - echo "Deploying to Kubernetes..."
     - kubectl config use-context ${KUBE_CONTEXT}
-    - helm upgrade --install ${HELM_NAME} \
-      --set nameOverride=${HELM_NAME} \
-      --set fullnameOverride=${HELM_NAME} \
-      --version ${HELM_VERSION} \
-      --set image.repository=${REGISTRY}/conductor/conductor-server \
-      --set image.tag=v${BUILD_VERSION} \
-      --namespace ${HELM_NS} \
-      --values ${HELM_VALUES}
+    - kubectl replace --force -f values-iconpln-conductor-be-dev.yaml --kubeconfig ~/.kube/module-conductor-dev
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
