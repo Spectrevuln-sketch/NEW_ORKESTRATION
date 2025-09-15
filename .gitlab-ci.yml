@@ -18,13 +18,13 @@ variables:
 Build development:
   stage: build_development
   before_script:
-    - export BUILD_VERSION=$(./scripts/git_buildNumber.sh HEAD 2014)
+    - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
   script:
-    - docker compose -f docker/docker-compose-50.yaml build
+    - docker-compose -f docker/docker-compose-50.yaml build
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
     - CONTAINER_ID=$(docker ps -q --filter "expose=8080")
     - docker login -u ${HARBOR_USER} -p ${HARBOR_PASSWORD} ${REGISTRY}
-    - docker-compose -f docker-compose.yml push
+    - docker-compose -f docker/docker-compose-50.yaml push
     - echo ${BUILD_VERSION} > last_successful_commit.txt
 
   rules:
