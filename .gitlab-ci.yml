@@ -23,12 +23,12 @@ Build development:
     - ls -lah ./git_buildNumber.sh
     - chmod +x git_buildNumber.sh
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
+    - export CONTAINER_ID=$(docker ps -q --filter "expose=8080")
   script:
-    - docker compose -f docker/docker-compose-50.yaml build
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
-    - CONTAINER_ID=$(docker ps -q --filter "expose=8080")
     - docker login -u ${HARBOR_USER} -p ${HARBOR_PASSWORD} ${REGISTRY}
-    - docker compose -f docker/docker-compose-50.yaml push
+    - docker build -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f docker/server/Dockerfile ../
+    - docker push ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
 
   rules:
@@ -56,9 +56,10 @@ deploy_development:
 
 rollback:
   stage: rollback_development
-  script:
-    - export ROLLBACK_COMMIT_SHA=$(cat last_successful_commit.txt)
+  before_script:
     - echo "Rolling back to previous version ${ROLLBACK_COMMIT_SHA}..."
+    - export ROLLBACK_COMMIT_SHA=$(cat last_successful_commit.txt)
+  script:
     - docker service update --image ${REGISTRY}/conductor/conductor-server:backup-development-${ROLLBACK_COMMIT_SHA} conductor_workflow_engine_conductor-engine
   rules:
     - if: '$ROLLBACK == "true"'

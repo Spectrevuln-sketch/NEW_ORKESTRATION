@@ -11,7 +11,7 @@ image:
   tag: "v1.0"
 
 imagePullSecrets:
-  - name: conductor/conductor-server
+  - name: docker-registry-conductor-server
 nameOverride: ""
 fullnameOverride: ""
 
