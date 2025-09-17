@@ -52,7 +52,7 @@ ingress:
     nginx.ingress.kubernetes.io/rewrite-target: /
     kubernetes.io/tls-acme: "true"
     nginx.ingress.kubernetes.io/proxy-body-size: 100m
-    nginx.ingress.kubernetes.io/cors-allow-origin: https://10.99.8.50
+    nginx.ingress.kubernetes.io/cors-allow-origin: http://10.99.8.50
     nginx.ingress.kubernetes.io/enable-cors: "true"
   hosts:
     - host: 10.99.8.50

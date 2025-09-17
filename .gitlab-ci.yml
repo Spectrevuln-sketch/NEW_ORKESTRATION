@@ -9,11 +9,11 @@ variables:
   HELM_NS: "development"
   HELM_ENV: "development"
   HELM_VALUES: "values-iconpln-conductor-be-dev.yaml"
-  HELM_CHART: "iconpln"
   HELM_VERSION: "1.0.2"
   REGISTRY: 10.1.50.170
   IMAGE_NAME_SERVER: "${REGISTRY}/conductor/conductor-server"
   IMAGE_NAME_CLIENT: "${REGISTRY}/conductor/conductor-ui"
+  HELM_CHART: "iconpln"
 
 Build development:
   stage: build_development
@@ -58,7 +58,13 @@ deploy_development:
   stage: deploy_development
   script:
     - ls -lah ~/.kube
-    - helm upgrade --install ${HELM_NAME} ${REGISTRY}/${HELM_CHART} --set nameOverride=${HELM_NAME} --set fullnameOverride=${HELM_NAME} --version ${HELM_VERSION} --set image.repository=${IMAGE_NAME_SERVER} --set image.tag=development-v$(cat last_successful_commit.txt) --namespace ${HELM_NS} --set envFrom[0].secretRef.name=${HELM_NAME}-secret-${BUILD_VERSION} --values ${HELM_VALUES}
+    - kubectl get nodes
+    - helm upgrade --install ${HELM_NAME} oci://${IMAGE_NAME_SERVER} \
+        --namespace ${HELM_NS} \
+        --create-namespace \
+        -f ${HELM_VALUES} \
+        --set image.repository=${IMAGE_NAME_SERVER} \
+        --set image.tag=development-v$(cat last_successful_commit.txt)
 
   rules:
     - if: '$ROLLBACK == "true"'
