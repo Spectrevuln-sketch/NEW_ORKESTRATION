@@ -1,7 +1,7 @@
 stages:
   - build_development
   - deploy_development
-  - rollback_development
+#  - rollback_development
 
 variables:
   DOCKER_DRIVER: overlay2
