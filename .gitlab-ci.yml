@@ -58,12 +58,8 @@ deploy_development:
   stage: deploy_development
   script:
     - ls -lah ~/.kube
-    - helm upgrade --install ${HELM_NAME} ${HELM_CHART} \
-      --namespace ${HELM_NS} \
-      --create-namespace \
-      -f ${HELM_VALUES} \
-      --set image.repository=${IMAGE_NAME_SERVER} \
-      --set image.tag=development-v$(cat last_successful_commit.txt)
+    - helm upgrade --install ${HELM_NAME} ${REGISTRY}/${HELM_CHART} --set nameOverride=${HELM_NAME} --set fullnameOverride=${HELM_NAME} --version ${HELM_VERSION} --set image.repository=${IMAGE_NAME_SERVER} --set image.tag=development-v$(cat last_successful_commit.txt) --namespace ${HELM_NS} --set envFrom[0].secretRef.name=${HELM_NAME}-secret-${BUILD_VERSION} --values ${HELM_VALUES}
+
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
