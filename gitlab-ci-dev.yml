@@ -19,15 +19,17 @@ variables:
 Build development:
   stage: build_development
   before_script:
-    - BUILD_VERSION=$(./scripts/git_buildNumber.sh HEAD 2014)
+      - pwd
+      - ls -lah
+      - ls -lah ./git_buildNumber.sh
+      - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
   script:
-    - docker compose -f docker/docker-compose-50.yaml build
-    - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
-    - CONTAINER_ID=$(docker ps -q --filter "expose=8080")
-    - docker login -u ${HARBOR_USER} -p ${HARBOR_PASSWORD} ${REGISTRY}
-    - docker-compose -f docker-compose.yml push
-    - echo ${BUILD_VERSION} > last_successful_commit.txt
-
+        - docker compose -f docker/docker-compose-50.yaml build
+        - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
+        - CONTAINER_ID=$(docker ps -q --filter "expose=8080")
+        - docker login -u ${HARBOR_USER} -p ${HARBOR_PASSWORD} ${REGISTRY}
+        - docker compose -f docker/docker-compose-50.yaml push
+        - echo ${BUILD_VERSION} > last_successful_commit.txt
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
@@ -44,8 +46,8 @@ deploy_development:
   script:
     - kubectl config use-context ${KUBE_CONTEXT}
     - sed -i "s|image:.*|image: ${REGISTRY}/conductor/conductor-server:v${BUILD_VERSION}|g" k8s-rendered.yaml
-#    - kubectl apply -f k8s-rendered.yaml -n ${HELM_NS}
-    - kubectl replace --force -f values-iconpln-conductor-be-dev.yaml --kubeconfig ~/.kube/module-conductor-dev
+    - kubectl apply -f values-iconpln-conductor-be-dev.yaml -n ${HELM_NS}
+#    - kubectl replace --force -f values-iconpln-conductor-be-dev.yaml --kubeconfig ~/.kube/module-conductor-dev
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
