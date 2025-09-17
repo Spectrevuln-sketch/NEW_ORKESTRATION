@@ -31,8 +31,8 @@ RUN apk add curl
 RUN mkdir -p /app/config /app/logs /app/libs
 
 # Copy the compiled output to new image
-COPY bin /app
-COPY config /app/config
+COPY server/bin /app
+COPY server/config /app/config
 
 COPY --from=builder /conductor/*boot*.jar /app/libs/conductor-server.jar
 
