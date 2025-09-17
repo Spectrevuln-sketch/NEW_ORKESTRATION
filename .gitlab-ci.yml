@@ -46,7 +46,7 @@ deploy_development:
   stage: deploy_development
   script:
     - ls -lah  ~/.kube
-    - kubectl --kubeconfig ~/.kube/module-conductor-dev apply -f values-iconpln-conductor-be-dev.yaml
+    - kubectl --kubeconfig ~/.kube/config apply -f values-iconpln-conductor-be-dev.yaml
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
