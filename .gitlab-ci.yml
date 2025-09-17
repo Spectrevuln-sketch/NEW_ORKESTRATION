@@ -26,7 +26,7 @@ Build development:
     - export CONTAINER_ID=$(docker ps -q --filter "expose=8080")
   script:
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
-    - docker login --username ${HARBOR_USER} --password ${HARBOR_PASSWORD} --tls-verify=false ${REGISTRY}
+    - docker login --username ${HARBOR_USER} --password ${HARBOR_PASSWORD} ${REGISTRY}
     - docker build -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f docker/server/Dockerfile ../
     - docker push ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
