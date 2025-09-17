@@ -13,6 +13,7 @@ COPY . /conductor
 WORKDIR /conductor
 
 # Build the server on run
+RUN chmod +x ./gradlew
 RUN ./gradlew build -x test
 WORKDIR /server/build/libs
 RUN ls -ltr
