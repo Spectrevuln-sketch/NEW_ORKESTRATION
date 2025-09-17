@@ -27,7 +27,7 @@ Build development:
   script:
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
     - docker login -u ${HARBOR_USER} -p ${HARBOR_PASSWORD} ${REGISTRY}
-    - docker build -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f docker/server/Dockerfile ../
+    - docker build -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile ../
     - docker push ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
 
