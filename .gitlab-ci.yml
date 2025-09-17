@@ -58,7 +58,7 @@ deploy_development:
   stage: deploy_development
   script:
     - ls -lah ~/.kube
-    - helm upgrade --install ${HELM_NAME} oci://${IMAGE_NAME_SERVER} \
+    - helm upgrade --install ${HELM_NAME} ${HELM_CHART} \
         --namespace ${HELM_NS} \
         --create-namespace \
         -f ${HELM_VALUES} \
