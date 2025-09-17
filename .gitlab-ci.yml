@@ -45,7 +45,7 @@ Build development:
 deploy_development:
   stage: deploy_development
   script:
-    - kubectl replace --force -f values-iconpln-conductor-be-dev.yaml --kubeconfig ~/.kube/module-conductor-dev
+    - kubectl --kubeconfig ~/.kube/module-conductor-dev apply -f values-iconpln-conductor-be-dev.yaml
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
