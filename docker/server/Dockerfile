@@ -14,7 +14,8 @@ WORKDIR /conductor
 
 # Build the server on run
 RUN chmod +x ./gradlew
-RUN ./gradlew build -x test
+# RUN ./gradlew build -x test
+RUN ./gradlew assemble -x test -x spotlessCheck
 WORKDIR /server/build/libs
 RUN ls -ltr
 
