@@ -56,7 +56,16 @@ Build development:
 
 deploy_development:
   stage: deploy_development
+  before_script:
+    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
+    - kubectl config set-cluster ${HELM_NS}-cluster \
+      --server=https://redis.poc:6443 \
+      --insecure-skip-tls-verify=true
+    - kubectl config set-context ${HELM_NS}-context \
+      --cluster=${HELM_NS}-cluster --user=default
+    - kubectl config use-context ${HELM_NS}-context
   script:
+    - echo "$KUBECONFIG_DATA"
     - ls -lah ~/.kube
     - kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'
     - helm upgrade --install ${HELM_NAME} ${REGISTRY}/${HELM_CHART} --set nameOverride=${HELM_NAME} --set fullnameOverride=${HELM_NAME} --version ${HELM_VERSION} --set image.repository=${IMAGE_NAME_SERVER} --set image.tag=development-v$(cat last_successful_commit.txt) --namespace ${HELM_NS} --set envFrom[0].secretRef.name=${HELM_NAME}-secret-${BUILD_VERSION} --values ${HELM_VALUES}
