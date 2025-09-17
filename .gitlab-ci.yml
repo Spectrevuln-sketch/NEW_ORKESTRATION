@@ -41,6 +41,7 @@ Build development:
       - last_successful_commit.txt
     expire_in: 7 days
 
+
 deploy_development:
   stage: deploy_development
   before_script:
@@ -72,15 +73,15 @@ deploy_development:
   tags:
     - conductor-50
 
-rollback:
-  stage: rollback_development
-  before_script:
-    - echo "Rolling back..."
-    - export ROLLBACK_COMMIT_SHA=$(cat last_successful_commit.txt)
-  script:
-    - docker service update --image ${REGISTRY}/conductor/conductor-server:backup-development-${ROLLBACK_COMMIT_SHA} conductor_workflow_engine_conductor-engine
-  rules:
-    - if: '$ROLLBACK == "true"'
-      when: always
-  tags:
-    - conductor-50
+#rollback:
+#  stage: rollback_development
+#  before_script:
+#    - echo "Rolling back..."
+#    - export ROLLBACK_COMMIT_SHA=$(cat last_successful_commit.txt)
+#  script:
+#    - docker service update --image ${REGISTRY}/conductor/conductor-server:backup-development-${ROLLBACK_COMMIT_SHA} conductor_workflow_engine_conductor-engine
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: always
+#  tags:
+#    - conductor-50
