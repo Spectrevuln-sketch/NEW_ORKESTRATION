@@ -58,7 +58,6 @@ deploy_development:
   stage: deploy_development
   script:
     - ls -lah ~/.kube
-    - kubectl get nodes
     - helm upgrade --install ${HELM_NAME} oci://${IMAGE_NAME_SERVER} \
         --namespace ${HELM_NS} \
         --create-namespace \
