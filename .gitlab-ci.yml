@@ -42,11 +42,28 @@ Build development:
       - last_successful_commit.txt
     expire_in: 7 days
 
+#deploy_development:
+#  stage: deploy_development
+#  script:
+#    - ls -lah  ~/.kube
+#    - kubectl --kubeconfig ~/.kube/config apply -f values-iconpln-conductor-be-dev.yaml
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "development-grpc"'
+#  tags:
+#    - conductor-50
+
 deploy_development:
   stage: deploy_development
   script:
-    - ls -lah  ~/.kube
-    - kubectl --kubeconfig ~/.kube/config apply -f values-iconpln-conductor-be-dev.yaml
+    - ls -lah ~/.kube
+    - helm upgrade --install ${HELM_NAME} ${HELM_CHART} \
+      --namespace ${HELM_NS} \
+      --create-namespace \
+      -f ${HELM_VALUES} \
+      --set image.repository=${IMAGE_NAME_SERVER} \
+      --set image.tag=development-v$(cat last_successful_commit.txt)
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
