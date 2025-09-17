@@ -58,11 +58,8 @@ deploy_development:
   stage: deploy_development
   before_script:
     - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
-    - kubectl config set-cluster ${HELM_NS}-cluster \
-      --server=https://redis.poc:6443 \
-      --insecure-skip-tls-verify=true
-    - kubectl config set-context ${HELM_NS}-context \
-      --cluster=${HELM_NS}-cluster --user=default
+    - kubectl config set-cluster ${HELM_NS}-cluster --server=https://redis.poc:6443 --insecure-skip-tls-verify=true
+    - kubectl config set-context ${HELM_NS}-context --cluster=${HELM_NS}-cluster --user=default
     - kubectl config use-context ${HELM_NS}-context
   script:
     - echo "$KUBECONFIG_DATA"
