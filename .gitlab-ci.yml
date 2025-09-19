@@ -1,5 +1,5 @@
 stages:
-  - job_debug
+  - debug
   - build_development
   - deploy_development
   - rollback_development
