@@ -188,7 +188,7 @@ spec:
         - name: conductor-stg-registry-secret
       containers:
         - name: server
-          image: 10.1.50.170/conductor/conductor-server:deployment-v$(cat last_successful_commit.txt)
+          image: 10.1.50.170/conductor/conductor-server:latest
           imagePullPolicy: "Always"
           ports:
             - containerPort: 8080
@@ -246,7 +246,7 @@ spec:
         - name: conductor-stg-registry-secret
       containers:
         - name: ui
-          image: 10.1.50.170/conductor/conductor-server:deployment-v$(cat last_successful_commit.txt)
+          image: 10.1.50.170/conductor/conductor-server:latest
           imagePullPolicy: "Always"
           ports:
             - containerPort: 80
