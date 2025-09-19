@@ -59,7 +59,6 @@ deploy_development:
   script:
     - ls -lah  ~/.kube
     - touch ~/.kube/module-conductor-dev
-    - kubectl config view --minify
     - kubectl get ns
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - kubectl apply -f kubernetes/conductor-dev.yml --kubeconfig ~/.kube/config
