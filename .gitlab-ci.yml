@@ -19,8 +19,11 @@ variables:
 job_debug:
   stage: debug
   script:
-    - echo "==== List All GitLab CI/CD Variables ===="
-    - printenv | sort
+    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
+    - echo "==== DEBUG KUBECONFIG ===="
+    - kubectl config view --raw
+    - kubectl config get-contexts
+    - kubectl config view -o jsonpath='{.users[*].name}'
 
 Build development:
   stage: build_development
@@ -64,7 +67,6 @@ Build development:
 deploy_development:
   stage: deploy_development
   before_script:
-    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
     - kubectl config set-cluster ${HELM_NS}-cluster --server=https://redis.poc:6443 --insecure-skip-tls-verify=true
     - kubectl config set-credentials ${HELM_NS}-user --token=$K8S_TOKEN
     - kubectl config set-context ${HELM_NS}-context --cluster=${HELM_NS}-cluster --user=${HELM_NS}-user
