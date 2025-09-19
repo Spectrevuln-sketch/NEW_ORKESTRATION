@@ -60,7 +60,7 @@ deploy_development:
     - ls -lah  ~/.kube
     - touch ~/.kube/module-conductor-dev
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
-    - kubectl apply -f kubernetes/conductor-opt.yaml --kubeconfig ~/.kube/config
+    - kubectl apply -f kubernetes/conductor-dev.yaml --kubeconfig ~/.kube/config
     - kubectl set image deployment/conductor-server server=${IMAGE_NAME_SERVER}:${IMAGE_TAG} -n cocnductor
     - kubectl set image deployment/conductor-ui ui=${IMAGE_NAME_SERVER}:${IMAGE_TAG} -n conductor
   rules:
