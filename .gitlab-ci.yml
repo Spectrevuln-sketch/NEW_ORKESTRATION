@@ -16,16 +16,16 @@ variables:
   IMAGE_NAME_SERVER: "${REGISTRY}/conductor/conductor-server"
   IMAGE_NAME_CLIENT: "${REGISTRY}/conductor/conductor-ui"
 
-job_debug:
-  stage: debug
-  script:
-    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
-    - echo "==== DEBUG KUBECONFIG ====."
-    - kubectl config view --raw
-    - kubectl config get-contexts
-    - kubectl config view -o jsonpath='{.users[*].name}'
-  tags:
-    - conductor-50
+#job_debug:
+#  stage: debug
+#  script:
+#    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
+#    - echo "==== DEBUG KUBECONFIG ====."
+#    - kubectl config view --raw
+#    - kubectl config get-contexts
+#    - kubectl config view -o jsonpath='{.users[*].name}'
+#  tags:
+#    - conductor-50
 
 Build development:
   stage: build_development
