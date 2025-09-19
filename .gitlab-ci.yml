@@ -1,7 +1,7 @@
 stages:
   - build_development
   - deploy_development
-#  - rollback_development
+  - rollback_development
 
 variables:
   DOCKER_DRIVER: overlay2
@@ -23,6 +23,7 @@ Build development:
     - ls -lah ./git_buildNumber.sh
     - chmod +x git_buildNumber.sh
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
+    - export CONTAINER_ID=$(docker ps -q --filter "expose=8080")
   script:
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
     - docker login --username ${HARBOR_USER} --password ${HARBOR_PASSWORD} ${REGISTRY}
@@ -41,31 +42,31 @@ Build development:
       - last_successful_commit.txt
     expire_in: 7 days
 
+#deploy_development:
+#  stage: deploy_development
+#  script:
+#    - ls -lah  ~/.kube
+#    - kubectl --kubeconfig ~/.kube/config apply -f values-iconpln-conductor-be-dev.yaml
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "development-grpc"'
+#  tags:
+#    - conductor-50
 
 deploy_development:
   stage: deploy_development
   before_script:
-    # inject kubeconfig
-    - mkdir -p ~/.kube
     - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
     - kubectl config set-cluster ${HELM_NS}-cluster --server=https://redis.poc:6443 --insecure-skip-tls-verify=true
     - kubectl config set-context ${HELM_NS}-context --cluster=${HELM_NS}-cluster --user=default
     - kubectl config use-context ${HELM_NS}-context
-    # ambil build version dari artifact
-    - export BUILD_VERSION=$(cat last_successful_commit.txt)
   script:
-    - echo "Deploying version: development-v${BUILD_VERSION}"
+    - echo "$KUBECONFIG_DATA"
+    - ls -lah ~/.kube
     - kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'
-    - helm upgrade --install ${HELM_NAME} ${REGISTRY}/${HELM_CHART} \
-      --namespace ${HELM_NS} \
-      --create-namespace \
-      --set nameOverride=${HELM_NAME} \
-      --set fullnameOverride=${HELM_NAME} \
-      --version ${HELM_VERSION} \
-      --set image.repository=${IMAGE_NAME_SERVER} \
-      --set image.tag=development-v${BUILD_VERSION} \
-      --set envFrom[0].secretRef.name=${HELM_NAME}-secret-${BUILD_VERSION} \
-      --values ${HELM_VALUES}
+    - helm upgrade --install ${HELM_NAME} ${REGISTRY}/${HELM_CHART} --set nameOverride=${HELM_NAME} --set fullnameOverride=${HELM_NAME} --version ${HELM_VERSION} --set image.repository=${IMAGE_NAME_SERVER} --set image.tag=development-v$(cat last_successful_commit.txt) --namespace ${HELM_NS} --set envFrom[0].secretRef.name=${HELM_NAME}-secret-${BUILD_VERSION} --values ${HELM_VALUES}
+
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
@@ -73,15 +74,15 @@ deploy_development:
   tags:
     - conductor-50
 
-#rollback:
-#  stage: rollback_development
-#  before_script:
-#    - echo "Rolling back..."
-#    - export ROLLBACK_COMMIT_SHA=$(cat last_successful_commit.txt)
-#  script:
-#    - docker service update --image ${REGISTRY}/conductor/conductor-server:backup-development-${ROLLBACK_COMMIT_SHA} conductor_workflow_engine_conductor-engine
-#  rules:
-#    - if: '$ROLLBACK == "true"'
-#      when: always
-#  tags:
-#    - conductor-50
+rollback:
+  stage: rollback_development
+  before_script:
+    - echo "Rolling back to previous version ${ROLLBACK_COMMIT_SHA}..."
+    - export ROLLBACK_COMMIT_SHA=$(cat last_successful_commit.txt)
+  script:
+    - docker service update --image ${REGISTRY}/conductor/conductor-server:backup-development-${ROLLBACK_COMMIT_SHA} conductor_workflow_engine_conductor-engine
+  rules:
+    - if: '$ROLLBACK == "true"'
+      when: always
+  tags:
+    - conductor-50
