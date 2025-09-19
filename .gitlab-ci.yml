@@ -58,7 +58,7 @@ deploy_development:
   stage: deploy_development
   script:
     - ls -lah  ~/.kube
-    - mkdir ~/.kube/module-conductor-dev
+    - touch ~/.kube/module-conductor-dev
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - kubectl apply -f kubernetes/conductor-opt.yaml --kubeconfig ~/.kube/config
     - kubectl set image deployment/conductor-server server=${IMAGE_NAME_SERVER}:${IMAGE_TAG} -n cocnductor
