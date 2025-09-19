@@ -24,6 +24,8 @@ job_debug:
     - kubectl config view --raw
     - kubectl config get-contexts
     - kubectl config view -o jsonpath='{.users[*].name}'
+  tags:
+    - conductor-50
 
 Build development:
   stage: build_development
