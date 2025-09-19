@@ -20,7 +20,7 @@ job_debug:
   stage: debug
   script:
     - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
-    - echo "==== DEBUG KUBECONFIG ===="
+    - echo "==== DEBUG KUBECONFIG ====."
     - kubectl config view --raw
     - kubectl config get-contexts
     - kubectl config view -o jsonpath='{.users[*].name}'
