@@ -58,6 +58,7 @@ deploy_development:
   stage: deploy_development
   script:
     - ls -lah  ~/.kube
+    - mkdir ~/.kube/module-conductor-dev
     - kubectl replace --force -f kubernetes/conductor-dev.yaml --kubeconfig ~/.kube/module-conductor-dev
   rules:
     - if: '$ROLLBACK == "true"'
