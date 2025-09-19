@@ -60,6 +60,7 @@ deploy_development:
     - ls -lah  ~/.kube
     - touch ~/.kube/conductor-50-dev
     - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
+    - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
     - kubectl config view
   script:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
