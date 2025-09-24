@@ -32,4 +32,4 @@ if ! command -v java >/dev/null 2>&1; then
 fi
 
 # Start the Conductor server
-exec java $JAVA_OPTS -javaagent:/opt/opentelemetry-javaagent.jar -Dotel.exporter.otlp.endpoint=http://10.14.211.187:4318 -Dotel.resource.attributes=service.name=CONDUCOTR-OPT -DCONDUCTOR_CONFIG_FILE="$config_file" -jar conductor-server.jar 2>&1 | tee -a /app/logs/server.log
+exec java $JAVA_OPTS -javaagent:/opt/opentelemetry-javaagent.jar -Dotel.exporter.otlp.endpoint=http://10.14.211.187:4318 -Dotel.resource.attributes=service.name=CONDUCOTR-OPT -DCONDUCTOR_CONFIG_FILE="$config_file" -jar /app/libs/conductor-server.jar 2>&1 | tee -a /app/logs/server.log
