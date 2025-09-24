@@ -33,6 +33,7 @@ RUN mkdir -p /app/config /app/logs /app/libs
 # Copy the compiled output to new image
 COPY docker/server/bin /app
 COPY docker/server/config /app/config
+COPY signoz/opentelemetry-javaagent.jar /opt/opentelemetry-javaagent.jar
 
 COPY --from=builder /conductor/*boot*.jar /app/libs/conductor-server.jar
 
