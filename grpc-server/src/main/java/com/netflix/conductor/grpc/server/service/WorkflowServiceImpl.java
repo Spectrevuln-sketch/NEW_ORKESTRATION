@@ -64,8 +64,7 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
         // TODO: better handling of optional 'version'
         final StartWorkflowRequest request = PROTO_MAPPER.fromProto(pbRequest);
         System.out.println("\n\nDATA REQUEST GET INPUT1 : " + request + "\n\n");
-        try {
-            String id =
+        String id =
                     workflowService.startWorkflow(
                             pbRequest.getName(),
                             GRPC_HELPER.optional(request.getVersion()),
@@ -79,15 +78,30 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
             response.onNext(
                     WorkflowServicePb.StartWorkflowResponse.newBuilder().setWorkflowId(id).build());
             response.onCompleted();
-        } catch (NotFoundException nfe) {
-            response.onError(
-                    Status.NOT_FOUND
-                            .withDescription("No such workflow found by name=" + request.getName())
-                            .asRuntimeException());
-        } catch (Exception e) {
-            response.onError(Status.INVALID_ARGUMENT.withDescription("\n\nERROR EXEPTION DATA = " + e.getMessage()).asRuntimeException());
-            GRPC_HELPER.onError(response, e);
-        }
+//        try {
+//            String id =
+//                    workflowService.startWorkflow(
+//                            pbRequest.getName(),
+//                            GRPC_HELPER.optional(request.getVersion()),
+//                            request.getCorrelationId(),
+//                            request.getPriority(),
+//                            request.getInput(),
+//                            GRPC_HELPER.optional(request.getExternalInputPayloadStoragePath()),
+//                            request.getTaskToDomain(),
+//                            request.getWorkflowDef());
+//
+//            response.onNext(
+//                    WorkflowServicePb.StartWorkflowResponse.newBuilder().setWorkflowId(id).build());
+//            response.onCompleted();
+//        } catch (NotFoundException nfe) {
+//            response.onError(
+//                    Status.NOT_FOUND
+//                            .withDescription("No such workflow found by name=" + request.getName())
+//                            .asRuntimeException());
+//        } catch (Exception e) {
+//            response.onError(Status.INVALID_ARGUMENT.withDescription("\n\nERROR EXEPTION DATA = " + e.getMessage()).asRuntimeException());
+//            GRPC_HELPER.onError(response, e);
+//        }
     }
 
     @Override

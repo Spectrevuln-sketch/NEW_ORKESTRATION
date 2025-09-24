@@ -14,7 +14,7 @@ WORKDIR /conductor
 WORKDIR /server/build/libs
 CMD ["ls", "-l"]
 
-
+RUN ./gradlew conductor-serer:build -x test
 
 # ===========================================================================================================
 # 2. Bin stage

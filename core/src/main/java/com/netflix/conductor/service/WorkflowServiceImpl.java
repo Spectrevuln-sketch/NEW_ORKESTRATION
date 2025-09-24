@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.netflix.conductor.annotations.Audit;
@@ -38,6 +40,7 @@ import com.netflix.conductor.core.utils.Utils;
 @Trace
 @Service
 public class WorkflowServiceImpl implements WorkflowService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(WorkflowServiceImpl.class);
 
     private final WorkflowExecutor workflowExecutor;
     private final ExecutionService executionService;
@@ -59,6 +62,7 @@ public class WorkflowServiceImpl implements WorkflowService {
      * @return the id of the workflow instance that can be use for tracking.
      */
     public String startWorkflow(StartWorkflowRequest startWorkflowRequest) {
+        System.out.println("\n\nDATA REQUEST GET startWorkflowRequest : " + startWorkflowRequest + "\n\n");
         return workflowExecutor.startWorkflow(new StartWorkflowInput(startWorkflowRequest));
     }
 
