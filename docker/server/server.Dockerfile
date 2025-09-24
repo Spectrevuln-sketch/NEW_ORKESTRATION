@@ -11,6 +11,8 @@ LABEL maintainer="Orkes Wibisono <sony.wibisono@iconpln.co.id>"
 COPY ../.. /conductor
 WORKDIR /conductor
 
+RUN mvn clean package -Dquarkus.package.jar.enabled=true -Dquarkus.package.type=uber-jar -Dmaven.test.skip=true
+
 WORKDIR /server/build/libs
 CMD ["ls", "-l"]
 
