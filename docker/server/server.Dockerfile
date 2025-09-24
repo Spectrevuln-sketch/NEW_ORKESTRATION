@@ -10,8 +10,10 @@ LABEL maintainer="Orkes Wibisono <sony.wibisono@iconpln.co.id>"
 #
 COPY ../.. /conductor
 WORKDIR /conductor
+RUN apt-get update && apt-get install -y unzip git
+RUN chmod +x gradlew
 
-RUN ./gradlew conductor-serer:build -x test
+RUN ./gradlew conductor-server:build -x test
 
 WORKDIR /server/build/libs
 CMD ["ls", "-l"]
