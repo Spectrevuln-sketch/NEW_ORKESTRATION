@@ -25,5 +25,5 @@ echo "[INFO] Using config file: $CONFIG_PATH"
 echo "[INFO] Using JAVA_OPTS: $JAVA_OPTS"
 
 # Start the Conductor server
-exec java $JAVA_OPTS -javaagent:/opt/opentelemetry-javaagent.jar -Dotel.exporter.otlp.endpoint=http://10.14.211.187:4318 -Dotel.resource.attributes=service.name=CONDUCOTR-OPT -DCONDUCTOR_CONFIG_FILE="$CONFIG_PATH" -jar conductor-server.jar \
+exec java $JAVA_OPTS -DCONDUCTOR_CONFIG_FILE="$CONFIG_PATH" -jar conductor-server.jar \
   2>&1 | tee -a /app/logs/server.log
