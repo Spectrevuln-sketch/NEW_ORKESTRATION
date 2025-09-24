@@ -194,7 +194,7 @@ spec:
             - containerPort: 8080
           env:
             - name: JAVA_OPTS
-              value: "-Dpolyglot.engine.WarnInterpreterOnly=false -javaagent:/opt/opentelemetry-javaagent.jar -Dotel.exporter.otlp.endpoint=http://10.14.211.187:4318 -Dotel.resource.attributes=service.name=CONDUCOTR-OPT"
+              value: "-Dpolyglot.engine.WarnInterpreterOnly=false"
             - name: CONFIG_PROP
               value: "config-redis.properties"
           resources:
