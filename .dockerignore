@@ -10,7 +10,7 @@ out
 *.iml
 .idea
 .git
-!signoz/opentelemetry-javaagent.jar
+signoz/opentelemetry-javaagent.jar
 
 # UI
 **/node_modules
