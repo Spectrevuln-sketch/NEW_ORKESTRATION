@@ -74,8 +74,8 @@ spec:
           livenessProbe:
             tcpSocket:
               port: 6379
-            exec:
-              command: ["redis-cli", "ping"]
+#            exec:
+#              command: ["redis-cli", "ping"]
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 5
@@ -236,46 +236,3 @@ spec:
       port: 9001
       targetPort: 9001
       nodePort: 30084
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: conductor-ui
-  namespace: conductor
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: conductor-ui
-  template:
-    metadata:
-      labels:
-        app: conductor-ui
-    spec:
-      imagePullSecrets:
-        - name: conductor-stg-registry-secret
-      containers:
-        - name: ui
-          image: 10.1.50.170/conductor/conductor-server:latest
-          imagePullPolicy: "Always"
-          ports:
-            - containerPort: 80
-          resources:
-            limits:
-              memory: "2Gi"
-            requests:
-              memory: "1Gi"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: conductor-ui
-  namespace: conductor
-spec:
-  type: NodePort
-  selector:
-    app: conductor-ui
-  ports:
-    - port: 80
-      targetPort: 80
-      nodePort: 30095

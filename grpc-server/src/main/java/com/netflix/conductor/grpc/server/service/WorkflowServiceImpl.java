@@ -41,7 +41,6 @@ import io.grpc.stub.StreamObserver;
 
 @Service("grpcWorkflowService")
 public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImplBase {
-
     private static final Logger LOGGER = LoggerFactory.getLogger(TaskServiceImpl.class);
     private static final ProtoMapper PROTO_MAPPER = ProtoMapper.INSTANCE;
     private static final GRPCHelper GRPC_HELPER = new GRPCHelper(LOGGER);
@@ -63,7 +62,18 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
 
         // TODO: better handling of optional 'version'
         final StartWorkflowRequest request = PROTO_MAPPER.fromProto(pbRequest);
-        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + request + "\n\n");
+        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + pbRequest.getName() + "\n\n");
+        System.out.printf("REQUEST RESULT : %s", request.getWorkflowDef());
+        LOGGER.info("=== Incoming gRPC Request ===");
+        LOGGER.info("Name: {}", request.getName());
+        LOGGER.info("Version: {}",  request.getVersion());
+        LOGGER.info("CorrelationId: {}", request.getCorrelationId());
+        LOGGER.info("Priority: {}", request.getPriority());
+        LOGGER.info("Input: {}", request.getInput());
+        LOGGER.info("ExternalInputPayloadStoragePath: {}", request.getExternalInputPayloadStoragePath());
+        LOGGER.info("TaskToDomain: {}", request.getTaskToDomain());
+        LOGGER.info("WorkflowDef: {}",  request.getWorkflowDef());
+
         String id =
                     workflowService.startWorkflow(
                             pbRequest.getName(),
@@ -75,6 +85,8 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
                             request.getTaskToDomain(),
                             request.getWorkflowDef());
 
+            LOGGER.info("ID WORKFLOW DATA {}", id);
+            System.out.println("\n\nDATA REQUEST GET INPUT2 : " + id + "\n\n");
             response.onNext(
                     WorkflowServicePb.StartWorkflowResponse.newBuilder().setWorkflowId(id).build());
             response.onCompleted();

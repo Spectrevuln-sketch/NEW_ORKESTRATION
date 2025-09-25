@@ -1,12 +1,10 @@
-#registry
-#10.1.50.170/conductor/conductor-server:development
 version: "3.9"
 
 services:
   conductor-server:
     build:
       context: ../
-      dockerfile: docker/server/Dockerfile
+      dockerfile: docker/server/server.Dockerfile
     container_name: "conductor-server"
     environment:
       - JAVA_OPTS=-Dpolyglot.engine.WarnInterpreterOnly=false

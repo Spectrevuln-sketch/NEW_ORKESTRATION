@@ -5,9 +5,6 @@
 # 0. Builder stage 1
 # ===========================================================================================================
 FROM openjdk:17-bullseye AS builder
-#
-LABEL maintainer="Orkes Wibisono <sony.wibisono@iconpln.co.id>"
-#
 COPY ../.. /conductor
 WORKDIR /conductor
 RUN apt-get update && apt-get install -y unzip git
@@ -15,16 +12,15 @@ RUN chmod +x gradlew
 
 RUN ./gradlew conductor-server:build -x test
 
-WORKDIR /server/build/libs
+WORKDIR /conductor/server/build/libs
 CMD ["ls", "-l"]
 
-
-# ===========================================================================================================
+#
+#===========================================================================================================
 # 2. Bin stage
 # ===========================================================================================================
 FROM alpine:3.19
 
-LABEL maintainer="Orkes Wibisono <sony.wibisono@iconpln.co.id>"
 
 RUN apk add openjdk17
 RUN apk add nginx
@@ -38,13 +34,7 @@ COPY docker/server/bin /app
 COPY docker/server/config /app/config
 COPY signoz/opentelemetry-javaagent.jar /opt/opentelemetry-javaagent.jar
 
-COPY --from=builder /conductor/*boot*.jar /app/libs/conductor-server.jar
-
-# Copy compiled UI assets to nginx www directory
-#WORKDIR /usr/share/nginx/html
-#RUN rm -rf ./*
-#COPY --from=ui-builder /conductor-ui/build/* .
-#COPY nginx/nginx.conf /etc/nginx/http.d/default.conf
+COPY --from=builder /conductor/server/build/libs/*boot*.jar /app/libs/conductor-server.jar
 
 # Copy the files for the server into the app folders
 RUN chmod +x /app/startup.sh

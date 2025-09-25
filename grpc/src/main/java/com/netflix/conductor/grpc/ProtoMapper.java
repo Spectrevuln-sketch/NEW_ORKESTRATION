@@ -99,16 +99,50 @@ public final class ProtoMapper extends AbstractProtoMapper {
      * @return a native Java object representing the value
      */
     @Override
+//    public Object fromProto(Value any) {
+//        switch (any.getKindCase()) {
+//            case NULL_VALUE:
+//                return null;
+//            case BOOL_VALUE:
+//                return any.getBoolValue();
+//            case NUMBER_VALUE:
+//                return any.getNumberValue();
+//            case STRING_VALUE:
+//                return any.getStringValue();
+//            case STRUCT_VALUE:
+//                Struct struct = any.getStructValue();
+//                Map<String, Object> map = new HashMap<>();
+//                for (Map.Entry<String, Value> pair : struct.getFieldsMap().entrySet()) {
+//                    map.put(pair.getKey(), fromProto(pair.getValue()));
+//                }
+//                return map;
+//            case LIST_VALUE:
+//                List<Object> list = new ArrayList<>();
+//                for (Value val : any.getListValue().getValuesList()) {
+//                    list.add(fromProto(val));
+//                }
+//                return list;
+//            default:
+//                throw new ClassCastException("unset Value element: "+any);
+//        }
+//    }
     public Object fromProto(Value any) {
+        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + any.getAllFields() + "\n\n");
         switch (any.getKindCase()) {
             case NULL_VALUE:
-                return null;
+                // default fallback kalau null
+                return "";
             case BOOL_VALUE:
                 return any.getBoolValue();
             case NUMBER_VALUE:
-                return any.getNumberValue();
+                double num = any.getNumberValue();
+                // kalau ternyata kosong (0.0), bisa fallback ke 0 int
+                if (num == Math.rint(num)) { // cek integer
+                    return (int) num;
+                }
+                return num;
             case STRING_VALUE:
-                return any.getStringValue();
+                return any.getStringValue() != null ? any.getStringValue() : "";
             case STRUCT_VALUE:
                 Struct struct = any.getStructValue();
                 Map<String, Object> map = new HashMap<>();
@@ -123,7 +157,8 @@ public final class ProtoMapper extends AbstractProtoMapper {
                 }
                 return list;
             default:
-                throw new ClassCastException("unset Value element: "+any);
+                // fallback kalau tidak ada tipe
+                return "";
         }
     }
 

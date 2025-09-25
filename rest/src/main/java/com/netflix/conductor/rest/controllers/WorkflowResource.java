@@ -75,7 +75,7 @@ public class WorkflowResource {
             @RequestParam(value = "priority", defaultValue = "0", required = false) int priority,
             @RequestBody Map<String, Object> input) {
         String data = workflowService.startWorkflow(name, version, correlationId, priority, input);
-        System.out.println("data SERVICE: " +  data);
+//        System.out.println("data SERVICE: " +  data);
         return  data;
     }
 
