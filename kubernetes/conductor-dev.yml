@@ -35,7 +35,9 @@ metadata:
   namespace: conductor
 data:
   redis.conf: |
-    # Tambahkan isi dari ../server/config/redis.conf di sini
+    bind 0.0.0.0
+    appendonly yes
+    appendfsync everysec
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -54,7 +56,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: redis:latest
+          image: redis:7.2-alpine
           ports:
             - containerPort: 6379
           volumeMounts:
@@ -63,13 +65,15 @@ spec:
             - name: redis-config
               mountPath: /usr/local/etc/redis/
               readOnly: true
-          command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--appendonly", "yes", "--appendfsync", "everysec"]
+          command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
           resources:
             limits:
               memory: "6Gi"
             requests:
               memory: "2Gi"
           livenessProbe:
+            tcpSocket:
+              port: 6379
             exec:
               command: ["redis-cli", "ping"]
             initialDelaySeconds: 10
@@ -185,13 +189,14 @@ spec:
         app: conductor-server
     spec:
       imagePullSecrets:
-        - name: conductor-stg-registry-secret
+        - name: conductor-dev-registry-secret
       containers:
         - name: server
           image: 10.1.50.170/conductor/conductor-server:latest
           imagePullPolicy: "Always"
           ports:
             - containerPort: 8080
+            - containerPort: 9001
           env:
             - name: JAVA_OPTS
               value: "-Dpolyglot.engine.WarnInterpreterOnly=false"
@@ -223,9 +228,14 @@ spec:
   selector:
     app: conductor-server
   ports:
-    - port: 8080
+    - name: http
+      port: 8080
       targetPort: 8080
       nodePort: 30083
+    - name: grpc
+      port: 9001
+      targetPort: 9001
+      nodePort: 30084
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -266,6 +276,6 @@ spec:
   selector:
     app: conductor-ui
   ports:
-    - port: 8080
+    - port: 80
       targetPort: 80
       nodePort: 30095
