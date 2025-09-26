@@ -33,7 +33,7 @@ Build development:
   script:
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
     - docker login --username ${HARBOR_USER} --password ${HARBOR_PASSWORD} ${REGISTRY}
-    - docker build -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
+    - docker build --no-cache -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
     - docker push ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
 
