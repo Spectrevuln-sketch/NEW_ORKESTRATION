@@ -21,7 +21,7 @@ CMD ["ls", "-l"]
 # 1. Builder stage 2
 # ===========================================================================================================
 FROM alpine:3.20 AS ui-builder
-ARG YARN_OPTS
+#ARG YARN_OPTS
 
 LABEL maintainer="Orkes OSS <oss@orkes.io>"
 
@@ -34,7 +34,8 @@ WORKDIR /conductor/ui
 # Include monaco sources into bundle (instead of using CDN)
 ENV REACT_APP_MONACO_EDITOR_USING_CDN=false
 ENV REACT_APP_ENABLE_ERRORS_INSPECTOR=true
-RUN yarn ${YARN_OPTS} install && cp -r node_modules/monaco-editor public/ && yarn ${YARN_OPTS} build
+#RUN yarn ${YARN_OPTS} install && cp -r node_modules/monaco-editor public/ && yarn ${YARN_OPTS} build
+RUN npm install && cp -r node_modules/monaco-editor public/ && npm run build
 RUN ls -ltr
 RUN echo "Done building UI"
 
