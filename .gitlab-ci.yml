@@ -19,6 +19,7 @@ variables:
 Build development:
   stage: build_development
   before_script:
+    - docker system prune -af --volumes || true
     - pwd
     - ls -lah
     - ls -lah ./git_buildNumber.sh
@@ -45,8 +46,8 @@ Build development:
 
 deploy_development:
   stage: deploy_development
-  before_script:
-    - docker system prune -af --volumes || true
+#  before_script:
+#    - docker system prune -af --volumes || true
 #    - ls -lah  ~/.kube
 #    - touch ~/.kube/conductor-50-dev
 #    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
