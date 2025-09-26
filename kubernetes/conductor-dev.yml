@@ -19,7 +19,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: redis-data
+  name: redis-data-dev
   namespace: conductor
 spec:
   accessModes:
@@ -83,7 +83,7 @@ spec:
       volumes:
         - name: redis-storage
           persistentVolumeClaim:
-            claimName: redis-data
+            claimName: redis-data-dev
         - name: redis-config
           configMap:
             name: redis-config
