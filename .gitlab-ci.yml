@@ -20,6 +20,8 @@ Prepare Stage:
   stage: debug
   script:
     - docker system prune -af --volumes || true
+  tags:
+    - conductor-50
 
 Build development:
   stage: build_development
