@@ -5,8 +5,7 @@ stages:
   - rollback_development
 
 variables:
-#  DOCKER_DRIVER: overlay2
-  DOCKER_DRIVER: fuse-overlayfs
+  DOCKER_DRIVER: overlay2
   HARBOR_USER: "rafianda"
   HARBOR_PASSWORD: "Topclass@991"
   HELM_NAME: "conductor-server"
