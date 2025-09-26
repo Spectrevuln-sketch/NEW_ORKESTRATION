@@ -1,20 +1,28 @@
-#
-# conductor:server - Build Conductor UI
-#
 # ===========================================================================================================
-# 1. Builder stage 2
+# 1. Build React UI
 # ===========================================================================================================
 FROM alpine:3.20 AS ui-builder
 
-# Install dependencies
-RUN apk add --update nodejs npm yarn
+RUN apk add --no-cache nodejs npm yarn
 
-COPY . /conductor
 WORKDIR /conductor/ui
+COPY ../../ui ./
 
-# Include monaco sources into bundle (instead of using CDN)
 ENV REACT_APP_MONACO_EDITOR_USING_CDN=false
 ENV REACT_APP_ENABLE_ERRORS_INSPECTOR=true
+
 RUN npm install && cp -r node_modules/monaco-editor public/ && npm run build
-RUN ls -ltr
-RUN echo "Done building UI"
+
+# ===========================================================================================================
+# 2. Runtime (Nginx)
+# ===========================================================================================================
+FROM nginx:1.27-alpine
+
+# Copy hasil build UI
+COPY --from=ui-builder /conductor/ui/build /usr/share/nginx/html
+
+# Copy nginx config custom
+COPY ../../docker/server/nginx/nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
