@@ -15,6 +15,7 @@ package com.netflix.conductor.grpc.server.service;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
@@ -64,6 +65,14 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
 
         // TODO: better handling of optional 'version'
         final StartWorkflowRequest request = PROTO_MAPPER.fromProto(pbRequest);
+        Map<String, Object> input = request.getInput();
+        LOGGER.info("Input: {}", input);
+
+        if (input.containsKey("data")) {
+            Map<String, Object> data = (Map<String, Object>) input.get("data");
+            LOGGER.info("Data.foo = {}", data.get("foo"));
+            LOGGER.info("Data.bar = {}", data.get("bar"));
+        }
         System.out.println("\n\nDATA REQUEST GET INPUT1 : " + pbRequest.getName() + "\n\n");
         System.out.printf("REQUEST RESULT : %s", request.getWorkflowDef());
         LOGGER.info("=== Incoming gRPC Request ===");
@@ -71,7 +80,6 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
         LOGGER.info("Version: {}",  request.getVersion());
         LOGGER.info("CorrelationId: {}", request.getCorrelationId());
         LOGGER.info("Priority: {}", request.getPriority());
-        LOGGER.info("Input: {}", request.getInput());
         LOGGER.info("ExternalInputPayloadStoragePath: {}", request.getExternalInputPayloadStoragePath());
         LOGGER.info("TaskToDomain: {}", request.getTaskToDomain());
         LOGGER.info("WorkflowDef: {}",  request.getWorkflowDef());
@@ -117,6 +125,8 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
 //            GRPC_HELPER.onError(response, e);
 //        }
     }
+
+
 
     @Override
     public void getWorkflows(
