@@ -192,7 +192,7 @@ spec:
         - name: conductor-dev-registry-secret
       containers:
         - name: server
-          image: 10.1.50.170/conductor/conductor-server:latest
+          image: "REGISTERY_IMAGE_SERVER"
           imagePullPolicy: "Always"
           ports:
             - containerPort: 8080

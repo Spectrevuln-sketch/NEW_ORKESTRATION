@@ -16,17 +16,6 @@ variables:
   IMAGE_NAME_SERVER: "${REGISTRY}/conductor/conductor-server"
   IMAGE_NAME_CLIENT: "${REGISTRY}/conductor/conductor-ui"
 
-#job_debug:
-#  stage: debug
-#  script:
-#    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
-#    - echo "==== DEBUG KUBECONFIG ====."
-#    - kubectl config view --raw
-#    - kubectl config get-contexts
-#    - kubectl config view -o jsonpath='{.users[*].name}'
-#  tags:
-#    - conductor-50
-
 Build development:
   stage: build_development
   before_script:
@@ -64,9 +53,9 @@ deploy_development:
 #    - kubectl config view
   script:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
+    - sed -i "s|REPLACE_SERVER_IMAGE|${IMAGE_NAME_SERVER}:${IMAGE_TAG}|g" kubernetes/conductor-dev.yml
     - kubectl apply -f kubernetes/conductor-dev.yml
     - kubectl set image deployment/conductor-server server=${IMAGE_NAME_SERVER}:${IMAGE_TAG} -n conductor
-    - kubectl set image deployment/conductor-ui ui=${IMAGE_NAME_SERVER}:${IMAGE_TAG} -n conductor
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
@@ -74,24 +63,6 @@ deploy_development:
   tags:
     - conductor-50
 
-#deploy_development:
-#  stage: deploy_development
-#  before_script:
-#    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/config
-#    - kubectl config view --minify
-#    - kubectl get ns
-#  script:
-#    - echo "$KUBECONFIG_DATA"
-#    - ls -lah ~/.kube
-#    - kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'
-#    - helm upgrade --install ${HELM_NAME} ${REGISTRY}/${HELM_CHART} --set nameOverride=${HELM_NAME} --set fullnameOverride=${HELM_NAME} --version ${HELM_VERSION} --set image.repository=${IMAGE_NAME_SERVER} --set image.tag=development-v$(cat last_successful_commit.txt) --create-namespace --namespace ${HELM_NS} --set envFrom[0].secretRef.name=${HELM_NAME}-secret-${BUILD_VERSION} --values ${HELM_VALUES}
-#
-#  rules:
-#    - if: '$ROLLBACK == "true"'
-#      when: never
-#    - if: '$CI_COMMIT_BRANCH == "development-grpc"'
-#  tags:
-#    - conductor-50
 
 rollback:
   stage: rollback_development
