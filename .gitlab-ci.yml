@@ -16,12 +16,6 @@ variables:
   REGISTRY: 10.1.50.170
   IMAGE_NAME_SERVER: "${REGISTRY}/conductor/conductor-server"
 
-Prepare Stage:
-  stage: debug
-  script:
-    - docker system prune -af --volumes || true
-  tags:
-    - conductor-50
 
 Build development:
   stage: build_development
@@ -35,6 +29,8 @@ Build development:
   script:
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
     - docker login --username ${HARBOR_USER} --password ${HARBOR_PASSWORD} ${REGISTRY}
+    - docker system prune -af --volumes
+    - docker builder prune -af
     - docker build --no-cache -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
     - docker push ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
