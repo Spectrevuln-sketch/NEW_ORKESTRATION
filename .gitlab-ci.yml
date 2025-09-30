@@ -30,7 +30,7 @@ Build development:
   script:
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
     - podman login --username ${HARBOR_USER} --password ${HARBOR_PASSWORD} ${REGISTRY}
-    - podman build --no-cache -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f podman/server/server.podmanfile .
+    - podman build --no-cache -t ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
     - podman push ${IMAGE_NAME_SERVER}:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
 
