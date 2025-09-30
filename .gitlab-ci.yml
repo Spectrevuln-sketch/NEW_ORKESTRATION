@@ -20,7 +20,7 @@ variables:
 Build development:
   stage: build_development
   before_script:
-    - podman info | grep "Storage Driver"
+  #  - podman info | grep "Storage Driver"
     - pwd
     - ls -lah
     - ls -lah ./git_buildNumber.sh
