@@ -5,7 +5,6 @@ stages:
   - rollback_development
 
 variables:
-  podman_DRIVER: fuse-overlayfs
   HARBOR_USER: "rafianda"
   HARBOR_PASSWORD: "Topclass@991"
   HELM_NAME: "conductor-server"
