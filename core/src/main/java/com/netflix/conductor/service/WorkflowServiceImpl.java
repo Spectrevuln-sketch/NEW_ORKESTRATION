@@ -62,7 +62,7 @@ public class WorkflowServiceImpl implements WorkflowService {
      * @return the id of the workflow instance that can be use for tracking.
      */
     public String startWorkflow(StartWorkflowRequest startWorkflowRequest) {
-        System.out.println("\n\nDATA REQUEST GET startWorkflowRequest : " + startWorkflowRequest + "\n\n");
+        System.out.println("\n\nREQUEST STARTFLOW: "+ startWorkflowRequest.getInput() + "\n\n");
         return workflowExecutor.startWorkflow(new StartWorkflowInput(startWorkflowRequest));
     }
 

@@ -12,12 +12,11 @@
  */
 package com.netflix.conductor.grpc.server.service;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.netflix.conductor.grpc.server.utils.PayloadNormalizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -47,13 +46,15 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
     private static final ProtoMapper PROTO_MAPPER = ProtoMapper.INSTANCE;
     private static final GRPCHelper GRPC_HELPER = new GRPCHelper(LOGGER);
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private final PayloadNormalizer payloadNormalize;
 
     private final WorkflowService workflowService;
     private final int maxSearchSize;
 
     public WorkflowServiceImpl(
-            WorkflowService workflowService,
+            PayloadNormalizer payloadNormalize, WorkflowService workflowService,
             @Value("${workflow.max.search.size:5000}") int maxSearchSize) {
+        this.payloadNormalize = payloadNormalize;
         this.workflowService = workflowService;
         this.maxSearchSize = maxSearchSize;
     }
@@ -62,68 +63,39 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
     public void startWorkflow(
             StartWorkflowRequestPb.StartWorkflowRequest pbRequest,
             StreamObserver<WorkflowServicePb.StartWorkflowResponse> response) {
-
-        // TODO: better handling of optional 'version'
         final StartWorkflowRequest request = PROTO_MAPPER.fromProto(pbRequest);
-        Map<String, Object> input = request.getInput();
-        LOGGER.info("Input: {}", input);
+        Map<String, Object> normalizedInput =
+                payloadNormalize.normalizeInput(pbRequest.getInputMap());
 
-        if (input.containsKey("data")) {
-            Map<String, Object> data = (Map<String, Object>) input.get("data");
-            LOGGER.info("Data.foo = {}", data.get("foo"));
-            LOGGER.info("Data.bar = {}", data.get("bar"));
-        }
-        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + pbRequest.getName() + "\n\n");
-        System.out.printf("REQUEST RESULT : %s", request.getWorkflowDef());
-        LOGGER.info("=== Incoming gRPC Request ===");
-        LOGGER.info("Name: {}", request.getName());
-        LOGGER.info("Version: {}",  request.getVersion());
-        LOGGER.info("CorrelationId: {}", request.getCorrelationId());
-        LOGGER.info("Priority: {}", request.getPriority());
-        LOGGER.info("ExternalInputPayloadStoragePath: {}", request.getExternalInputPayloadStoragePath());
-        LOGGER.info("TaskToDomain: {}", request.getTaskToDomain());
-        LOGGER.info("WorkflowDef: {}",  request.getWorkflowDef());
+        Map<String, Object> safeInput = payloadNormalize.cleanNulls(normalizedInput);
+        System.out.println("DATA PRINT DATA " + safeInput);
 
-        String id =
+
+        try {
+            String id =
                     workflowService.startWorkflow(
                             pbRequest.getName(),
-                            GRPC_HELPER.optional(request.getVersion()),
-                            request.getCorrelationId(),
-                            request.getPriority(),
-                            request.getInput(),
-                            GRPC_HELPER.optional(request.getExternalInputPayloadStoragePath()),
-                            request.getTaskToDomain(),
+                            GRPC_HELPER.optional(pbRequest.getVersion()),
+                            pbRequest.getCorrelationId(),
+                            pbRequest.getPriority(),
+                            safeInput,
+                            GRPC_HELPER.optional(pbRequest.getExternalInputPayloadStoragePath()),
+                            pbRequest.getTaskToDomainMap(),
                             request.getWorkflowDef());
 
-            LOGGER.info("ID WORKFLOW DATA {}", id);
-            System.out.println("\n\nDATA REQUEST GET INPUT2 : " + id + "\n\n");
             response.onNext(
                     WorkflowServicePb.StartWorkflowResponse.newBuilder().setWorkflowId(id).build());
             response.onCompleted();
-//        try {
-//            String id =
-//                    workflowService.startWorkflow(
-//                            pbRequest.getName(),
-//                            GRPC_HELPER.optional(request.getVersion()),
-//                            request.getCorrelationId(),
-//                            request.getPriority(),
-//                            request.getInput(),
-//                            GRPC_HELPER.optional(request.getExternalInputPayloadStoragePath()),
-//                            request.getTaskToDomain(),
-//                            request.getWorkflowDef());
-//
-//            response.onNext(
-//                    WorkflowServicePb.StartWorkflowResponse.newBuilder().setWorkflowId(id).build());
-//            response.onCompleted();
 //        } catch (NotFoundException nfe) {
 //            response.onError(
 //                    Status.NOT_FOUND
 //                            .withDescription("No such workflow found by name=" + request.getName())
 //                            .asRuntimeException());
-//        } catch (Exception e) {
-//            response.onError(Status.INVALID_ARGUMENT.withDescription("\n\nERROR EXEPTION DATA = " + e.getMessage()).asRuntimeException());
-//            GRPC_HELPER.onError(response, e);
 //        }
+        }catch (Exception e) {
+            response.onError(Status.INVALID_ARGUMENT.withDescription("\n\nERROR EXEPTION DATA = " + e.getMessage()).asRuntimeException());
+//            GRPC_HELPER.onError(response, e);
+        }
     }
 
 

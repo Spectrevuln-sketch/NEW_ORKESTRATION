@@ -81,6 +81,8 @@
     "@babel/register": "^7.17.7",
     "@cypress/react": "^5.12.5",
     "@cypress/webpack-dev-server": "^1.8.4",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
     "cypress": "^10.0.3",
     "eslint-plugin-cypress": "^2.12.1",
     "http-server": "^14.1.1",

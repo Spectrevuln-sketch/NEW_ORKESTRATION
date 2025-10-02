@@ -34,7 +34,12 @@ WORKDIR /conductor/ui
 # Include monaco sources into bundle (instead of using CDN)
 ENV REACT_APP_MONACO_EDITOR_USING_CDN=false
 ENV REACT_APP_ENABLE_ERRORS_INSPECTOR=true
-RUN yarn ${YARN_OPTS} install && cp -r node_modules/monaco-editor public/ && yarn ${YARN_OPTS} build
+RUN rm -rf package-lock.json
+RUN npm cache clean --force
+RUN yarn ${YARN_OPTS} install \
+    && yarn add -D typescript @types/node @types/react @types/react-dom \
+    && cp -r node_modules/monaco-editor public/ \
+    && yarn ${YARN_OPTS} build
 RUN ls -ltr
 RUN echo "Done building UI"
 
@@ -63,7 +68,7 @@ COPY --from=builder /conductor/server/build/libs/*boot*.jar /app/libs/conductor-
 WORKDIR /usr/share/nginx/html
 RUN rm -rf ./*
 COPY --from=ui-builder /conductor/ui/build .
-COPY --from=ui-builder /conductor/docker/server/nginx/nginx.conf /etc/nginx/http.d/default.conf
+COPY --from=builder /conductor/docker/server/nginx/nginx.conf /etc/nginx/http.d/default.conf
 
 # Copy the files for the server into the app folders
 RUN chmod +x /app/startup.sh

@@ -1880,7 +1880,7 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
         } else {
             workflowDefinition = input.getWorkflowDefinition();
         }
-
+        System.out.println("\n\nDATA START WORKFLOW " + input +"\n\n\n");
         workflowDefinition = metadataMapperService.populateTaskDefinitions(workflowDefinition);
 
         // perform validations

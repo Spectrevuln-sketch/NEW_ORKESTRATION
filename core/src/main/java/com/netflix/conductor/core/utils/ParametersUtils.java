@@ -144,8 +144,6 @@ public class ParametersUtils {
         DocumentContext documentContext = JsonPath.parse(inputMap, option);
         Map<String, Object> replacedTaskInput = replace(inputParams, documentContext, taskId);
         if (taskDefinition != null && taskDefinition.getInputTemplate() != null) {
-            // If input for a given key resolves to null, try replacing it with one from
-            // inputTemplate, if it exists.
             replacedTaskInput.replaceAll(
                     (key, value) ->
                             (value == null) ? taskDefinition.getInputTemplate().get(key) : value);

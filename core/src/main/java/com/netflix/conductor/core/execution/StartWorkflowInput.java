@@ -37,6 +37,7 @@ public class StartWorkflowInput {
     public StartWorkflowInput() {}
 
     public StartWorkflowInput(StartWorkflowRequest startWorkflowRequest) {
+        System.out.println("START WORKFLOW REQUEST " + startWorkflowRequest.getInput());
         this.name = startWorkflowRequest.getName();
         this.version = startWorkflowRequest.getVersion();
         this.workflowDefinition = startWorkflowRequest.getWorkflowDef();
