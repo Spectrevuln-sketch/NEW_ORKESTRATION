@@ -87,7 +87,7 @@ Deployement Server:
 Build development UI:
   stage: build_development_ui
   before_script:
-      - ls -lah ~/.kube
+  - ls -lah ~/.kube
   - mkdir -p ~/.kube
   - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
   - chmod 600 ~/.kube/conductor-50-dev
