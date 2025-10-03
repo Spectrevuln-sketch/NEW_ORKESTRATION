@@ -25,6 +25,7 @@ Prepare Deployment:
     - ls -lah ./git_buildNumber.sh
     - chmod +x git_buildNumber.sh
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
+    - podman system prune -af
   tags:
     - conductor-50
 
