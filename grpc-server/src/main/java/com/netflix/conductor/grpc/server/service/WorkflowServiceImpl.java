@@ -75,12 +75,13 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
                     workflowService.startWorkflow(
                             pbRequest.getName(),
                             GRPC_HELPER.optional(pbRequest.getVersion()),
-                            pbRequest.getCorrelationId(),
-                            pbRequest.getPriority(),
+                            GRPC_HELPER.optional(pbRequest.getCorrelationId()),
+                            GRPC_HELPER.optional(pbRequest.getPriority()),
                             safeInput,
                             GRPC_HELPER.optional(pbRequest.getExternalInputPayloadStoragePath()),
                             pbRequest.getTaskToDomainMap(),
-                            request.getWorkflowDef());
+                            request.getWorkflowDef()
+                    );
 
             response.onNext(
                     WorkflowServicePb.StartWorkflowResponse.newBuilder().setWorkflowId(id).build());
