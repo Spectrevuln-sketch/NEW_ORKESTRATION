@@ -22,7 +22,7 @@ variables:
 Prepare Deployment:
   stage: prepare
   script:
-    - podman volume prune -af
+    - podman volume prune -f
     - podman system prune -af
   tags:
     - conductor-50
