@@ -65,7 +65,7 @@ Deployement Server:
   script:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - sed -i "s|REPLACE_SERVER_IMAGE|${IMAGE_NAME_SERVER}/conductor-server:${IMAGE_TAG}|g" kubernetes/conductor-dev.yml
-    - kubectl delete secret ${HELM_NS}-${HELM_ENV}-registry-secret -n conductor --ignore-not-found
+    - kubectl -insecure-skip-tls-verify=true delete secret ${HELM_NS}-${HELM_ENV}-registry-secret -n conductor --ignore-not-found
     - kubectl create secret podman-registry ${HELM_NS}-${HELM_ENV}-registry-secret --podman-server=http://${IMAGE_NAME_SERVER}/conductor-server --podman-username=${HARBOR_USER} --podman-password=${HARBOR_PASSWORD} -n conductor
     - kubectl apply -f kubernetes/conductor-dev.yml
     - kubectl set image deployment/conductor-server server=${IMAGE_NAME_SERVER}/conductor-server:${IMAGE_TAG} -n conductor
@@ -117,7 +117,7 @@ Deployment UI:
   script:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - sed -i "s|REGISTERY_IMAGE_UI|${IMAGE_NAME_SERVER}/conductor-ui:${IMAGE_TAG}|g" kubernetes/conductor-dev.yml
-    - kubectl delete secret ${HELM_NS}-${HELM_ENV}-registry-secret -n conductor --ignore-not-found
+    - kubectl -insecure-skip-tls-verify=true delete secret ${HELM_NS}-${HELM_ENV}-registry-secret -n conductor --ignore-not-found
     - kubectl create secret podman-registry ${HELM_NS}-${HELM_ENV}-registry-secret --podman-server=http://${IMAGE_NAME_SERVER}/conductor-ui --podman-username=${HARBOR_USER} --podman-password=${HARBOR_PASSWORD} -n conductor
     - kubectl apply -f kubernetes/conductor-dev.yml
     - kubectl set image deployment/conductor-ui server=${IMAGE_NAME_SERVER}/conductor-ui:${IMAGE_TAG} -n conductor
