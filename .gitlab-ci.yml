@@ -55,7 +55,15 @@ Build development Server:
 
 Deployement Server:
   stage: deploy_development
-#  before_script:
+  before_script:
+    - ls -lah ~/.kube
+    - mkdir -p ~/.kube
+    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
+    - chmod 600 ~/.kube/conductor-50-dev
+    - export KUBECONFIG=~/.kube/conductor-50-dev
+    - kubectl config get-contexts
+    - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
+    - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
 #    - podman system prune -af --volumes || true
 #    - ls -lah  ~/.kube
 #    - touch ~/.kube/conductor-50-dev
@@ -79,12 +87,20 @@ Deployement Server:
 Build development UI:
   stage: build_development_ui
   before_script:
-    - pwd
-    - ls -lah
-    - ls -lah ./git_buildNumber.sh
-    - chmod +x git_buildNumber.sh
-    - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
-    - export CONTAINER_ID=$(podman ps -q --filter "expose=5001")
+      - ls -lah ~/.kube
+  - mkdir -p ~/.kube
+  - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
+  - chmod 600 ~/.kube/conductor-50-dev
+  - export KUBECONFIG=~/.kube/conductor-50-dev
+  - kubectl config get-contexts
+  - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
+  - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
+    #- pwd
+    #- ls -lah
+    #- ls -lah ./git_buildNumber.sh
+    #- chmod +x git_buildNumber.sh
+    #- export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
+    #- export CONTAINER_ID=$(podman ps -q --filter "expose=5001")
   script:
     - echo ${HARBOR_USER} ${HARBOR_PASSWORD}
     - podman login --username ${HARBOR_USER} --password ${HARBOR_PASSWORD} ${REGISTRY}
