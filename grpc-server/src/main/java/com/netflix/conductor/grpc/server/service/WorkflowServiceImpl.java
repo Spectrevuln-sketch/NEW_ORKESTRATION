@@ -68,7 +68,6 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
                 payloadNormalize.normalizeInput(pbRequest.getInputMap());
 
         Map<String, Object> safeInput = payloadNormalize.cleanNulls(normalizedInput);
-        System.out.println("DATA PRINT DATA " + safeInput);
 
 
         try {
