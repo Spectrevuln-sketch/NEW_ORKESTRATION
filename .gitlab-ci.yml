@@ -25,6 +25,8 @@ Prepare Deployment:
     - ls -lah ./git_buildNumber.sh
     - chmod +x git_buildNumber.sh
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
+  tags:
+    - conductor-50
 
 Build development Server:
   stage: build_development
