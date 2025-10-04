@@ -56,18 +56,13 @@ Build development Server:
 Deployement Server:
   stage: deploy_development
   before_script:
-    # - ls -lah ~/.kube
-    # - mkdir -p ~/.kube
-    # - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
-    # - chmod 600 ~/.kube/conductor-50-dev
-    # - export KUBECONFIG=~/.kube/conductor-50-dev
-    # - kubectl config get-contexts
-    # - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
-    # - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
    - podman system prune -af --volumes || true
    - ls -lah  ~/.kube
    - touch ~/.kube/conductor-50-dev
    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
+    - export KUBECONFIG=~/.kube/conductor-50-dev
+    - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
+    - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
    - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
    - kubectl config view
   script:
@@ -131,10 +126,10 @@ Deployment UI:
   #    - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
   #    - kubectl config view
 
-    - ls -lah ~/.kube
-    - export KUBECONFIG=~/.kube/config
-    - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
-    - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
+    # - ls -lah ~/.kube
+    # - export KUBECONFIG=~/.kube/config
+    # - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
+    # - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
 
   script:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
