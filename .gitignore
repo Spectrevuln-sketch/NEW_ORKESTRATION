@@ -38,3 +38,5 @@ build/
 
 
 .qodo
+
+last_successful_commit.txt

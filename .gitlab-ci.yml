@@ -53,14 +53,14 @@ Build development Server:
       - last_successful_commit.txt
     expire_in: 7 days
 
-Deployement Server:
+Deployment Server:
   stage: deploy_development
   before_script:
     - podman system prune -af --volumes || true
-    - ls -lah  ~/.kube
-    - touch ~/.kube/conductor-50-dev
-    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
-    - export KUBECONFIG=~/.kube/conductor-50-dev
+   # - ls -lah  ~/.kube
+   # - touch ~/.kube/conductor-50-dev
+   # - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
+   # - export KUBECONFIG=~/.kube/conductor-50-dev
     # - kubectl config use-context $(kubectl config get-contexts -o name | head -n 1)
     # - CLUSTER_NAME=$(kubectl config view -o jsonpath='{.clusters[0].name}')
     # - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
@@ -73,7 +73,7 @@ Deployement Server:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - sed -i "s|REPLACE_SERVER_IMAGE|${IMAGE_NAME_SERVER}/conductor-server:${IMAGE_TAG}|g" kubernetes/conductor-dev.yml
     # - kubectl --insecure-skip-tls-verify=true delete secret ${HELM_NS}-${HELM_ENV}-registry-secret -n conductor --ignore-not-found
-    - kubectl create secret docker-registry ${HELM_NS}-${HELM_ENV}-registry-secret --docker-server=http://${IMAGE_NAME_SERVER}/conductor-server --docker-username=${HARBOR_USER_OPT} --docker-password=${HARBOR_PASSWORD_OPT} -n conductor
+    #- kubectl create secret docker-registry ${HELM_NS}-${HELM_ENV}-registry-secret --docker-server=http://${IMAGE_NAME_SERVER}/conductor-server --docker-username=${HARBOR_USER_OPT} --docker-password=${HARBOR_PASSWORD_OPT} -n conductor
     - kubectl apply -f kubernetes/conductor-dev.yml
     # - kubectl set image deployment/conductor-server server=${IMAGE_NAME_SERVER}/conductor-server:${IMAGE_TAG} -n conductor
   rules:
@@ -139,9 +139,9 @@ Deployment UI:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - sed -i "s|REGISTERY_IMAGE_UI|${IMAGE_NAME_SERVER}/conductor-ui:${IMAGE_TAG}|g" kubernetes/conductor-dev.yml
     - kubectl --insecure-skip-tls-verify=true delete secret ${HELM_NS}-${HELM_ENV}-registry-secret -n conductor --ignore-not-found
-    - kubectl create secret podman-registry ${HELM_NS}-${HELM_ENV}-registry-secret --podman-server=http://${IMAGE_NAME_SERVER}/conductor-ui --podman-username=${HARBOR_USER_OPT} --podman-password=${HARBOR_PASSWORD_OPT} -n conductor
+    - kubectl create secret docker-registry ${HELM_NS}-${HELM_ENV}-registry-secret --docker-server=http://${IMAGE_NAME_SERVER}/conductor-ui --docker-username=${HARBOR_USER_OPT} --docker-password=${HARBOR_PASSWORD_OPT} -n conductor
     - kubectl apply -f kubernetes/conductor-dev.yml
-    - kubectl set image deployment/conductor-ui server=${IMAGE_NAME_SERVER}/conductor-ui:${IMAGE_TAG} -n conductor
+    - kubectl set image deployment/conductor-ui ui=${IMAGE_NAME_SERVER}/conductor-ui:${IMAGE_TAG} -n conductor
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
