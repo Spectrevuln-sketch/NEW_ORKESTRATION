@@ -61,6 +61,7 @@ Deployement Server:
    - touch ~/.kube/conductor-50-dev
    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
    - export KUBECONFIG=~/.kube/conductor-50-dev
+   - kubectl config use-context $(kubectl config get-contexts -o name | head -n 1)
    - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
    - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
    - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
