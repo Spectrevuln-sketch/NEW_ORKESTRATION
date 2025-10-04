@@ -66,37 +66,37 @@ Deployement Server:
   #  - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
   #  - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
   #  - kubectl config view
-   - podman system prune -af --volumes || true
-   - ls -lah ~/.kube
-   - touch ~/.kube/conductor-50-dev
+    - podman system prune -af --volumes || true
+    - ls -lah ~/.kube
+    - touch ~/.kube/conductor-50-dev
    
    # Debug: Cek apakah KUBECONFIG_DATA ada
-   - echo "Checking KUBECONFIG_DATA variable..."
-   - if [ -z "$KUBECONFIG_DATA" ]; then echo "ERROR: KUBECONFIG_DATA is empty!"; exit 1; fi
-   - echo "KUBECONFIG_DATA length:" $(echo "$KUBECONFIG_DATA" | wc -c)
+    - echo "Checking KUBECONFIG_DATA variable..."
+    - if [ -z "$KUBECONFIG_DATA" ]; then echo "ERROR: KUBECONFIG_DATA is empty!"; exit 1; fi
+    - echo "KUBECONFIG_DATA length:" $(echo "$KUBECONFIG_DATA" | wc -c)
    
    # Decode dengan validasi
-   - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
+    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
    
    # Cek apakah file ter-generate dengan benar
-   - ls -lh ~/.kube/conductor-50-dev
-   - if [ ! -s ~/.kube/conductor-50-dev ]; then echo "ERROR: Kubeconfig file is empty!"; exit 1; fi
+    - ls -lh ~/.kube/conductor-50-dev
+    - if [ ! -s ~/.kube/conductor-50-dev ]; then echo "ERROR: Kubeconfig file is empty!"; exit 1; fi
    
-   - export KUBECONFIG=~/.kube/conductor-50-dev
+    - export KUBECONFIG=~/.kube/conductor-50-dev
    
    # Validasi sebelum use-context
-   - echo "Available contexts:"
-   - kubectl config get-contexts -o name || true
+    - echo "Available contexts:"
+    - kubectl config get-contexts -o name || true
    
    # Use context dengan validasi
-   - CONTEXT_NAME=$(kubectl config get-contexts -o name | head -n 1)
-   - if [ -z "$CONTEXT_NAME" ]; then echo "ERROR: No context found in kubeconfig!"; exit 1; fi
-   - kubectl config use-context "$CONTEXT_NAME"
+    - CONTEXT_NAME=$(kubectl config get-contexts -o name | head -n 1)
+    - if [ -z "$CONTEXT_NAME" ]; then echo "ERROR: No context found in kubeconfig!"; exit 1; fi
+    - kubectl config use-context "$CONTEXT_NAME"
    
-   - CLUSTER_NAME=$(kubectl config view -o jsonpath='{.clusters[0].name}')
-   - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
-   - kubectl config get-contexts
-   - kubectl config view
+    - CLUSTER_NAME=$(kubectl config view -o jsonpath='{.clusters[0].name}')
+    - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
+    - kubectl config get-contexts
+    - kubectl config view
 
   script:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
