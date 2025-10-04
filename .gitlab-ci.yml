@@ -56,16 +56,35 @@ Build development Server:
 Deployement Server:
   stage: deploy_development
   before_script:
+    # - podman system prune -af --volumes || true
+    # - ls -lah  ~/.kube
+    # - touch ~/.kube/conductor-50-dev
+    # - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
+    # - export KUBECONFIG=~/.kube/conductor-50-dev
+    # - kubectl config use-context $(kubectl config get-contexts -o name | head -n 1)
+    # - CLUSTER_NAME=$(kubectl config view -o jsonpath='{.clusters[0].name}')
+    # - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
+    # - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
+    # - kubectl config view
     - podman system prune -af --volumes || true
-    - ls -lah  ~/.kube
+    - ls -lah ~/.kube
     - touch ~/.kube/conductor-50-dev
+    - echo "KUBECONFIG_DATA length:" $(echo "$KUBECONFIG_DATA" | wc -c)
     - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
+    - ls -lh ~/.kube/conductor-50-dev
+    - head -5 ~/.kube/conductor-50-dev
     - export KUBECONFIG=~/.kube/conductor-50-dev
-    - kubectl config use-context $(kubectl config get-contexts -o name | head -n 1)
+    - echo "Available contexts:"
+    - kubectl config get-contexts -o name
+    - kubectl config get-contexts
+    - CONTEXT_NAME=$(kubectl config get-contexts -o name | head -n 1)
+    - echo "Using context: $CONTEXT_NAME"
+    - kubectl config use-context "$CONTEXT_NAME"
     - CLUSTER_NAME=$(kubectl config view -o jsonpath='{.clusters[0].name}')
     - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
     - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
     - kubectl config view
+      
 
 
   script:
