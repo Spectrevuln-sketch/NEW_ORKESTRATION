@@ -123,13 +123,19 @@ Build development UI:
 
 Deployment UI:
   stage: deploy_development_ui
-  #  before_script:
+  before_script:
   #    - podman system prune -af --volumes || true
   #    - ls -lah  ~/.kube
   #    - touch ~/.kube/conductor-50-dev
   #    - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
   #    - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
   #    - kubectl config view
+
+    - ls -lah ~/.kube
+    - export KUBECONFIG=~/.kube/config
+    - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
+    - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
+
   script:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - sed -i "s|REGISTERY_IMAGE_UI|${IMAGE_NAME_SERVER}/conductor-ui:${IMAGE_TAG}|g" kubernetes/conductor-dev.yml
