@@ -70,16 +70,13 @@ Deployment Server:
     # - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
     # - kubectl --kubeconfig ~/.kube/conductor-50-dev config get-contexts
     # - kubectl config view
-
-
-
   script:
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - sed -i "s|REGISTERY_IMAGE_SERVER|${REGISTRY_SERVER}${IMAGE_NAME_UI}/conductor-server:${IMAGE_TAG}|g" kubernetes/conductor-dev.yml
     - kubectl -insecure-skip-tls-verify=true delete secret ${HELM_NS}-${HELM_ENV}-registry-secret -n conductor --ignore-not-found
 #    - kubectl create secret docker-registry ${HELM_NS}-${HELM_ENV}-registry-secret --docker-server=http://${REGISTRY_SERVER}${IMAGE_NAME_UI}/conductor-server --docker-username=${HARBOR_USER} --docker-password=${HARBOR_PASSWORD} -n conductor
     - kubectl apply -f kubernetes/conductor-dev.yml
-     - kubectl set image deployment/conductor-server server=${REGISTRY_SERVER}${IMAGE_NAME_SERVER}/conductor-server:${IMAGE_TAG} -n conductor
+    - kubectl set image deployment/conductor-server server=${REGISTRY_SERVER}${IMAGE_NAME_SERVER}/conductor-server:${IMAGE_TAG} -n conductor
   rules:
     - if: '$ROLLBACK == "true"'
       when: never
