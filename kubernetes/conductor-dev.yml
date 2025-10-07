@@ -254,7 +254,7 @@ spec:
         app: conductor-ui
     spec:
       imagePullSecrets:
-        - name: conductor-dev-registry-secret
+        - name: conductor-dev-registry-secrett
       containers:
         - name: ui
           image: "REGISTERY_IMAGE_UI"
