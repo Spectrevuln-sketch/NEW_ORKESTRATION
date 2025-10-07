@@ -10,7 +10,7 @@ variables:
   HARBOR_USER_OPT: "sysadmin"
   HARBOR_USER_SERVER: "rafianda"
   HARBOR_PASSWORD_OPT: "Icon*123#"
-  HARBOR_PASSWORD_SERVER: "opclass@991"
+  HARBOR_PASSWORD_SERVER: "Topclass@991"
   HELM_NAME: "conductor-server"
   HELM_NS: "conductor"
   HELM_ENV: "dev"
