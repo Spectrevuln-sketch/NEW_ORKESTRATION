@@ -206,11 +206,9 @@ spec:
             requests:
               memory: "1Gi"
               cpu: "1"
-              ephemeral-storage: "1Gi"
             limits:
               memory: "2Gi"
               cpu: "2"
-              ephemeral-storage: "2Gi"
           livenessProbe:
             httpGet:
               path: /health
