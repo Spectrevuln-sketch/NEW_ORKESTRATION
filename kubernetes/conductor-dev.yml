@@ -257,7 +257,7 @@ spec:
         - name: conductor-dev-registry-secrett
       containers:
         - name: ui
-          image: "REGISTERY_IMAGE_UI"
+          image: "10.99.20.63/conductor-opt/conductor-ui:development-v1"
           imagePullPolicy: "Always"
           ports:
             - containerPort: 80
