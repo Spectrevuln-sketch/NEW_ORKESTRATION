@@ -56,7 +56,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: redis:lastest
+          image: redis:latest
           ports:
             - containerPort: 6379
           volumeMounts:
