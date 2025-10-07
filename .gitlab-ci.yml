@@ -40,7 +40,7 @@ Build development Server:
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
   script:
     - echo ${HARBOR_USER_SERVER} ${HARBOR_PASSWORD_SERVER}
-    - podman login --username ${HARBOR_USER_SERVER} --password ${HARBOR_PASSWORD_SERVER} ${REGISTRY}
+    - podman login --username ${HARBOR_USER_SERVER} --password ${HARBOR_PASSWORD_SERVER} ${REGISTRY_SERVER}
     - podman build --no-cache -t ${REGISTRY_SERVER}${IMAGE_NAME_SERVER}/conductor-server:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
     - podman push ${REGISTRY_SERVER}${IMAGE_NAME_SERVER}/conductor-server:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
@@ -105,7 +105,7 @@ Build development UI:
     - export CONTAINER_ID=$(podman ps -q --filter "expose=5001")
   script:
     - echo ${HARBOR_USER_OPT} ${HARBOR_PASSWORD_OPT}
-    - podman login --username ${HARBOR_USER_OPT} --password ${HARBOR_PASSWORD_OPT} ${REGISTRY}
+    - podman login --username ${HARBOR_USER_OPT} --password ${HARBOR_PASSWORD_OPT} ${REGISTRY_UI}
     - podman build --no-cache -t ${REGISTRY_UI}${IMAGE_NAME_SERVER}/conductor-ui:development-v${BUILD_VERSION} -f docker/ui/ui.Dockerfile .
     - podman push ${REGISTRY_UI}${IMAGE_NAME_SERVER}/conductor-ui:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
