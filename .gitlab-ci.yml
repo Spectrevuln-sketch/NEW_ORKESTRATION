@@ -8,15 +8,15 @@ stages:
 
 variables:
   HARBOR_USER_OPT: "sysadmin"
-  HARBOR_USER_SERVER: "rafianda"
+  #HARBOR_USER_SERVER: "rafianda"
   HARBOR_PASSWORD_OPT: "Icon*123#"
-  HARBOR_PASSWORD_SERVER: "opclass@991"
+  #HARBOR_PASSWORD_SERVER: "Topclass@991"
   HELM_NAME: "conductor-server"
   HELM_NS: "conductor"
   HELM_ENV: "dev"
   HELM_CHART: "iconpln"
   HELM_VERSION: "1.0.2"
-  REGISTRY_SERVER: 10.1.50.170
+  #REGISTRY_SERVER: 10.1.50.170
   REGISTRY_UI: 10.99.20.63
   IMAGE_NAME_SERVER: "/conductor"
   IMAGE_NAME_UI: "/conductor-opt"
@@ -40,10 +40,10 @@ Build development Server:
     - chmod +x git_buildNumber.sh
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
   script:
-    - echo ${HARBOR_USER_SERVER} ${HARBOR_PASSWORD_SERVER}
-    - podman login --username ${HARBOR_USER_SERVER} --password ${HARBOR_PASSWORD_SERVER} ${REGISTRY_SERVER}
-    - podman build --no-cache -t ${REGISTRY_SERVER}${IMAGE_NAME_SERVER}/conductor-server:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
-    - podman push ${REGISTRY_SERVER}${IMAGE_NAME_SERVER}/conductor-server:development-v${BUILD_VERSION}
+    - echo ${HARBOR_USER_OPT} ${HARBOR_PASSWORD_OPT}
+    - podman login --username ${HARBOR_USER_OPT} --password ${HARBOR_PASSWORD_OPT} ${REGISTRY_UI}
+    - podman build --no-cache -t ${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-server:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
+    - podman push ${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-server:development-v${BUILD_VERSION}
     - echo ${BUILD_VERSION} > last_successful_commit.txt
 
   rules:
