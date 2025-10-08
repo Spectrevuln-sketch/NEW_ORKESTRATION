@@ -5,13 +5,13 @@
   replicaCount: 2
 
   image:
-    repository: 10.1.50.170/conductor/conductor-server
+    repository: 10.99.20.63/conductor/conductor-server
     pullPolicy: Always
     # Overrides the image tag whose default is the chart appVersion.
     tag: "v1.0"
 
   imagePullSecrets:
-    - name: docker-registry-conductor-server
+    - name: conductor-dev-registry-secret
   nameOverride: ""
   fullnameOverride: "conductor-iconpln-dev"
 
@@ -52,8 +52,8 @@
       nginx.ingress.kubernetes.io/rewrite-target: /
       kubernetes.io/tls-acme: "true"
       nginx.ingress.kubernetes.io/proxy-body-size: 100m
-      nginx.ingress.kubernetes.io/cors-allow-origin: http://10.99.8.50
-      nginx.ingress.kubernetes.io/enable-cors: "true"
+#      nginx.ingress.kubernetes.io/cors-allow-origin: http://10.99.8.50
+#      nginx.ingress.kubernetes.io/enable-cors: "true"
     hosts:
       - host: 10.99.8.50
         paths:
@@ -67,13 +67,19 @@
     tls:
       - hosts:
         - 10.99.8.50
-        secretName: conductor-iconpln-dev-secret
+        secretName: conductor-dev-registry-secret
 
     #  - secretName: chart-example-tls
     #    hosts:
     #      - chart-example.local
 
-  resources: {}
+  resources:
+    requests:
+      memory: "1Gi"
+      cpu: "1"
+    limits:
+      memory: "2Gi"
+      cpu: "2"
     # We usually recommend not to specify default resources and to leave this as a conscious
     # choice for the user. This also increases chances charts run on environments with little
     # resources, such as Minikube. If you do want to specify resources, uncomment the following

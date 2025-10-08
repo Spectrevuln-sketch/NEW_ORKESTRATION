@@ -3,6 +3,7 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: conductor
+
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -124,7 +125,7 @@ spec:
         - name: elasticsearch
           image: docker.elastic.co/elasticsearch/elasticsearch:7.17.11
           ports:
-            - containerPort: 9200
+            - containerPort: 9300
           env:
             - name: ES_JAVA_OPTS
               value: "-Xms1g -Xmx2g"
@@ -147,7 +148,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /_cluster/health
-              port: 9200
+              port: 9300
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 5
@@ -170,8 +171,8 @@ spec:
   selector:
     app: conductor-elasticsearch
   ports:
-    - port: 9200
-      targetPort: 9200
+    - port: 9300
+      targetPort: 9300
 ---
 apiVersion: apps/v1
 kind: Deployment
