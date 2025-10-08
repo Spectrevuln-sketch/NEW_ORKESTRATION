@@ -127,7 +127,7 @@ public class WorkflowServiceImpl implements WorkflowService {
 
         StartWorkflowInput startWorkflowInput = new StartWorkflowInput();
         startWorkflowInput.setName(workflowDef.getName());
-        startWorkflowInput.setVersion(workflowDef.getVersion());
+        startWorkflowInput.setVersion(Integer.valueOf(workflowDef.getVersion()));
         startWorkflowInput.setCorrelationId(correlationId);
         startWorkflowInput.setPriority(priority);
         startWorkflowInput.setWorkflowInput(input);
@@ -220,8 +220,8 @@ public class WorkflowServiceImpl implements WorkflowService {
      */
     public List<String> getRunningWorkflows(
             String workflowName, Integer version, Long startTime, Long endTime) {
-        if (Optional.ofNullable(startTime).orElse(0L) != 0
-                && Optional.ofNullable(endTime).orElse(0L) != 0) {
+        if (Optional.ofNullable(startTime).orElse(Long.valueOf(0L)) != 0
+                && Optional.ofNullable(endTime).orElse(Long.valueOf(0L)) != 0) {
             return workflowExecutor.getWorkflows(workflowName, version, startTime, endTime);
         } else {
             version =
@@ -230,7 +230,7 @@ public class WorkflowServiceImpl implements WorkflowService {
                                     () -> {
                                         WorkflowDef workflowDef =
                                                 metadataService.getWorkflowDef(workflowName, null);
-                                        return workflowDef.getVersion();
+                                        return (Integer) workflowDef.getVersion();
                                     });
             return workflowExecutor.getRunningWorkflowIds(workflowName, version);
         }

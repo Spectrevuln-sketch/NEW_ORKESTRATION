@@ -227,7 +227,7 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
         workflow.getTasks().clear();
         workflow.setReasonForIncompletion(null);
         workflow.setFailedTaskId(null);
-        workflow.setCreateTime(System.currentTimeMillis());
+        workflow.setCreateTime(Long.valueOf(System.currentTimeMillis()));
         workflow.setEndTime(0);
         workflow.setLastRetriedTime(0);
         // Change the status to running
@@ -856,7 +856,7 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
                             task,
                             taskQueueName,
                             task.getStatus().name(),
-                            callBack);
+                            (Object) callBack);
                 } catch (Exception e) {
                     // Throw exceptions on queue postpone, this would impact task execution
                     String errorMsg =

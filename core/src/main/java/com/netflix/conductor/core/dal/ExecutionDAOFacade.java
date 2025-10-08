@@ -285,7 +285,7 @@ public class ExecutionDAOFacade {
      * @return the id of the updated workflow
      */
     public String updateWorkflow(WorkflowModel workflowModel) {
-        workflowModel.setUpdatedTime(System.currentTimeMillis());
+        workflowModel.setUpdatedTime(Long.valueOf(System.currentTimeMillis()));
         if (workflowModel.getStatus().isTerminal()) {
             workflowModel.setEndTime(System.currentTimeMillis());
         }
@@ -386,7 +386,7 @@ public class ExecutionDAOFacade {
                 indexDAO.updateWorkflow(
                         workflow.getWorkflowId(),
                         new String[] {RAW_JSON_FIELD, ARCHIVED_FIELD},
-                        new Object[] {objectMapper.writeValueAsString(workflow), true});
+                        new Object[] {objectMapper.writeValueAsString(workflow), (Object) true});
             } else {
                 throw new IllegalArgumentException(
                         String.format(
@@ -547,7 +547,7 @@ public class ExecutionDAOFacade {
                         workflow.getWorkflowId(),
                         task.getTaskId(),
                         new String[] {ARCHIVED_FIELD},
-                        new Object[] {true});
+                        new Object[] {(Object) true});
             } else {
                 throw new IllegalArgumentException(
                         String.format(
@@ -647,10 +647,8 @@ public class ExecutionDAOFacade {
             int taskExecLogSizeLimit = properties.getTaskExecLogSizeLimit();
             if (logs.size() > taskExecLogSizeLimit) {
                 LOGGER.warn(
-                        "Task Execution log size: {} for taskId: {} exceeds the limit: {}",
-                        logs.size(),
-                        logs.get(0).getTaskId(),
-                        taskExecLogSizeLimit);
+                        "Task Execution log size: {} for taskId: {} exceeds the limit: {}"
+                );
                 logs = logs.stream().limit(taskExecLogSizeLimit).collect(Collectors.toList());
             }
             if (properties.isAsyncIndexingEnabled()) {

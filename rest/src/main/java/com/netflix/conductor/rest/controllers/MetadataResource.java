@@ -68,6 +68,7 @@ public class MetadataResource {
     public WorkflowDef get(
             @PathVariable("name") String name,
             @RequestParam(value = "version", required = false) Integer version) {
+        System.out.println("WORKFLOW HIT DATA " + name);
         return metadataService.getWorkflowDef(name, version);
     }
 

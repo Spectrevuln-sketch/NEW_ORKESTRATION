@@ -74,7 +74,7 @@ public class WorkflowResource {
             @RequestParam(value = "correlationId", required = false) String correlationId,
             @RequestParam(value = "priority", defaultValue = "0", required = false) int priority,
             @RequestBody Map<String, Object> input) {
-        String data = workflowService.startWorkflow(name, version, correlationId, priority, input);
+        String data = workflowService.startWorkflow(name, version, correlationId, Integer.valueOf(priority), input);
 //        System.out.println("data SERVICE: " +  data);
         return  data;
     }
@@ -128,7 +128,7 @@ public class WorkflowResource {
             @RequestParam(value = "version", defaultValue = "1", required = false) int version,
             @RequestParam(value = "startTime", required = false) Long startTime,
             @RequestParam(value = "endTime", required = false) Long endTime) {
-        return workflowService.getRunningWorkflows(workflowName, version, startTime, endTime);
+        return workflowService.getRunningWorkflows(workflowName, Integer.valueOf(version), startTime, endTime);
     }
 
     @PutMapping("/decide/{workflowId}")
