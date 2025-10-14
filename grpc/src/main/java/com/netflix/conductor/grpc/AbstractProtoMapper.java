@@ -582,7 +582,29 @@ public abstract class AbstractProtoMapper {
         to.setCorrelationId( from.getCorrelationId() );
         Map<String, Object> inputMap = new HashMap<String, Object>();
         for (Map.Entry<String, Value> pair : from.getInputMap().entrySet()) {
-            inputMap.put( pair.getKey(), fromProto( pair.getValue() ) );
+//            if (pair.getValue().hasNullValue()){
+//                inputMap.put(pair.getKey(), "");
+//            }else{
+//                inputMap.put( pair.getKey(), fromProto( pair.getValue() ) );
+//            }
+            Value value = pair.getValue();
+
+            if (value == null || value.hasNullValue()) {
+                inputMap.put(pair.getKey(), "");
+                continue;
+            }
+
+            switch (value.getKindCase()) {
+                case STRING_VALUE:
+                case NUMBER_VALUE:
+                case BOOL_VALUE:
+                case STRUCT_VALUE:
+                case LIST_VALUE:
+                    inputMap.put(pair.getKey(), fromProto(value));
+                    break;
+                default:
+                    inputMap.put(pair.getKey(), "");
+            }
         }
         to.setInput(inputMap);
         to.setTaskToDomain( from.getTaskToDomainMap() );

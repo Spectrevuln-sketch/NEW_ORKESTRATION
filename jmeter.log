@@ -1,0 +1,138 @@
+2025-10-13 16:47:45,527 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2025-10-13 16:47:45,556 INFO o.a.j.JMeter: Loading user properties from: C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current\bin\user.properties
+2025-10-13 16:47:45,557 INFO o.a.j.JMeter: Loading system properties from: C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current\bin\system.properties
+2025-10-13 16:47:45,565 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2025-10-13 16:47:45,565 INFO o.a.j.JMeter: Version 5.6.3
+2025-10-13 16:47:45,565 INFO o.a.j.JMeter: java.version=11.0.28
+2025-10-13 16:47:45,565 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2025-10-13 16:47:45,565 INFO o.a.j.JMeter: os.name=Windows 11
+2025-10-13 16:47:45,566 INFO o.a.j.JMeter: os.arch=amd64
+2025-10-13 16:47:45,566 INFO o.a.j.JMeter: os.version=10.0
+2025-10-13 16:47:45,566 INFO o.a.j.JMeter: file.encoding=Cp1252
+2025-10-13 16:47:45,566 INFO o.a.j.JMeter: java.awt.headless=null
+2025-10-13 16:47:45,566 INFO o.a.j.JMeter: Max memory     =1073741824
+2025-10-13 16:47:45,566 INFO o.a.j.JMeter: Available Processors =12
+2025-10-13 16:47:45,573 INFO o.a.j.JMeter: Default Locale=English (EN)
+2025-10-13 16:47:45,573 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2025-10-13 16:47:45,573 INFO o.a.j.JMeter: JMeterHome=C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current
+2025-10-13 16:47:45,573 INFO o.a.j.JMeter: user.dir  =C:\Users\gerry.yahya\PROJECT\CONDUCTOR_OPT
+2025-10-13 16:47:45,574 INFO o.a.j.JMeter: PWD       =C:\Users\gerry.yahya\PROJECT\CONDUCTOR_OPT
+2025-10-13 16:47:45,578 INFO o.a.j.JMeter: IP: 10.14.67.67 Name: sonwib0lapwin0 FullName: sonwib0lapwin0.iconpln.co.id
+2025-10-13 16:47:45,589 INFO o.a.j.JMeter: Loaded icon properties from org/apache/jmeter/images/icon.properties
+2025-10-13 16:47:45,798 INFO o.a.j.JMeterGuiLauncher: Setting LAF to: com.github.weisj.darklaf.DarkLaf:com.github.weisj.darklaf.theme.DarculaTheme
+2025-10-13 16:47:46,774 INFO o.a.j.r.ClassFinder: Will scan jar C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current\lib\ext\jmeter-grpc-client-sampler.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2025-10-13 16:47:47,822 INFO o.a.j.r.ClassFinder: Will scan jar C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current\lib\ext\conductor-server-boot.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2025-10-13 16:47:47,894 INFO o.a.j.r.ClassFinder: Will scan jar C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current\lib\ext\jmeter-grpc-client-sampler.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2025-10-13 16:47:47,914 INFO o.a.j.r.ClassFinder: Will scan jar C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current\lib\ext\conductor-server-boot.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2025-10-13 16:47:48,788 WARN o.a.j.t.BeanInfoSupport: Localized strings not available for bean class vn.zalopay.jmeter.grpc.client.GrpcClientSampler
+java.util.MissingResourceException: Can't find bundle for base name vn.zalopay.jmeter.grpc.client.GrpcClientSamplerResources, locale en_EN
+	at java.base/java.util.ResourceBundle.throwMissingResourceException(ResourceBundle.java:2055) ~[?:?]
+	at java.base/java.util.ResourceBundle.getBundleImpl(ResourceBundle.java:1689) ~[?:?]
+	at java.base/java.util.ResourceBundle.getBundleImpl(ResourceBundle.java:1593) ~[?:?]
+	at java.base/java.util.ResourceBundle.getBundleImpl(ResourceBundle.java:1556) ~[?:?]
+	at java.base/java.util.ResourceBundle.getBundle(ResourceBundle.java:932) ~[?:?]
+	at org.apache.jmeter.testbeans.BeanInfoSupport.<init>(BeanInfoSupport.java:126) ~[ApacheJMeter_core.jar:5.6.3]
+	at vn.zalopay.jmeter.grpc.client.GrpcClientSamplerBeanInfo.<init>(GrpcClientSamplerBeanInfo.java:20) ~[jmeter-grpc-client-sampler.jar:?]
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:?]
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62) ~[?:?]
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:?]
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:490) ~[?:?]
+	at java.base/java.lang.Class.newInstance(Class.java:584) ~[?:?]
+	at java.desktop/com.sun.beans.finder.InstanceFinder.instantiate(InstanceFinder.java:98) ~[?:?]
+	at java.desktop/com.sun.beans.finder.InstanceFinder.find(InstanceFinder.java:66) ~[?:?]
+	at java.desktop/com.sun.beans.finder.BeanInfoFinder.find(BeanInfoFinder.java:41) ~[?:?]
+	at java.desktop/java.beans.Introspector.findExplicitBeanInfo(Introspector.java:467) ~[?:?]
+	at java.desktop/java.beans.Introspector.<init>(Introspector.java:417) ~[?:?]
+	at java.desktop/java.beans.Introspector.getBeanInfo(Introspector.java:195) ~[?:?]
+	at org.apache.jmeter.testbeans.gui.TestBeanGUI.<init>(TestBeanGUI.java:169) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.gui.util.MenuFactory.getGUIComponent(MenuFactory.java:210) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.gui.util.MenuFactory.initializeMenus(MenuFactory.java:159) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.gui.util.MenuFactory.<clinit>(MenuFactory.java:108) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.gui.TestPlanGui.createPopupMenu(TestPlanGui.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.gui.tree.JMeterTreeNode.createPopupMenu(JMeterTreeNode.java:184) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.gui.action.EditCommand.doAction(EditCommand.java:49) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.gui.action.ActionRouter.performAction(ActionRouter.java:83) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.gui.action.ActionRouter.lambda$actionPerformed$0(ActionRouter.java:65) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:313) ~[?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:770) ~[?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:721) ~[?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:715) ~[?:?]
+	at java.base/java.security.AccessController.doPrivileged(Native Method) ~[?:?]
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:85) ~[?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:740) ~[?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203) ~[?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124) ~[?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:117) ~[?:?]
+	at java.desktop/java.awt.WaitDispatchSupport$2.run(WaitDispatchSupport.java:190) ~[?:?]
+	at java.desktop/java.awt.WaitDispatchSupport$4.run(WaitDispatchSupport.java:235) ~[?:?]
+	at java.desktop/java.awt.WaitDispatchSupport$4.run(WaitDispatchSupport.java:233) ~[?:?]
+	at java.base/java.security.AccessController.doPrivileged(Native Method) ~[?:?]
+	at java.desktop/java.awt.WaitDispatchSupport.enter(WaitDispatchSupport.java:233) ~[?:?]
+	at java.desktop/java.awt.Dialog.show(Dialog.java:1070) ~[?:?]
+	at java.desktop/java.awt.Component.show(Component.java:1716) ~[?:?]
+	at java.desktop/java.awt.Component.setVisible(Component.java:1663) ~[?:?]
+	at java.desktop/java.awt.Window.setVisible(Window.java:1031) ~[?:?]
+	at java.desktop/java.awt.Dialog.setVisible(Dialog.java:1005) ~[?:?]
+	at org.apache.jmeter.SplashScreen.lambda$showScreen$0(SplashScreen.java:95) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:313) [?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:770) [?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:721) [?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:715) [?:?]
+	at java.base/java.security.AccessController.doPrivileged(Native Method) ~[?:?]
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:85) [?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:740) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90) [?:?]
+2025-10-13 16:48:34,710 INFO v.z.j.g.c.GrpcClientSampler: Created GrpcClientSampler
+2025-10-13 17:03:28,109 INFO o.a.j.s.FileServer: Default base='C:\Users\gerry.yahya\PROJECT\CONDUCTOR_OPT'
+2025-10-13 17:03:28,110 INFO o.a.j.s.FileServer: Set new base='C:\Users\gerry.yahya\PROJECT\CONDUCTOR_OPT'
+2025-10-13 17:03:28,396 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2025-10-13 17:03:28,428 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2025-10-13 17:03:28,430 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2025-10-13 17:03:28,452 INFO v.z.j.g.c.GrpcClientSampler: Created GrpcClientSampler
+2025-10-13 17:03:28,464 INFO v.z.j.g.c.GrpcClientSampler: Created GrpcClientSampler
+2025-10-13 17:03:28,464 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2025-10-13 17:03:28,464 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2025-10-13 17:03:28,464 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2025-10-13 17:03:28,464 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2025-10-13 17:03:28,464 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2025-10-13 17:03:28,741 INFO o.a.j.r.ClassFinder: Will scan jar C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current\lib\ext\jmeter-grpc-client-sampler.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2025-10-13 17:03:28,746 INFO o.a.j.r.ClassFinder: Will scan jar C:\Users\gerry.yahya\.sdkman\candidates\jmeter\current\lib\ext\conductor-server-boot.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2025-10-13 17:03:28,764 INFO o.a.j.g.u.JMeterMenuBar: setRunning(true, *local*)
+2025-10-13 17:03:28,807 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Thread Group
+2025-10-13 17:03:28,807 INFO o.a.j.e.StandardJMeterEngine: Starting 1 threads for group Thread Group.
+2025-10-13 17:03:28,807 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2025-10-13 17:03:28,807 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=1 ramp-up=1 delayedStart=false
+2025-10-13 17:03:28,807 INFO v.z.j.g.c.GrpcClientSampler: Created GrpcClientSampler
+2025-10-13 17:03:28,807 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2025-10-13 17:03:28,807 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2025-10-13 17:03:28,807 INFO o.a.j.t.JMeterThread: Thread started: Thread Group 1-1
+2025-10-13 17:03:29,542 ERROR v.z.j.g.c.GrpcClientSampler: Call initGrpcClient has throw an exception: {}
+java.lang.ClassNotFoundException: com.netflix.conductor.service.WorkflowServiceGrpc
+	at java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:476) ~[?:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:594) ~[?:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:527) ~[?:?]
+	at vn.zalopay.jmeter.grpc.utils.GrpcUtils.getBlockingStub(GrpcUtils.java:183) ~[jmeter-grpc-client-sampler.jar:?]
+	at vn.zalopay.jmeter.grpc.client.GrpcClientSampler.initGrpcClient(GrpcClientSampler.java:57) [jmeter-grpc-client-sampler.jar:?]
+	at vn.zalopay.jmeter.grpc.client.GrpcClientSampler.sample(GrpcClientSampler.java:69) [jmeter-grpc-client-sampler.jar:?]
+	at org.apache.jmeter.threads.JMeterThread.doSampling(JMeterThread.java:651) [ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.executeSamplePackage(JMeterThread.java:570) [ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.processSampler(JMeterThread.java:501) [ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:268) [ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:829) [?:?]
+2025-10-13 17:03:29,542 ERROR o.a.j.t.JMeterThread: Error while processing sampler: 'StartWorkflow'.
+java.lang.NullPointerException: null
+	at vn.zalopay.jmeter.grpc.client.GrpcClientSampler.sample(GrpcClientSampler.java:72) ~[jmeter-grpc-client-sampler.jar:?]
+	at org.apache.jmeter.threads.JMeterThread.doSampling(JMeterThread.java:651) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.executeSamplePackage(JMeterThread.java:570) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.processSampler(JMeterThread.java:501) [ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:268) [ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:829) [?:?]
+2025-10-13 17:03:29,548 INFO o.a.j.t.JMeterThread: Thread is done: Thread Group 1-1
+2025-10-13 17:03:29,548 INFO o.a.j.t.JMeterThread: Thread finished: Thread Group 1-1
+2025-10-13 17:03:29,548 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2025-10-13 17:03:29,548 INFO o.a.j.g.u.JMeterMenuBar: setRunning(false, *local*)

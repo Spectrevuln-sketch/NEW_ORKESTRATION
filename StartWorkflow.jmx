@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Condcutor GRPC">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <vn.zalopay.jmeter.grpc.client.GrpcClientSampler guiclass="TestBeanGUI" testclass="vn.zalopay.jmeter.grpc.client.GrpcClientSampler" testname="StartWorkflow">
+          <stringProp name="hostname">10.99.8.50</stringProp>
+          <stringProp name="metaData">{}</stringProp>
+          <stringProp name="method">startWorkflow</stringProp>
+          <stringProp name="packageN">com.netflix.conductor.service</stringProp>
+          <intProp name="port">30084</intProp>
+          <stringProp name="request">com.netflix.conductor.proto.StartWorkflowRequestPb.StartWorkflowRequest</stringProp>
+          <stringProp name="requestBuilderCode">import org.apache.jmeter.threads.JMeterContext;
+import org.apache.jmeter.threads.JMeterVariables;
+import com.netflix.conductor.proto.StartWorkflowRequestPb;
+import com.google.protobuf.Struct;
+import com.google.protobuf.Value;
+import vn.zalopay.jmeter.grpc.client.MessageBuilder;
+
+public class RequestFactory implements MessageBuilder {
+    @Override
+    public com.google.protobuf.Message buildMessage(JMeterContext jmctx) {
+        JMeterVariables vars = jmctx.getVariables();
+
+        // 🧩 Buat input map untuk workflow
+        Struct.Builder inputBuilder = Struct.newBuilder();
+        inputBuilder.putFields(&quot;userId&quot;, Value.newBuilder().setStringValue(&quot;12345&quot;).build());
+        inputBuilder.putFields(&quot;orderId&quot;, Value.newBuilder().setStringValue(&quot;ORD-001&quot;).build());
+        // Tambahkan input lain sesuai kebutuhan workflow kamu
+
+        // 🏗️ Bangun request utama
+        StartWorkflowRequestPb.StartWorkflowRequest request =
+            StartWorkflowRequestPb.StartWorkflowRequest.newBuilder()
+                .setName(&quot;example_workflow&quot;) // ganti dengan nama workflow kamu
+                .setVersion(1)
+                .setCorrelationId(&quot;corr-001&quot;)
+                .setPriority(0)
+                .setInput(inputBuilder)
+                .build();
+
+        return request;
+    }
+}
+</stringProp>
+          <stringProp name="service">WorkflowService</stringProp>
+          <longProp name="timeout">3000</longProp>
+          <boolProp name="useSsl">false</boolProp>
+        </vn.zalopay.jmeter.grpc.client.GrpcClientSampler>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
