@@ -127,17 +127,16 @@ public final class ProtoMapper extends AbstractProtoMapper {
 //        }
 //    }
     public Object fromProto(Value any) {
-        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + any.getAllFields() + "\n\n");
+        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + any.getAllFields().get("thblrek") + "\n\n");
         switch (any.getKindCase()) {
             case NULL_VALUE:
-                // default fallback kalau null
                 return "";
             case BOOL_VALUE:
                 return any.getBoolValue();
             case NUMBER_VALUE:
                 double num = any.getNumberValue();
                 // kalau ternyata kosong (0.0), bisa fallback ke 0 int
-                if (num == Math.rint(num)) { // cek integer
+                if (num == Math.rint(num)) {
                     return (int) num;
                 }
                 return num;

@@ -1,0 +1,241 @@
+Fatal error: java.lang.OutOfMemoryError: Could not commit the memory for an aligned heap chunk, OS may be out of memory.
+Printing instructions (ip=0x00007ffe2194fe2b):
+  0x00007ffe2194fd2b: 0x00 0x00 0x00 0x00 0x90 0xe9 0xcb 0xfe 0xff 0xff 0x48 0x89 0x5c 0x24 0x28 0x48
+  0x00007ffe2194fd3b: 0x89 0x54 0x24 0x50 0x48 0x8d 0x54 0x24 0x40 0x4c 0x8b 0x15 0x5d 0xc8 0x5e 0x00
+  0x00007ffe2194fd4b: 0x48 0x8b 0xca 0xb8 0x00 0x00 0x00 0x00 0x48 0x89 0x54 0x24 0x48 0x41 0xff 0xd2
+  0x00007ffe2194fd5b: 0x90 0x48 0x8b 0x54 0x24 0x48 0x48 0x8b 0x02 0x49 0x89 0x86 0x70 0xfb 0x9d 0x00
+  0x00007ffe2194fd6b: 0xe9 0x39 0xfe 0xff 0xff 0x48 0x8d 0x5c 0x24 0xe8 0x49 0x3b 0x5f 0x08 0x0f 0x86
+  0x00007ffe2194fd7b: 0x51 0xb9 0xf9 0xff 0x55 0x48 0x8b 0xec 0x48 0x8b 0xe3 0xe8 0x95 0xcd 0xf4 0xff
+  0x00007ffe2194fd8b: 0x90 0x48 0x8b 0xd0 0x90 0xe8 0x5b 0x35 0x07 0xff 0x90 0x48 0x8b 0xe5 0x5d 0x41
+  0x00007ffe2194fd9b: 0x83 0x6f 0x10 0x01 0x0f 0x8e 0x6b 0x99 0xdd 0xff 0xc3 0xcc 0xcc 0xcc 0xcc 0xcc
+  0x00007ffe2194fdab: 0xcc 0xcc 0xcc 0xcc 0xcc 0x55 0x48 0x8b 0xec 0x48 0x83 0xec 0x10 0x4c 0x8b 0xc2
+  0x00007ffe2194fdbb: 0x48 0x8b 0x54 0x24 0x18 0x41 0xc7 0x87 0xec 0x00 0x00 0x00 0x01 0x00 0x00 0x00
+  0x00007ffe2194fdcb: 0xf0 0x83 0x04 0x24 0x00 0x49 0xc7 0x47 0x08 0x01 0x00 0x00 0x00 0x41 0xc7 0x87
+  0x00007ffe2194fddb: 0xe8 0x00 0x00 0x00 0xfe 0xfe 0xfe 0x7e 0x4d 0x8b 0xce 0xe8 0x55 0x1e 0xfa 0xff
+  0x00007ffe2194fdeb: 0x90 0xcc 0xcc 0xcc 0xcc 0x55 0x48 0x8b 0xec 0x48 0x83 0xec 0x10 0x4c 0x8b 0xca
+  0x00007ffe2194fdfb: 0x48 0x8b 0x54 0x24 0x18 0x41 0xc7 0x87 0xec 0x00 0x00 0x00 0x01 0x00 0x00 0x00
+  0x00007ffe2194fe0b: 0xf0 0x83 0x04 0x24 0x00 0x49 0xc7 0x47 0x08 0x01 0x00 0x00 0x00 0x41 0xc7 0x87
+  0x00007ffe2194fe1b: 0xe8 0x00 0x00 0x00 0xfe 0xfe 0xfe 0x7e 0x4d 0x8b 0xc6 0xe8 0x15 0x1e 0xfa 0xff
+> 0x00007ffe2194fe2b: 0x90 0xcc 0xcc 0xcc 0xcc 0x55 0x48 0x8b 0xec 0x48 0x83 0xec 0x10 0x4c 0x8b 0xca
+  0x00007ffe2194fe3b: 0x49 0x8b 0xc0 0x48 0x8b 0x54 0x24 0x18 0x41 0xc7 0x87 0xec 0x00 0x00 0x00 0x01
+  0x00007ffe2194fe4b: 0x00 0x00 0x00 0xf0 0x83 0x04 0x24 0x00 0x49 0xc7 0x47 0x08 0x01 0x00 0x00 0x00
+  0x00007ffe2194fe5b: 0x41 0xc7 0x87 0xe8 0x00 0x00 0x00 0xfe 0xfe 0xfe 0x7e 0x4d 0x8b 0xc1 0x4c 0x8b
+  0x00007ffe2194fe6b: 0xc8 0x0f 0x1f 0x40 0x00 0xe8 0xcb 0x1d 0xfa 0xff 0x90 0xcc 0xcc 0xcc 0xcc 0xcc
+  0x00007ffe2194fe7b: 0xcc 0xcc 0xcc 0xcc 0xcc 0x55 0x48 0x8b 0xec 0x48 0x83 0xec 0x10 0x48 0x8b 0x54
+  0x00007ffe2194fe8b: 0x24 0x18 0x41 0xc7 0x87 0xec 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0xf0 0x83 0x04
+  0x00007ffe2194fe9b: 0x24 0x00 0x49 0xc7 0x47 0x08 0x01 0x00 0x00 0x00 0x41 0xc7 0x87 0xe8 0x00 0x00
+  0x00007ffe2194feab: 0x00 0xfe 0xfe 0xfe 0x7e 0x4d 0x8d 0x86 0x68 0xfa 0x5b 0x00 0x4d 0x8b 0xce 0xe8
+  0x00007ffe2194febb: 0x81 0x1d 0xfa 0xff 0x90 0x55 0x48 0x8b 0xec 0x48 0x83 0xec 0x10 0x48 0x8b 0x54
+  0x00007ffe2194fecb: 0x24 0x18 0x41 0xc7 0x87 0xec 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0xf0 0x83 0x04
+  0x00007ffe2194fedb: 0x24 0x00 0x49 0xc7 0x47 0x08 0x01 0x00 0x00 0x00 0x41 0xc7 0x87 0xe8 0x00 0x00
+  0x00007ffe2194feeb: 0x00 0xfe 0xfe 0xfe 0x7e 0x4d 0x8d 0x86 0x80 0xfa 0x5b 0x00 0x4d 0x8b 0xce 0xe8
+  0x00007ffe2194fefb: 0x41 0x1d 0xfa 0xff 0x90 0x55 0x48 0x8b 0xec 0x48 0x83 0xec 0x10 0x48 0x8b 0x54
+  0x00007ffe2194ff0b: 0x24 0x18 0x41 0xc7 0x87 0xec 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0xf0 0x83 0x04
+  0x00007ffe2194ff1b: 0x24 0x00 0x49 0xc7 0x47 0x08 0x01 0x00 0x00 0x00 0x41 0xc7 0x87 0xe8 0x00 0x00
+
+Top of stack (sp=0x000000eb3fcfe4c0):
+  0x000000eb3fcfe4a0: 0x000000eb3fcfe4d0 0x00004595739c4138 0x000000eb3fcfe4d0 0x00007ffe2194fe2b
+> 0x000000eb3fcfe4c0: 0x00007ffe21f257cd 0x000000eb3fcfe700 0x000000eb3fcfe550 0x00007ffe20ee4770
+  0x000000eb3fcfe4e0: 0x000002749be809e0 0x00000274998b9288 0x0000027499f542e8 0x00000274999acce8
+  0x000000eb3fcfe500: 0x0000027499400000 0x000f5a91204abba4 0x0000027499bad488 0x0000027499f542e8
+  0x000000eb3fcfe520: 0x0000027499e81258 0x0000027499e11560 0x0000027499984540 0x000000eb3fcfe700
+  0x000000eb3fcfe540: 0x0000000000000000 0x0000000000000000 0x000000eb3fcfe5e0 0x00007ffe20ee3e10
+  0x000000eb3fcfe560: 0x000000eb3fcfe590 0x00007ffe21c34e5f 0x001694aa3fcfe590 0x00007ffe206bc83e
+  0x000000eb3fcfe580: 0x00000274999b5d78 0x0000027499b983e0 0x0000027499b983e0 0x0000027499e0b440
+  0x000000eb3fcfe5a0: 0x00176e9900000000 0x0000000000000000 0x0000000000000000 0x0000027499fb74c8
+  0x000000eb3fcfe5c0: 0x0000000000000000 0x0000027499e11560 0x0000027499984540 0x0000000100000001
+  0x000000eb3fcfe5e0: 0x000000eb3fcfe660 0x00007ffe20ee3a8e 0x000000000016a539 0x0000000100000000
+  0x000000eb3fcfe600: 0x00000199e17d3b6d 0x0000000000000004 0x000000eb3fcfe690 0x0016a539212d0e04
+  0x000000eb3fcfe620: 0x0000027499bad488 0x0000027499984540 0x00007ffe20ee39b1 0x000000eb3fcfe5f0
+  0x000000eb3fcfe640: 0x0000000000000000 0x0000000b99b9fc10 0x00007ffe21f257bb 0x000000eb3fcfe700
+  0x000000eb3fcfe660: 0x000000eb3fcfe6a0 0x00007ffe205314d7 0x0000001a00000000 0x0000027400000000
+  0x000000eb3fcfe680: 0x000000000000001a 0x00000274998b91f0 0x0000027499bad488 0x000000eb3fcfe700
+  0x000000eb3fcfe6a0: 0x000000eb3fcfe760 0x00007ffe205312b5 0x0000027499bad488 0x00007ffe215fd72b
+
+VM thread locals for the failing thread 0x0000027400e26bc0:
+  0: JNIThreadLocalEnvironment.jniFunctions = (bytes) 0x0000027499bd5010
+  8: StackOverflowCheckImpl.stackBoundaryTL = (Word) 0x0000000000000001 (1)
+  16: Safepoint.safepointRequested = (int) 0x7ffd4236 (2147303990)
+  20: StatusSupport.statusTL = (int) 0x00000001 (1)
+  24: ThreadLocalAllocation.regularTLAB = (bytes) 
+    0x0000027400e26bd8: 0x0000000000000000 0x0000000000000000
+    0x0000027400e26be8: 0x0000000000000000 0x0000000000000000
+  56: JavaFrameAnchors.lastAnchor = (Word) 0x0000000000000000 (0)
+  64: PlatformThreads.currentVThreadId = (long) 0x0000000000000004 (4)
+  72: PlatformThreads.currentThread = (Object) 0x000002749be80918
+    is an object of type java.lang.Thread
+  80: ActionOnExitSafepointSupport.returnIP = (Word) 0x0000000000000000 (0)
+  88: ActionOnExitSafepointSupport.returnSP = (Word) 0x0000000000000000 (0)
+  96: SubstrateDiagnostics.threadOnlyAttachedForCrashHandler = (bytes) 0x0000000000000000
+  104: ThreadLocalAllocation.allocatedBytes = (Word) 0x00000000000ff0f8 (1044728)
+  112: VMThreads.IsolateTL = (Word) 0x0000027499400000 (2699810570240)
+  120: VMThreads.OSThreadHandleTL = (Word) 0x00000000000008a8 (2216)
+  128: VMThreads.OSThreadIdTL = (Word) 0x00000000000061e0 (25056)
+  136: VMThreads.StackBase = (Word) 0x000000eb3fd00000 (1010387910656)
+  144: VMThreads.StackEnd = (Word) 0x000000eb3fc00000 (1010386862080)
+  152: VMThreads.StartedByCurrentIsolate = (bytes) 0x0000000000000000
+  160: VMThreads.nextTL = (Word) 0x0000000000000000 (0)
+  168: VMThreads.unalignedIsolateThreadMemoryTL = (Word) 0x0000027400e26b90 (2697254300560)
+  176: ExceptionUnwind.currentException = (Object) 0x0000000000000000
+  180: IdentityHashCodeSupport.hashCodeGeneratorTL = (Object) 0x000002749beea298
+    is an object of type java.util.SplittableRandom
+  184: IsolatedCompileClient.currentClient = (Object) 0x0000000000000000
+  188: IsolatedCompileContext.currentContext = (Object) 0x0000000000000000
+  192: JNIObjectHandles.handles = (Object) 0x000002749be809e0
+    is an object of type com.oracle.svm.core.handles.ThreadLocalHandles
+  196: JNIThreadLocalPendingException.pendingException = (Object) 0x0000000000000000
+  200: JNIThreadLocalReferencedObjects.referencedObjectsListHead = (Object) 0x0000000000000000
+  204: JNIThreadOwnedMonitors.ownedMonitors = (Object) 0x0000000000000000
+  208: NoAllocationVerifier.openVerifiers = (Object) 0x0000027499f542e8
+    is an object of type com.oracle.svm.core.heap.NoAllocationVerifier
+  212: RecurringCallbackTimer.exception = (Object) 0x0000000000000000
+  216: ThreadingSupportImpl.activeTimer = (Object) 0x0000000000000000
+  220: ActionOnExitSafepointSupport.actionTL = (int) 0x00000000 (0)
+  224: ActionOnTransitionToJavaSupport.actionTL = (int) 0x00000000 (0)
+  228: ImplicitExceptions.implicitExceptionsAreFatal = (int) 0x00000000 (0)
+  232: StackOverflowCheckImpl.yellowZoneStateTL = (int) 0x7efefefe (2130640638)
+  236: StatusSupport.safepointBehaviorTL = (int) 0x00000001 (1)
+  240: ThreadingSupportImpl.currentPauseDepth = (int) 0x00000001 (1)
+  
+Java frame anchors for the failing thread 0x0000027400e26bc0:
+  No anchors
+  
+Stacktrace for the failing thread 0x0000027400e26bc0 (A=AOT compiled, J=JIT compiled, D=deoptimized, i=inlined):
+  i  SP 0x000000eb3fcfe4c0 IP 0x00007ffe2194fe2b size=32    com.oracle.svm.core.jdk.VMErrorSubstitutions.shutdown(VMErrorSubstitutions.java:145)
+  i  SP 0x000000eb3fcfe4c0 IP 0x00007ffe2194fe2b size=32    com.oracle.svm.core.jdk.VMErrorSubstitutions.shouldNotReachHere(VMErrorSubstitutions.java:138)
+  A  SP 0x000000eb3fcfe4c0 IP 0x00007ffe2194fe2b size=32    com.oracle.svm.core.util.VMError.shouldNotReachHere(VMError.java:96)
+  i  SP 0x000000eb3fcfe4e0 IP 0x00007ffe20ee4770 size=128   com.oracle.svm.core.genscavenge.GCImpl$CollectionVMOperation.operate(GCImpl.java:1177)
+  i  SP 0x000000eb3fcfe4e0 IP 0x00007ffe20ee4770 size=128   com.oracle.svm.core.thread.VMOperation.execute(VMOperation.java:110)
+  A  SP 0x000000eb3fcfe4e0 IP 0x00007ffe20ee4770 size=128   com.oracle.svm.core.thread.VMOperationControl$WorkQueues.drain(VMOperationControl.java:622)
+  A  SP 0x000000eb3fcfe560 IP 0x00007ffe20ee3e10 size=144   com.oracle.svm.core.thread.VMOperationControl$WorkQueues.executeAllQueuedVMOperations(VMOperationControl.java:592)
+  A  SP 0x000000eb3fcfe5f0 IP 0x00007ffe20ee3a8e size=128   com.oracle.svm.core.thread.VMOperationControl$WorkQueues.enqueueAndExecute(VMOperationControl.java:529)
+  i  SP 0x000000eb3fcfe670 IP 0x00007ffe205314d7 size=64    com.oracle.svm.core.thread.VMOperationControl.enqueue(VMOperationControl.java:320)
+  i  SP 0x000000eb3fcfe670 IP 0x00007ffe205314d7 size=64    com.oracle.svm.core.thread.VMOperationControl.enqueue(VMOperationControl.java:282)
+  A  SP 0x000000eb3fcfe670 IP 0x00007ffe205314d7 size=64    com.oracle.svm.core.thread.NativeVMOperation.enqueue(NativeVMOperation.java:49)
+  i  SP 0x000000eb3fcfe6b0 IP 0x00007ffe205312b5 size=192   com.oracle.svm.core.genscavenge.GCImpl.enqueueCollectOperation(GCImpl.java:217)
+  A  SP 0x000000eb3fcfe6b0 IP 0x00007ffe205312b5 size=192   com.oracle.svm.core.genscavenge.GCImpl.collectWithoutAllocating(GCImpl.java:196)
+  A  SP 0x000000eb3fcfe770 IP 0x00007ffe20f028d5 size=32    com.oracle.svm.core.genscavenge.GCImpl.collect(GCImpl.java:177)
+  A  SP 0x000000eb3fcfe790 IP 0x00007ffe216401fe size=80    com.oracle.svm.core.genscavenge.GCImpl.maybeCauseUserRequestedCollection(GCImpl.java:171)
+  i  SP 0x000000eb3fcfe7e0 IP 0x00007ffe20d955d8 size=80    org.graalvm.compiler.serviceprovider.GraalServices.notifyLowMemoryPoint(GraalServices.java:746)
+  A  SP 0x000000eb3fcfe7e0 IP 0x00007ffe20d955d8 size=80    org.graalvm.compiler.core.CompilationWrapper.run(CompilationWrapper.java:229)
+  A  SP 0x000000eb3fcfe830 IP 0x00007ffe20bbecb7 size=160   org.graalvm.compiler.hotspot.CompilationTask.runCompilation(CompilationTask.java:382)
+  A  SP 0x000000eb3fcfe8d0 IP 0x00007ffe20dc3c50 size=48    org.graalvm.compiler.hotspot.CompilationTask.runCompilation(CompilationTask.java:357)
+  A  SP 0x000000eb3fcfe900 IP 0x00007ffe20dc452a size=320   org.graalvm.compiler.hotspot.HotSpotGraalCompiler.compileMethod(HotSpotGraalCompiler.java:161)
+  A  SP 0x000000eb3fcfea40 IP 0x00007ffe20577f3e size=80    org.graalvm.compiler.hotspot.HotSpotGraalCompiler.compileMethod(HotSpotGraalCompiler.java:693)
+  i  SP 0x000000eb3fcfea90 IP 0x00007ffe205777d7 size=80    org.graalvm.compiler.hotspot.HotSpotGraalCompiler.compileMethod(HotSpotGraalCompiler.java:112)
+  A  SP 0x000000eb3fcfea90 IP 0x00007ffe205777d7 size=80    jdk.vm.ci.hotspot.HotSpotJVMCIRuntime.compileMethod(HotSpotJVMCIRuntime.java:924)
+  A  SP 0x000000eb3fcfeae0 IP 0x00007ffe2156b1b2 size=96    com.oracle.svm.core.jni.JNIJavaCallWrapperHolder.invoke_AIJI_A(JNIJavaCallWrapperHolder.java:0)
+  A  SP 0x000000eb3fcfeb40 IP 0x00007ffe216efedc size=304   com.oracle.svm.core.jni.JNIJavaCallVariantWrapperHolder.invokeJJIJIJI_J_VA_LIST_Nonvirtual(JNIJavaCallVariantWrapperHolder.java:0)
+  
+Threads:
+  0x0000027400e26bc0 STATUS_IN_JAVA (PREVENT_VM_FROM_REACHING_SAFEPOINT) "JVMCI-native CompilerThread0" - 0x000002749be80918, stack(0x000000eb3fc00000,0x000000eb3fd00000)
+  
+VMOperation in progress: Garbage collection
+  Safepoint: true
+  QueuingThread: 0x0000027400e26bc0
+  ExecutingThread: 0x0000027400e26bc0
+  
+The 30 most recent VM operation status changes:
+  1.664s - Started Garbage collection (safepoint: true, queueingThread: 0x0000027400e26bc0, executingThread: 0x0000027400e26bc0, safepointId: 1)
+  
+VM mutexes:
+  mutex "referencePendingList" is unlocked.
+  mutex "mainVMOperationControlWorkQueue" is locked by thread 0x0000027400e26bc0
+  mutex "RealLog.backTracePrinterMutex" is unlocked.
+  mutex "thread" is locked by thread 0x0000027400e26bc0
+  mutex "freeList" is unlocked.
+  
+Build time information:
+  Version: Oracle GraalVM 21.0.8+12.1 (serial gc, compressed references, pgo), JDK 21.0.8+12-LTS
+  Platform: windows/amd64
+  Page size: 4096
+  Supports isolates: true
+  Container support: false
+  Object reference size: 4
+  CPU features used for AOT compiled code: CX8, CMOV, FXSR, MMX, SSE, SSE2
+  
+Runtime information:
+  Heap base: 0x0000027499400000
+  CPU cores (OS): 12
+  Memory: 16016M
+  Page size: 4096
+  VM uptime: 1.697s
+  Current timestamp: 1760424704910
+  AOT compiled code: 0x00007ffe203d1000 - 0x00007ffe21ef968f
+  
+Heap settings and statistics:
+  Reserved object header bits: 0b111
+  Aligned chunk size: 524288
+  Large array threshold: 131072
+  Incremental collections: 0
+  Complete collections: 0
+  
+Heap usage:
+  Eden: 22.50M (22.50M in 45 aligned chunks, 0.00M in 0 unaligned chunks)
+  Old: 0.00M (0.00M in 0 aligned chunks, 0.00M in 0 unaligned chunks)
+  
+GC policy:
+  Name: adaptive
+  Max eden size: 4478468096
+  Max survivor size: 0
+  Max young size: 4478468096
+  Max old size: 8956936192
+  Max heap size: 13435404288
+  
+Image heap boundaries:
+  ReadOnly Primitives: 0x0000027499480830 - 0x00000274998babd0
+  ReadOnly References: 0x00000274998babd0 - 0x0000027499bd4798
+  ReadOnly Relocatables: 0x0000027499bd5000 - 0x0000027499d66700
+  Writable Primitives: 0x0000027499d67000 - 0x0000027499e13e08
+  Writable References: 0x0000027499e13e08 - 0x0000027499fb7be8
+  Writable Huge: 0x000002749a000038 - 0x000002749a080f70
+  ReadOnly Huge: 0x000002749a081038 - 0x000002749a910978
+  
+Heap chunks: E=eden, S=survivor, O=old, F=free; A=aligned chunk, U=unaligned chunk; T=to space
+  |0x000002749bb00000|0x000002749bb00830, 0x000002749bb00b48, 0x000002749bb80000|  0%|  E|A| |0
+  |0x000002749ba80000|0x000002749ba80830, 0x000002749bb00000, 0x000002749bb00000|100%|  E|A| |0
+  |0x000002749ba00000|0x000002749ba00830, 0x000002749ba7ff28, 0x000002749ba80000| 99%|  E|A| |0
+  |0x000002749b980000|0x000002749b980830, 0x000002749b9ffff8, 0x000002749ba00000| 99%|  E|A| |0
+  |0x000002749b900000|0x000002749b900830, 0x000002749b97fff8, 0x000002749b980000| 99%|  E|A| |0
+  |0x000002749b880000|0x000002749b880830, 0x000002749b8fffe8, 0x000002749b900000| 99%|  E|A| |0
+  |0x000002749b800000|0x000002749b800830, 0x000002749b880000, 0x000002749b880000|100%|  E|A| |0
+  |0x000002749b780000|0x000002749b780830, 0x000002749b7fffd0, 0x000002749b800000| 99%|  E|A| |0
+  |0x000002749b700000|0x000002749b700830, 0x000002749b780000, 0x000002749b780000|100%|  E|A| |0
+  |0x000002749b680000|0x000002749b680830, 0x000002749b6ffff8, 0x000002749b700000| 99%|  E|A| |0
+  |0x000002749b600000|0x000002749b600830, 0x000002749b67ffe8, 0x000002749b680000| 99%|  E|A| |0
+  |0x000002749b580000|0x000002749b580830, 0x000002749b5fffe0, 0x000002749b600000| 99%|  E|A| |0
+  |0x000002749b500000|0x000002749b500830, 0x000002749b57fff0, 0x000002749b580000| 99%|  E|A| |0
+  |0x000002749b480000|0x000002749b480830, 0x000002749b4ffff8, 0x000002749b500000| 99%|  E|A| |0
+  |0x000002749b400000|0x000002749b400830, 0x000002749b47ffc8, 0x000002749b480000| 99%|  E|A| |0
+  |0x000002749b380000|0x000002749b380830, 0x000002749b3fffc8, 0x000002749b400000| 99%|  E|A| |0
+  |0x000002749b300000|0x000002749b300830, 0x000002749b380000, 0x000002749b380000|100%|  E|A| |0
+  |0x000002749b280000|0x000002749b280830, 0x000002749b2ffff8, 0x000002749b300000| 99%|  E|A| |0
+  |0x000002749b200000|0x000002749b200830, 0x000002749b27ff98, 0x000002749b280000| 99%|  E|A| |0
+  |0x000002749b180000|0x000002749b180830, 0x000002749b1ffb00, 0x000002749b200000| 99%|  E|A| |0
+  |0x000002749b100000|0x000002749b100830, 0x000002749b17fff0, 0x000002749b180000| 99%|  E|A| |0
+  |0x000002749b080000|0x000002749b080830, 0x000002749b0fe2e0, 0x000002749b100000| 98%|  E|A| |0
+  |0x000002749b000000|0x000002749b000830, 0x000002749b07fff8, 0x000002749b080000| 99%|  E|A| |0
+  |0x000002749af80000|0x000002749af80830, 0x000002749afffff0, 0x000002749b000000| 99%|  E|A| |0
+  |0x000002749af00000|0x000002749af00830, 0x000002749af7fff8, 0x000002749af80000| 99%|  E|A| |0
+  |0x000002749ae80000|0x000002749ae80830, 0x000002749aeff018, 0x000002749af00000| 99%|  E|A| |0
+  |0x000002749ae00000|0x000002749ae00830, 0x000002749ae7fff8, 0x000002749ae80000| 99%|  E|A| |0
+  |0x000002749ad80000|0x000002749ad80830, 0x000002749adfffe0, 0x000002749ae00000| 99%|  E|A| |0
+  |0x000002749ad00000|0x000002749ad00830, 0x000002749ad7ffe8, 0x000002749ad80000| 99%|  E|A| |0
+  |0x000002749ac80000|0x000002749ac80830, 0x000002749acfffd8, 0x000002749ad00000| 99%|  E|A| |0
+  |0x000002749ac00000|0x000002749ac00830, 0x000002749ac7ffc0, 0x000002749ac80000| 99%|  E|A| |0
+  |0x000002749ab80000|0x000002749ab80830, 0x000002749abfffd0, 0x000002749ac00000| 99%|  E|A| |0
+  |0x000002749ab00000|0x000002749ab00830, 0x000002749ab7fff0, 0x000002749ab80000| 99%|  E|A| |0
+  |0x000002749aa80000|0x000002749aa80830, 0x000002749ab00000, 0x000002749ab00000|100%|  E|A| |0
+  |0x000002749aa00000|0x000002749aa00830, 0x000002749aa7fff0, 0x000002749aa80000| 99%|  E|A| |0
+  |0x000002749a980000|0x000002749a980830, 0x000002749a9fffe8, 0x000002749aa00000| 99%|  E|A| |0
+  |0x000002749bd00000|0x000002749bd00830, 0x000002749bd00d10, 0x000002749bd80000|  0%|  E|A| |0
+  |0x000002749bc80000|0x000002749bc80830, 0x000002749bcffff0, 0x000002749bd00000| 99%|  E|A| |0
+  |0x000002749bc00000|0x000002749bc00830, 0x000002749bc7ffb0, 0x000002749bc80000| 99%|  E|A| |0
+  |0x000002749bb80000|0x000002749bb80830, 0x000002749bbfffe0, 0x000002749bc00000| 99%|  E|A| |0
+  |0x000002749be00000|0x000002749be00830, 0x000002749be009f0, 0x000002749be80000|  0%|  E|A| |0
+  |0x000002749bd80000|0x000002749bd80830, 0x000002749bdfffe8, 0x000002749be00000| 99%|  E|A| |0
+  |0x000002749bf80000|0x000002749bf80830, 0x000002749bf80988, 0x000002749c000000|  0%|  E|A| |0
+  |0x000002749bf00000|0x000002749bf00830, 0x000002749bf80000, 0x000002749bf80000|100%|  E|A| |0
+  |0x000002749be80000|0x000002749be80830, 0x000002749bf00000, 0x000002749bf00000|100%|  E|A| |0
+  
+Fatal error: java.lang.OutOfMemoryError: Could not commit the memory for an aligned heap chunk, OS may be out of memory.

@@ -60,9 +60,14 @@ public  class PayloadNormalizer {
      * Convert Map<String, Value> from gRPC request
      * into Map<String, Object> (primitive, Map, List).
      */
-    public Map<String, Object> normalizeInput(Map<String, Value> input) {
+//    public Map<String, Object> normalizeInput(Map<String, Value> input) {
+//        Map<String, Object> result = new LinkedHashMap<>();
+//        input.forEach((k, v) -> result.put(k, protoMapper.fromProto(v)));
+//        return result;
+//    }
+    public Map<String, Object> normalizeInput(Map<?, Value> input) {
         Map<String, Object> result = new LinkedHashMap<>();
-        input.forEach((k, v) -> result.put(k, protoMapper.fromProto(v)));
+        input.forEach((k, v) -> result.put(String.valueOf(k), protoMapper.fromProto(v)));
         return result;
     }
     private Map<String, Object> normalizeStruct(Struct struct) {
