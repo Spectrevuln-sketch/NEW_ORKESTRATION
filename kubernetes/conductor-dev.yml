@@ -158,10 +158,9 @@ spec:
             httpGet:
               path: /_cluster/health
               port: 9300
-            initialDelaySeconds: 10
+            initialDelaySeconds: 30
             periodSeconds: 10
             timeoutSeconds: 5
-            failureThreshold: 5
           securityContext:
             capabilities:
               add: ["IPC_LOCK"]
@@ -219,14 +218,15 @@ spec:
             limits:
               memory: "2Gi"
               cpu: "2"
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 60
-            periodSeconds: 60
-            timeoutSeconds: 30
-            failureThreshold: 12
+
+#          livenessProbe:
+#            httpGet:
+#              path: /health
+#              port: 8080
+#            initialDelaySeconds: 60
+#            periodSeconds: 60
+#            timeoutSeconds: 30
+#            failureThreshold: 12
 ---
 apiVersion: v1
 kind: Service
@@ -264,7 +264,7 @@ spec:
         app: conductor-ui
     spec:
       imagePullSecrets:
-        - name: conductor-dev-registry-secrett
+        - name: conductor-dev-registry-secret
       containers:
         - name: ui
           image: "REGISTERY_IMAGE_UI"
