@@ -98,7 +98,7 @@ public final class ProtoMapper extends AbstractProtoMapper {
      * @param any an instance of a ProtoBuf {@link Value} message
      * @return a native Java object representing the value
      */
-    @Override
+//    @Override
 //    public Object fromProto(Value any) {
 //        switch (any.getKindCase()) {
 //            case NULL_VALUE:
@@ -126,8 +126,9 @@ public final class ProtoMapper extends AbstractProtoMapper {
 //                throw new ClassCastException("unset Value element: "+any);
 //        }
 //    }
+    @Override
     public Object fromProto(Value any) {
-        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + any.getAllFields().get("thblrek") + "\n\n");
+        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + any.getAllFields() + "\n\n");
         switch (any.getKindCase()) {
             case NULL_VALUE:
                 return "";

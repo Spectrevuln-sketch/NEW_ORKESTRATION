@@ -53,7 +53,8 @@ public class SubWorkflowTaskMapper implements TaskMapper {
     @SuppressWarnings("rawtypes")
     @Override
     public List<TaskModel> getMappedTasks(TaskMapperContext taskMapperContext) {
-        LOGGER.debug("TaskMapperContext {} in SubWorkflowTaskMapper", taskMapperContext);
+        System.out.println("DATA PARAMS " + taskMapperContext.getTaskInput());
+//        LOGGER.debug("TaskMapperContext {} in SubWorkflowTaskMapper", taskMapperContext);
         WorkflowTask workflowTask = taskMapperContext.getWorkflowTask();
         WorkflowModel workflowModel = taskMapperContext.getWorkflowModel();
         String taskId = taskMapperContext.getTaskId();
@@ -63,7 +64,6 @@ public class SubWorkflowTaskMapper implements TaskMapper {
 
         Map<String, Object> resolvedParams =
                 getSubWorkflowInputParameters(workflowModel, subWorkflowParams);
-
         String subWorkflowName = resolvedParams.get("name").toString();
         Integer subWorkflowVersion = getSubWorkflowVersion(resolvedParams, subWorkflowName);
 

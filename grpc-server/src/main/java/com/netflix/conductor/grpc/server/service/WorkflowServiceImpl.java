@@ -16,6 +16,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.protobuf.Struct;
 import com.netflix.conductor.grpc.server.utils.PayloadNormalizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -59,11 +60,36 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
         this.maxSearchSize = maxSearchSize;
     }
 
+
     @Override
     public void startWorkflow(
             StartWorkflowRequestPb.StartWorkflowRequest pbRequest,
             StreamObserver<WorkflowServicePb.StartWorkflowResponse> response) {
+//        System.out.println("Workflow Name -> " + pbRequest.getCorrelationId());
+//        StartWorkflowRequest to = new StartWorkflowRequest();
+//        System.out.println("WORKFLOW HIT DATA INPUT DATA " + pbRequest.getInputMap().get("workflowName"));
+//        Map<String, Object> inputMap = new HashMap<String, Object>();
+//        for (Map.Entry<String, com.google.protobuf.Value> pair : pbRequest.getInputMap().entrySet()) {
+//            inputMap.put( pair.getKey(), pair.getValue());
+//        }
+//        com.google.protobuf.Value dataValue = (com.google.protobuf.Value) inputMap.get("data");
+//        if (dataValue != null && dataValue.hasStructValue()) {
+//            Struct dataStruct = dataValue.getStructValue();
+//
+//            // ambil nilai "kdmut"
+//            com.google.protobuf.Value kdmutValue = dataStruct.getFieldsOrDefault("kdmut", null);
+//            if (kdmutValue != null) {
+//                System.out.println("kdmut = " + kdmutValue.getStringValue());
+//            }
+//
+//            com.google.protobuf.Value slalwbpValue = dataStruct.getFieldsOrDefault("slalwbp", null);
+//            if (slalwbpValue != null) {
+//                System.out.println("slalwbp = " + slalwbpValue.getNumberValue());
+//            }
+//        }
         final StartWorkflowRequest request = PROTO_MAPPER.fromProto(pbRequest);
+        System.out.println("WORKFLOW HIT DATA =========== " + request.getInput());
+
         Map<String, Object> normalizedInput =
                 payloadNormalize.normalizeInput(pbRequest.getInputMap());
 
@@ -82,7 +108,6 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
                             pbRequest.getTaskToDomainMap(),
                             request.getWorkflowDef()
                     );
-
             response.onNext(
                     WorkflowServicePb.StartWorkflowResponse.newBuilder().setWorkflowId(id).build());
             response.onCompleted();
@@ -93,10 +118,12 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
 //                            .asRuntimeException());
 //        }
         }catch (Exception e) {
+            e.printStackTrace();
             response.onError(Status.INVALID_ARGUMENT.withDescription("\n\nERROR EXEPTION DATA = " + e.getMessage()).asRuntimeException());
 //            GRPC_HELPER.onError(response, e);
         }
     }
+
 
 
 
