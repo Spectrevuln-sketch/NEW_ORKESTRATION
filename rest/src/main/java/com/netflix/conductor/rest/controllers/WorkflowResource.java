@@ -55,7 +55,6 @@ public class WorkflowResource {
         this.workflowTestService = workflowTestService;
     }
 
-
     @PostMapping(produces = TEXT_PLAIN_VALUE)
     @Operation(
             summary =
@@ -64,7 +63,7 @@ public class WorkflowResource {
         return workflowService.startWorkflow(request);
     }
 
-    @PostMapping(value ="/{name}", produces = TEXT_PLAIN_VALUE)
+    @PostMapping(value = "/{name}", produces = TEXT_PLAIN_VALUE)
     @Operation(
             summary =
                     "Start a new workflow. Returns the ID of the workflow instance that can be later used for tracking")
@@ -74,9 +73,11 @@ public class WorkflowResource {
             @RequestParam(value = "correlationId", required = false) String correlationId,
             @RequestParam(value = "priority", defaultValue = "0", required = false) int priority,
             @RequestBody Map<String, Object> input) {
-        String data = workflowService.startWorkflow(name, version, correlationId, Integer.valueOf(priority), input);
-//        System.out.println("data SERVICE: " +  data);
-        return  data;
+        String data =
+                workflowService.startWorkflow(
+                        name, version, correlationId, Integer.valueOf(priority), input);
+        //        System.out.println("data SERVICE: " +  data);
+        return data;
     }
 
     @GetMapping("/{name}/correlated/{correlationId}")
@@ -128,7 +129,8 @@ public class WorkflowResource {
             @RequestParam(value = "version", defaultValue = "1", required = false) int version,
             @RequestParam(value = "startTime", required = false) Long startTime,
             @RequestParam(value = "endTime", required = false) Long endTime) {
-        return workflowService.getRunningWorkflows(workflowName, Integer.valueOf(version), startTime, endTime);
+        return workflowService.getRunningWorkflows(
+                workflowName, Integer.valueOf(version), startTime, endTime);
     }
 
     @PutMapping("/decide/{workflowId}")

@@ -54,7 +54,7 @@ public class SubWorkflowTaskMapper implements TaskMapper {
     @Override
     public List<TaskModel> getMappedTasks(TaskMapperContext taskMapperContext) {
         System.out.println("DATA PARAMS " + taskMapperContext.getTaskInput());
-//        LOGGER.debug("TaskMapperContext {} in SubWorkflowTaskMapper", taskMapperContext);
+        //        LOGGER.debug("TaskMapperContext {} in SubWorkflowTaskMapper", taskMapperContext);
         WorkflowTask workflowTask = taskMapperContext.getWorkflowTask();
         WorkflowModel workflowModel = taskMapperContext.getWorkflowModel();
         String taskId = taskMapperContext.getTaskId();

@@ -128,7 +128,7 @@ public final class ProtoMapper extends AbstractProtoMapper {
 //    }
     @Override
     public Object fromProto(Value any) {
-        System.out.println("\n\nDATA REQUEST GET INPUT1 : " + any.getAllFields() + "\n\n");
+        System.out.println("\n\nDATA REQUEST GET INPUT1 :" + any.getAllFields() + "\n\n");
         switch (any.getKindCase()) {
             case NULL_VALUE:
                 return "";

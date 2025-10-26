@@ -13,11 +13,7 @@
 package com.netflix.conductor.grpc.server.service;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.protobuf.Struct;
-import com.netflix.conductor.grpc.server.utils.PayloadNormalizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -33,11 +29,13 @@ import com.netflix.conductor.grpc.ProtoMapper;
 import com.netflix.conductor.grpc.SearchPb;
 import com.netflix.conductor.grpc.WorkflowServiceGrpc;
 import com.netflix.conductor.grpc.WorkflowServicePb;
+import com.netflix.conductor.grpc.server.utils.PayloadNormalizer;
 import com.netflix.conductor.proto.RerunWorkflowRequestPb;
 import com.netflix.conductor.proto.StartWorkflowRequestPb;
 import com.netflix.conductor.proto.WorkflowPb;
 import com.netflix.conductor.service.WorkflowService;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.grpc.Status;
 import io.grpc.stub.StreamObserver;
 
@@ -53,48 +51,31 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
     private final int maxSearchSize;
 
     public WorkflowServiceImpl(
-            PayloadNormalizer payloadNormalize, WorkflowService workflowService,
+            PayloadNormalizer payloadNormalize,
+            WorkflowService workflowService,
             @Value("${workflow.max.search.size:5000}") int maxSearchSize) {
         this.payloadNormalize = payloadNormalize;
         this.workflowService = workflowService;
         this.maxSearchSize = maxSearchSize;
     }
 
-
     @Override
     public void startWorkflow(
             StartWorkflowRequestPb.StartWorkflowRequest pbRequest,
             StreamObserver<WorkflowServicePb.StartWorkflowResponse> response) {
-//        System.out.println("Workflow Name -> " + pbRequest.getCorrelationId());
-//        StartWorkflowRequest to = new StartWorkflowRequest();
-//        System.out.println("WORKFLOW HIT DATA INPUT DATA " + pbRequest.getInputMap().get("workflowName"));
-//        Map<String, Object> inputMap = new HashMap<String, Object>();
-//        for (Map.Entry<String, com.google.protobuf.Value> pair : pbRequest.getInputMap().entrySet()) {
-//            inputMap.put( pair.getKey(), pair.getValue());
-//        }
-//        com.google.protobuf.Value dataValue = (com.google.protobuf.Value) inputMap.get("data");
-//        if (dataValue != null && dataValue.hasStructValue()) {
-//            Struct dataStruct = dataValue.getStructValue();
-//
-//            // ambil nilai "kdmut"
-//            com.google.protobuf.Value kdmutValue = dataStruct.getFieldsOrDefault("kdmut", null);
-//            if (kdmutValue != null) {
-//                System.out.println("kdmut = " + kdmutValue.getStringValue());
-//            }
-//
-//            com.google.protobuf.Value slalwbpValue = dataStruct.getFieldsOrDefault("slalwbp", null);
-//            if (slalwbpValue != null) {
-//                System.out.println("slalwbp = " + slalwbpValue.getNumberValue());
-//            }
-//        }
         final StartWorkflowRequest request = PROTO_MAPPER.fromProto(pbRequest);
-        System.out.println("WORKFLOW HIT DATA =========== " + request.getInput());
+        Map<String, Object> input = request.getInput();
+        Map<String , Object> data = (Map<String, Object>) input.get("data");
+
 
         Map<String, Object> normalizedInput =
                 payloadNormalize.normalizeInput(pbRequest.getInputMap());
+        Map<String, Object> dataMap = (Map<String, Object>) normalizedInput.get("data");
 
-        Map<String, Object> safeInput = payloadNormalize.cleanNulls(normalizedInput);
+        Map<String, Object> safeInput = payloadNormalize.cleanNulls(dataMap);
 
+        Map<String, Object> wrappedInput = new HashMap<>();
+        wrappedInput.put("data", safeInput);
 
         try {
             String id =
@@ -103,29 +84,29 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
                             GRPC_HELPER.optional(pbRequest.getVersion()),
                             GRPC_HELPER.optional(pbRequest.getCorrelationId()),
                             GRPC_HELPER.optional(pbRequest.getPriority()),
-                            safeInput,
+                            wrappedInput,
                             GRPC_HELPER.optional(pbRequest.getExternalInputPayloadStoragePath()),
                             pbRequest.getTaskToDomainMap(),
-                            request.getWorkflowDef()
-                    );
+                            request.getWorkflowDef());
             response.onNext(
                     WorkflowServicePb.StartWorkflowResponse.newBuilder().setWorkflowId(id).build());
             response.onCompleted();
-//        } catch (NotFoundException nfe) {
-//            response.onError(
-//                    Status.NOT_FOUND
-//                            .withDescription("No such workflow found by name=" + request.getName())
-//                            .asRuntimeException());
-//        }
-        }catch (Exception e) {
+            //        } catch (NotFoundException nfe) {
+            //            response.onError(
+            //                    Status.NOT_FOUND
+            //                            .withDescription("No such workflow found by name=" +
+            // request.getName())
+            //                            .asRuntimeException());
+            //        }
+        } catch (Exception e) {
             e.printStackTrace();
-            response.onError(Status.INVALID_ARGUMENT.withDescription("\n\nERROR EXEPTION DATA = " + e.getMessage()).asRuntimeException());
-//            GRPC_HELPER.onError(response, e);
+            response.onError(
+                    Status.INVALID_ARGUMENT
+                            .withDescription("\n\nERROR EXEPTION DATA = " + e.getMessage())
+                            .asRuntimeException());
+            //            GRPC_HELPER.onError(response, e);
         }
     }
-
-
-
 
     @Override
     public void getWorkflows(
@@ -164,23 +145,24 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
             }
 
             System.out.println("DATA REEQUEST WORKFLOW    " + req.getWorkflowId());
-            Workflow workflow = workflowService.getExecutionStatus(workflowId, req.getIncludeTasks());
+            Workflow workflow =
+                    workflowService.getExecutionStatus(workflowId, req.getIncludeTasks());
             if (workflow == null) {
                 throw new NotFoundException("Workflow not found for ID: " + workflowId);
             }
             WorkflowPb.Workflow mapperWorkflow = PROTO_MAPPER.toProto(workflow);
-            LOGGER.debug("DATA WORKFLOW {}",mapperWorkflow);
+            LOGGER.debug("DATA WORKFLOW {}", mapperWorkflow);
             response.onNext(mapperWorkflow);
             response.onCompleted();
         } catch (Exception e) {
-//            LOGGER.error("Error converting workflow to proto: {}", e.getMessage());
-//            LOGGER.error("Workflow details: {}", workflow.toString());
-//
-//            // Check each potentially problematic field
-//            LOGGER.error("Input map: {}", workflow.getInput());
-//            LOGGER.error("Output map: {}", workflow.getOutput());
-//            LOGGER.error("Variables map: {}", workflow.getVariables());
-//            LOGGER.error("TaskToDomain map: {}", workflow.getTaskToDomain());
+            //            LOGGER.error("Error converting workflow to proto: {}", e.getMessage());
+            //            LOGGER.error("Workflow details: {}", workflow.toString());
+            //
+            //            // Check each potentially problematic field
+            //            LOGGER.error("Input map: {}", workflow.getInput());
+            //            LOGGER.error("Output map: {}", workflow.getOutput());
+            //            LOGGER.error("Variables map: {}", workflow.getVariables());
+            //            LOGGER.error("TaskToDomain map: {}", workflow.getTaskToDomain());
 
             GRPC_HELPER.onError(response, e);
         }
@@ -446,5 +428,4 @@ public class WorkflowServiceImpl extends WorkflowServiceGrpc.WorkflowServiceImpl
             StreamObserver<WorkflowServicePb.WorkflowSearchResult> responseObserver) {
         doSearchV2(true, request, responseObserver);
     }
-
 }

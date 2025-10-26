@@ -1,18 +1,29 @@
+/*
+ * Copyright 2025 Conductor Authors.
+ * <p>
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
+ * the License. You may obtain a copy of the License at
+ * <p>
+ * http://www.apache.org/licenses/LICENSE-2.0
+ * <p>
+ * Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on
+ * an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the
+ * specific language governing permissions and limitations under the License.
+ */
 package com.netflix.conductor.grpc.server.utils;
-
-import com.google.protobuf.Struct;
-import com.google.protobuf.Value;
-import com.google.protobuf.ListValue;
-import com.google.protobuf.util.JsonFormat;
-import com.netflix.conductor.grpc.ProtoMapper;
-import org.springframework.stereotype.Component;
 
 import java.util.*;
 
-@Component
-public  class PayloadNormalizer {
-    private final ProtoMapper protoMapper = ProtoMapper.INSTANCE;
+import org.springframework.stereotype.Component;
 
+import com.netflix.conductor.grpc.ProtoMapper;
+
+import com.google.protobuf.Struct;
+import com.google.protobuf.Value;
+
+@Component
+public class PayloadNormalizer {
+    private final ProtoMapper protoMapper = ProtoMapper.INSTANCE;
 
     public Map<String, Object> cleanNulls(Map<String, Object> input) {
         Map<String, Object> cleaned = new HashMap<>();
@@ -57,19 +68,19 @@ public  class PayloadNormalizer {
     }
 
     /**
-     * Convert Map<String, Value> from gRPC request
-     * into Map<String, Object> (primitive, Map, List).
+     * Convert Map<String, Value> from gRPC request into Map<String, Object> (primitive, Map, List).
      */
-//    public Map<String, Object> normalizeInput(Map<String, Value> input) {
-//        Map<String, Object> result = new LinkedHashMap<>();
-//        input.forEach((k, v) -> result.put(k, protoMapper.fromProto(v)));
-//        return result;
-//    }
+    //    public Map<String, Object> normalizeInput(Map<String, Value> input) {
+    //        Map<String, Object> result = new LinkedHashMap<>();
+    //        input.forEach((k, v) -> result.put(k, protoMapper.fromProto(v)));
+    //        return result;
+    //    }
     public Map<String, Object> normalizeInput(Map<?, Value> input) {
         Map<String, Object> result = new LinkedHashMap<>();
         input.forEach((k, v) -> result.put(String.valueOf(k), protoMapper.fromProto(v)));
         return result;
     }
+
     private Map<String, Object> normalizeStruct(Struct struct) {
         Map<String, Object> normalized = new HashMap<>();
         for (Map.Entry<String, Value> entry : struct.getFieldsMap().entrySet()) {
@@ -83,7 +94,8 @@ public  class PayloadNormalizer {
         if (value.hasNumberValue()) return value.getNumberValue();
         if (value.hasBoolValue()) return value.getBoolValue();
         if (value.hasStructValue()) return normalizeStruct(value.getStructValue());
-        if (value.hasListValue()) return value.getListValue().getValuesList(); // bisa expand lebih lanjut
+        if (value.hasListValue())
+            return value.getListValue().getValuesList(); // bisa expand lebih lanjut
         return null;
     }
 

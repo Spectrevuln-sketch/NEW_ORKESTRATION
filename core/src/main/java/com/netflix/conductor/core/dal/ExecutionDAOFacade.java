@@ -646,9 +646,7 @@ public class ExecutionDAOFacade {
             Monitors.recordTaskExecLogSize(logs.size());
             int taskExecLogSizeLimit = properties.getTaskExecLogSizeLimit();
             if (logs.size() > taskExecLogSizeLimit) {
-                LOGGER.warn(
-                        "Task Execution log size: {} for taskId: {} exceeds the limit: {}"
-                );
+                LOGGER.warn("Task Execution log size: {} for taskId: {} exceeds the limit: {}");
                 logs = logs.stream().limit(taskExecLogSizeLimit).collect(Collectors.toList());
             }
             if (properties.isAsyncIndexingEnabled()) {

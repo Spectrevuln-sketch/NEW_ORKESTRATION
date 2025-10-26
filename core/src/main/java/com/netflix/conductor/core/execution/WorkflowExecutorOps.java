@@ -1085,57 +1085,56 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
         // and change the workflow/task state accordingly
         adjustStateIfSubWorkflowChanged(workflow);
 
-//        try {
-            DeciderService.DeciderOutcome outcome = deciderService.decide(workflow);
-            if (outcome.isComplete) {
-                endExecution(workflow, outcome.terminateTask);
-                return workflow;
-            }
+        //        try {
+        DeciderService.DeciderOutcome outcome = deciderService.decide(workflow);
+        if (outcome.isComplete) {
+            endExecution(workflow, outcome.terminateTask);
+            return workflow;
+        }
 
-            List<TaskModel> tasksToBeScheduled = outcome.tasksToBeScheduled;
-            setTaskDomains(tasksToBeScheduled, workflow);
-            List<TaskModel> tasksToBeUpdated = outcome.tasksToBeUpdated;
+        List<TaskModel> tasksToBeScheduled = outcome.tasksToBeScheduled;
+        setTaskDomains(tasksToBeScheduled, workflow);
+        List<TaskModel> tasksToBeUpdated = outcome.tasksToBeUpdated;
 
-            tasksToBeScheduled = dedupAndAddTasks(workflow, tasksToBeScheduled);
+        tasksToBeScheduled = dedupAndAddTasks(workflow, tasksToBeScheduled);
 
-            boolean stateChanged = scheduleTask(workflow, tasksToBeScheduled); // start
+        boolean stateChanged = scheduleTask(workflow, tasksToBeScheduled); // start
 
-            for (TaskModel task : outcome.tasksToBeScheduled) {
-                executionDAOFacade.populateTaskData(task);
-                if (systemTaskRegistry.isSystemTask(task.getTaskType())
-                        && NON_TERMINAL_TASK.test(task)) {
-                    WorkflowSystemTask workflowSystemTask =
-                            systemTaskRegistry.get(task.getTaskType());
-                    if (!workflowSystemTask.isAsync()
-                            && workflowSystemTask.execute(workflow, task, this)) {
-                        tasksToBeUpdated.add(task);
-                        stateChanged = true;
-                    }
+        for (TaskModel task : outcome.tasksToBeScheduled) {
+            executionDAOFacade.populateTaskData(task);
+            if (systemTaskRegistry.isSystemTask(task.getTaskType())
+                    && NON_TERMINAL_TASK.test(task)) {
+                WorkflowSystemTask workflowSystemTask = systemTaskRegistry.get(task.getTaskType());
+                if (!workflowSystemTask.isAsync()
+                        && workflowSystemTask.execute(workflow, task, this)) {
+                    tasksToBeUpdated.add(task);
+                    stateChanged = true;
                 }
             }
+        }
 
-            if (!outcome.tasksToBeUpdated.isEmpty() || !tasksToBeScheduled.isEmpty()) {
-                executionDAOFacade.updateTasks(tasksToBeUpdated);
-            }
+        if (!outcome.tasksToBeUpdated.isEmpty() || !tasksToBeScheduled.isEmpty()) {
+            executionDAOFacade.updateTasks(tasksToBeUpdated);
+        }
 
-            if (stateChanged) {
-                return decide(workflow);
-            }
+        if (stateChanged) {
+            return decide(workflow);
+        }
 
-            if (!outcome.tasksToBeUpdated.isEmpty() || !tasksToBeScheduled.isEmpty()) {
-                executionDAOFacade.updateWorkflow(workflow);
-            }
+        if (!outcome.tasksToBeUpdated.isEmpty() || !tasksToBeScheduled.isEmpty()) {
+            executionDAOFacade.updateWorkflow(workflow);
+        }
 
-            return workflow;
+        return workflow;
 
-//        } catch (TerminateWorkflowException twe) {
-//            LOGGER.info("Execution terminated of workflow: {}", workflow, twe);
-//            terminate(workflow, twe);
-//            return workflow;
-//        } catch (RuntimeException e) {
-//            LOGGER.error("Error deciding workflow: {}", workflow.getWorkflowId(), e);
-//            throw e;
-//        }
+        //        } catch (TerminateWorkflowException twe) {
+        //            LOGGER.info("Execution terminated of workflow: {}", workflow, twe);
+        //            terminate(workflow, twe);
+        //            return workflow;
+        //        } catch (RuntimeException e) {
+        //            LOGGER.error("Error deciding workflow: {}", workflow.getWorkflowId(), e);
+        //            throw e;
+        //        }
     }
 
     private void adjustStateIfSubWorkflowChanged(WorkflowModel workflow) {
@@ -1880,11 +1879,15 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
         } else {
             workflowDefinition = input.getWorkflowDefinition();
         }
-        System.out.println("\n\nDATA START WORKFLOW " + input +"\n\n\n");
         workflowDefinition = metadataMapperService.populateTaskDefinitions(workflowDefinition);
 
-        // perform validations
         Map<String, Object> workflowInput = input.getWorkflowInput();
+
+        Map<String, Object> data = (Map<String, Object>) workflowInput.get("data");
+
+        Map<String, Object> slalwbpMap = (Map<String, Object>) data.get("slalwbp");
+
+        Double slalwbp = ((Number) slalwbpMap.get("number_value")).doubleValue();
         String externalInputPayloadStoragePath = input.getExternalInputPayloadStoragePath();
         validateWorkflow(workflowDefinition, workflowInput, externalInputPayloadStoragePath);
 
@@ -1911,7 +1914,7 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
 
         if (workflowInput != null && !workflowInput.isEmpty()) {
             Map<String, Object> parsedInput =
-                    parametersUtils.getWorkflowInput(workflowDefinition, workflowInput);
+                        parametersUtils.getWorkflowInput(workflowDefinition, workflowInput);
             workflow.setInput(parsedInput);
         } else {
             workflow.setExternalInputPayloadStoragePath(externalInputPayloadStoragePath);
@@ -1969,6 +1972,7 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
             Map<String, Object> workflowInput,
             String externalStoragePath) {
         // Check if the input to the workflow is not null
+        System.out.println("DATA Input Workflow " + workflowInput.get("data"));
         if (workflowInput == null && StringUtils.isBlank(externalStoragePath)) {
             LOGGER.error("The input for the workflow '{}' cannot be NULL", workflowDef.getName());
             Monitors.recordWorkflowStartError(
