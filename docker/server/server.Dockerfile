@@ -4,7 +4,7 @@
 # ===========================================================================================================
 # 0. Builder stage 1
 # ===========================================================================================================
-FROM openjdk:17-bullseye AS builder
+FROM public.ecr.aws/docker/library/openjdk:17-bullseye AS builder
 COPY ../.. /conductor
 WORKDIR /conductor
 RUN apt-get update && apt-get install -y unzip git
