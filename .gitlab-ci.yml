@@ -34,6 +34,7 @@ Prepare Deployment:
 Build development Server:
   stage: build_development
   before_script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - pwd
     - ls -lah
     - ls -lah ./git_buildNumber.sh
@@ -88,14 +89,6 @@ Deployment Server:
 Build development UI:
   stage: build_development_ui
   before_script:
-    # - ls -lah ~/.kube
-    # - mkdir -p ~/.kube
-    # - echo "$KUBECONFIG_DATA" | base64 -d > ~/.kube/conductor-50-dev
-    # - chmod 600 ~/.kube/conductor-50-dev
-    # - export KUBECONFIG=~/.kube/conductor-50-dev
-    # - kubectl config get-contexts
-    # - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
-    # - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
     - pwd
     - ls -lah
     - ls -lah ./git_buildNumber.sh
