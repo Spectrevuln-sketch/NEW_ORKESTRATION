@@ -17,12 +17,13 @@ dependencies {
     compileOnly 'org.springframework.boot:spring-boot-starter'
     compileOnly 'org.springframework.boot:spring-boot-starter-validation'
     compileOnly 'org.springframework.retry:spring-retry'
-
+    implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation "com.fasterxml.jackson.core:jackson-annotations:${revFasterXml}"
     implementation "com.fasterxml.jackson.core:jackson-databind:${revFasterXml}"
-
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.data:spring-data-redis:3.1.5'
     implementation "commons-io:commons-io:${revCommonsIo}"
-
+    implementation 'org.springframework.boot:spring-boot-starter-data-elasticsearch'
     implementation "com.google.protobuf:protobuf-java:${revProtoBuf}"
 
     implementation "org.apache.commons:commons-lang3"

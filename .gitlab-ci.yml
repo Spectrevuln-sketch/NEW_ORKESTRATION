@@ -1,4 +1,6 @@
 stages:
+  - build
+  - deploy
   - prepare
   - build_development
   - deploy_development
@@ -7,6 +9,10 @@ stages:
   - deploy_development_ui
 
 variables:
+  DOCKER_DRIVER: overlay2
+  REGISTRY: 10.99.20.51:5000
+  SONAR_TOKEN: "sqp_5ef3ec9213cb288059ebc933a953106220f069b4"
+  SONAR_HOST_URL: "http://10.1.50.170:9000"
   HARBOR_USER_OPT: "sysadmin"
   #HARBOR_USER_SERVER: "rafianda"
   HARBOR_PASSWORD_OPT: "Icon*123#"
@@ -137,7 +143,16 @@ Deployment UI:
     # - CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
     # - kubectl config set-cluster $CLUSTER_NAME --insecure-skip-tls-verify=true
 
+service_build:
+  stage: build
   script:
+    - docker login 10.99.20.51:5000 -u ${REGISTRY_USER} -p ${REGISTRY_PASSWORD}
+    - docker build --no-cache -t ${REGISTRY}/newap2t-staging/conductor-opt:staging -f docker/backend/Dockerfile .
+    - docker push ${REGISTRY}/newap2t-staging/conductor-opt:staging
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "staging"'
     - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
     - sed -i "s|REGISTERY_IMAGE_UI|${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-ui:${IMAGE_TAG}|g" kubernetes/conductor-dev.yml
     - kubectl --insecure-skip-tls-verify=true delete secret ${HELM_NS}-${HELM_ENV}-registry-secret -n conductor --ignore-not-found
@@ -149,9 +164,14 @@ Deployment UI:
       when: never
     - if: '$CI_COMMIT_BRANCH == "development-grpc"'
   tags:
+    - runner-crm-stg
+  only:
+    - staging
     - conductor-50
 
 
+service_deploy:
+  stage: deploy
 
 rollback:
   stage: rollback_development
@@ -159,10 +179,18 @@ rollback:
     - echo "Rolling back to previous version ${ROLLBACK_COMMIT_SHA}..."
     - export ROLLBACK_COMMIT_SHA=$(cat last_successful_commit.txt)
   script:
+    - kubectl replace --force -f kubernetes/conductor-opt.yaml --kubeconfig ~/.kube/module-billing-stg
+#  rules:
+#    - if: '$ROLLBACK == "true"'
+#      when: never
+#    - if: '$CI_COMMIT_BRANCH == "staging"'
     - podman service update --image ${REGISTRY}/conductor/conductor-server:backup-development-${ROLLBACK_COMMIT_SHA} conductor_workflow_engine_conductor-engine
     - podman service update --image ${REGISTRY}/conductor/conductor-ui:backup-development-${ROLLBACK_COMMIT_SHA} conductor_workflow_engine_conductor-engine
   rules:
     - if: '$ROLLBACK == "true"'
       when: always
   tags:
+    - runner-crm-stg
+  only:
+    - staging
     - conductor-50

@@ -38,6 +38,8 @@ build/
 
 
 .qodo
+/.sdkmanrc
+docker/.sdkmanrc
 
 last_successful_commit.txt
 hs_err_pid*.log
