@@ -28,7 +28,7 @@ import org.springframework.core.io.FileSystemResource;
 // In case that SQL database is selected this class will be imported back in the appropriate
 // database persistence module.
 @SpringBootApplication(exclude = DataSourceAutoConfiguration.class)
-@ComponentScan(basePackages = {"com.netflix.conductor", "io.orkes.conductor"})
+@ComponentScan(basePackages = { "com.netflix.conductor", "io.orkes.conductor" })
 public class Conductor {
 
     private static final Logger log = LoggerFactory.getLogger(Conductor.class);
@@ -40,16 +40,19 @@ public class Conductor {
     }
 
     /**
-     * Reads properties from the location specified in <code>CONDUCTOR_CONFIG_FILE</code> and sets
+     * Reads properties from the location specified in
+     * <code>CONDUCTOR_CONFIG_FILE</code> and sets
      * them as system properties so they override the default properties.
      *
-     * <p>Spring Boot property hierarchy is documented here,
+     * <p>
+     * Spring Boot property hierarchy is documented here,
      * https://docs.spring.io/spring-boot/docs/current/reference/html/spring-boot-features.html#boot-features-external-config
      *
      * @throws IOException if file can't be read.
      */
     private static void loadExternalConfig() throws IOException {
         String configFile = System.getProperty("CONDUCTOR_CONFIG_FILE");
+        System.out.println("\n\n ====== CONFIG FILE \n\n " + configFile);
         if (StringUtils.isBlank(configFile)) {
             configFile = System.getenv("CONDUCTOR_CONFIG_FILE");
         }

@@ -1880,20 +1880,26 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
             workflowDefinition = input.getWorkflowDefinition();
         }
         workflowDefinition = metadataMapperService.populateTaskDefinitions(workflowDefinition);
-
+        LOGGER.info(
+                "Starting workflow: {} with version: {} data input : {}",
+                workflowDefinition.getName(),
+                workflowDefinition.getVersion(), input.getWorkflowInput());
         Map<String, Object> workflowInput = input.getWorkflowInput();
+        LOGGER.info("Input Workflow Data: {}", workflowInput.get("data"));
 
         Map<String, Object> data = (Map<String, Object>) workflowInput.get("data");
+        LOGGER.info("Input Workflow Data: {}", data);
 
-        Map<String, Object> slalwbpMap = (Map<String, Object>) data.get("slalwbp");
-
-        Double slalwbp = ((Number) slalwbpMap.get("number_value")).doubleValue();
+//        Map<String, Object> slalwbpMap = (Map<String, Object>) data.get("slalwbp");
+//
+//        Double slalwbp = ((Number) slalwbpMap.get("number_value")).doubleValue();
         String externalInputPayloadStoragePath = input.getExternalInputPayloadStoragePath();
         validateWorkflow(workflowDefinition, workflowInput, externalInputPayloadStoragePath);
-
+        LOGGER.info("Workflow definition validated successfully.");
         // Generate ID if it's not present
         String workflowId =
                 Optional.ofNullable(input.getWorkflowId()).orElseGet(idGenerator::generate);
+        LOGGER.info("WORKFLOW ID: {}", workflowId);
 
         // Persist the Workflow
         WorkflowModel workflow = new WorkflowModel();
@@ -1945,6 +1951,8 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
     }
 
     private void createAndEvaluate(WorkflowModel workflow) {
+        LOGGER.info("Creating a new instance of workflow: {}", workflow.getWorkflowName());
+        LOGGER.info("Creating a new instance of workflow ID: {}", workflow.getWorkflowId());
         if (!executionLockService.acquireLock(workflow.getWorkflowId())) {
             throw new TransientException("Error acquiring lock when creating workflow: {}");
         }

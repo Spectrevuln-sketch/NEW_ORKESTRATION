@@ -76,7 +76,6 @@ public class WorkflowResource {
         String data =
                 workflowService.startWorkflow(
                         name, version, correlationId, Integer.valueOf(priority), input);
-        //        System.out.println("data SERVICE: " +  data);
         return data;
     }
 
@@ -234,7 +233,10 @@ public class WorkflowResource {
             @RequestParam(value = "sort", required = false) String sort,
             @RequestParam(value = "freeText", defaultValue = "*", required = false) String freeText,
             @RequestParam(value = "query", required = false) String query) {
-        return workflowService.searchWorkflows(start, size, sort, freeText, query);
+        SearchResult<WorkflowSummary> service =  workflowService.searchWorkflows(start, size, sort, freeText, query);
+
+        System.out.print("DATA Workflow 1" + service);
+        return service;
     }
 
     @Operation(

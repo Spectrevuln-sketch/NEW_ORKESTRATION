@@ -120,7 +120,7 @@ public class PostgresIndexDAO extends PostgresBaseDAO implements IndexDAO {
         PostgresIndexQueryBuilder queryBuilder =
                 new PostgresIndexQueryBuilder(
                         "workflow_index", query, freeText, start, count, sort, properties);
-
+        System.out.print("DAO POSTGRESS QUERY " +  queryBuilder);
         List<WorkflowSummary> results =
                 queryWithTransaction(
                         queryBuilder.getQuery(),

@@ -422,7 +422,9 @@ public class ExecutionService {
 
     public SearchResult<WorkflowSummary> search(
             String query, String freeText, int start, int size, List<String> sortOptions) {
-        return executionDAOFacade.searchWorkflowSummary(query, freeText, start, size, sortOptions);
+        SearchResult<WorkflowSummary> data =  executionDAOFacade.searchWorkflowSummary(query, freeText, start, size, sortOptions);
+        System.out.printf("\n\nSearchResult data size: %s \n \n", data.getResults().size());
+        return data;
     }
 
     public SearchResult<Workflow> searchV2(

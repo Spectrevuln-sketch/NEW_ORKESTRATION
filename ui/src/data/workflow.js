@@ -26,7 +26,6 @@ export function useWorkflowSearch(searchObj) {
           query: query,
         });
       return fetchWithContext(path, fetchContext);
-      // staletime to ensure stable view when paginating back and forth (even if underlying results change)
     },
     {
       enabled: fetchContext.ready,
