@@ -40,3 +40,5 @@ build/
 .qodo
 
 last_successful_commit.txt
+hs_err_pid*.log
+/hs_err_pid*.log
