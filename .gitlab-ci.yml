@@ -26,6 +26,7 @@ variables:
 Prepare Deployment:
   stage: prepare
   script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - podman volume prune -f
     - podman system prune -af
   tags:
