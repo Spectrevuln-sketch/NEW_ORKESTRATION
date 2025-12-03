@@ -6,7 +6,7 @@ stages:
   - deploy_development
   - rollback_development
   - build_development_ui
-  - deploy_development_ui
+#  - deploy_development_ui
 
 variables:
   DOCKER_DRIVER: overlay2
@@ -128,9 +128,9 @@ Build development UI:
 
 
 
-Deployment UI:
-  stage: deploy_development_ui
-  before_script:
+#Deployment UI:
+#  stage: deploy_development_ui
+#  before_script:
   #    - podman system prune -af --volumes || true
   #    - ls -lah  ~/.kube
   #    - touch ~/.kube/conductor-50-dev
