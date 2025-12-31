@@ -1,10 +1,15 @@
----
+# =========================
+# Namespace
+# =========================
 apiVersion: v1
 kind: Namespace
 metadata:
   name: conductor
 
 ---
+# =========================
+# Elasticsearch PVC
+# =========================
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -13,25 +18,15 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
+  storageClassName: local-path
   resources:
     requests:
       storage: 5Gi
-  storageClassName: local-path
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: redis-data-dev
-  namespace: conductor
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
-    storageClassName: local-path
 
 ---
+# =========================
+# Redis Config (Cluster)
+# =========================
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -39,74 +34,91 @@ metadata:
   namespace: conductor
 data:
   redis.conf: |
+    port 6379
     bind 0.0.0.0
+    protected-mode no
+
+    cluster-enabled yes
+    cluster-config-file nodes.conf
+    cluster-node-timeout 5000
+
     appendonly yes
     appendfsync everysec
+
+    maxmemory 5gb
+    maxmemory-policy allkeys-lru
+
 ---
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: conductor-redis
-  namespace: conductor
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: conductor-redis
-  template:
-    metadata:
-      labels:
-        app: conductor-redis
-    spec:
-      containers:
-        - name: redis
-          image: redis:latest
-          ports:
-            - containerPort: 6379
-          volumeMounts:
-            - name: redis-storage
-              mountPath: /data
-            - name: redis-config
-              mountPath: /usr/local/etc/redis/
-              readOnly: true
-          command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
-          resources:
-            limits:
-              memory: "6Gi"
-            requests:
-              memory: "2Gi"
-          livenessProbe:
-            tcpSocket:
-              port: 6379
-#            exec:
-#              command: ["redis-cli", "ping"]
-            initialDelaySeconds: 10
-            periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 5
-      volumes:
-        - name: redis-storage
-          persistentVolumeClaim:
-            claimName: redis-data-dev
-        - name: redis-config
-          configMap:
-            name: redis-config
-            items:
-              - key: redis.conf
-                path: redis.conf
----
+# =========================
+# Redis Headless Service
+# =========================
 apiVersion: v1
 kind: Service
 metadata:
-  name: conductor-redis
+  name: redis
   namespace: conductor
 spec:
+  clusterIP: None
   selector:
-    app: conductor-redis
+    app: redis
   ports:
     - port: 6379
       targetPort: 6379
+
 ---
+# =========================
+# Redis Cluster (6 Nodes)
+# =========================
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis
+  namespace: conductor
+spec:
+  serviceName: redis
+  replicas: 6
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.2
+          command: ["redis-server", "/conf/redis.conf"]
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              memory: "2Gi"
+            limits:
+              memory: "6Gi"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: config
+              mountPath: /conf
+      volumes:
+        - name: config
+          configMap:
+            name: redis-config
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 1Gi
+
+---
+# =========================
+# Elasticsearch
+# =========================
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -127,7 +139,7 @@ spec:
       initContainers:
         - name: fix-permissions
           image: busybox
-          command: [ "sh", "-c", "chown -R 1000:1000 /usr/share/elasticsearch/data" ]
+          command: ["sh", "-c", "chown -R 1000:1000 /usr/share/elasticsearch/data"]
           securityContext:
             runAsUser: 0
           volumeMounts:
@@ -148,30 +160,23 @@ spec:
             - name: bootstrap.memory_lock
               value: "true"
           resources:
-            limits:
-              memory: "2Gi"
-              cpu: "1"
             requests:
               memory: "1Gi"
               cpu: "800m"
+            limits:
+              memory: "2Gi"
+              cpu: "1"
           volumeMounts:
             - name: esdata
               mountPath: /usr/share/elasticsearch/data
-          readinessProbe:
-            httpGet:
-              path: /_cluster/health
-              port: 9300
-            initialDelaySeconds: 30
-            periodSeconds: 10
-            timeoutSeconds: 5
           securityContext:
             capabilities:
               add: ["IPC_LOCK"]
       volumes:
         - name: esdata
-          #          emptyDir: {}
           persistentVolumeClaim:
             claimName: esdata-conductor
+
 ---
 apiVersion: v1
 kind: Service
@@ -184,7 +189,11 @@ spec:
   ports:
     - port: 9300
       targetPort: 9300
+
 ---
+# =========================
+# Conductor Server
+# =========================
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -204,8 +213,8 @@ spec:
         - name: conductor-dev-registry-secret
       containers:
         - name: server
-          image: "REGISTERY_IMAGE_SERVER"
-          imagePullPolicy: "Always"
+          image: REGISTERY_IMAGE_SERVER
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
             - containerPort: 9001
@@ -213,7 +222,7 @@ spec:
             - name: JAVA_OPTS
               value: "-Dpolyglot.engine.WarnInterpreterOnly=false"
             - name: CONFIG_PROP
-              value: "config-redis.properties"
+              value: "config-redis-cluster.properties"
           resources:
             requests:
               memory: "1Gi"
@@ -222,14 +231,6 @@ spec:
               memory: "2Gi"
               cpu: "2"
 
-#          livenessProbe:
-#            httpGet:
-#              path: /health
-#              port: 8080
-#            initialDelaySeconds: 60
-#            periodSeconds: 60
-#            timeoutSeconds: 30
-#            failureThreshold: 12
 ---
 apiVersion: v1
 kind: Service
@@ -251,6 +252,9 @@ spec:
       nodePort: 30084
 
 ---
+# =========================
+# Conductor UI
+# =========================
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -270,15 +274,16 @@ spec:
         - name: conductor-dev-registry-secret
       containers:
         - name: ui
-          image: "REGISTERY_IMAGE_UI"
-          imagePullPolicy: "Always"
+          image: REGISTERY_IMAGE_UI
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
           resources:
-            limits:
-              memory: "2Gi"
             requests:
               memory: "1Gi"
+            limits:
+              memory: "2Gi"
+
 ---
 apiVersion: v1
 kind: Service
@@ -293,4 +298,3 @@ spec:
     - port: 8080
       targetPort: 80
       nodePort: 30095
-
