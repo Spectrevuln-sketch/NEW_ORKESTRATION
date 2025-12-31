@@ -11,7 +11,8 @@ COPY ../../ui .
 ENV REACT_APP_MONACO_EDITOR_USING_CDN=false
 ENV REACT_APP_ENABLE_ERRORS_INSPECTOR=true
 
-RUN npm install
+RUN npm ci --legacy-peer-deps
+RUN npm install --legacy-peer-deps
 RUN cp -r node_modules/monaco-editor public/
 RUN npm run build
 
