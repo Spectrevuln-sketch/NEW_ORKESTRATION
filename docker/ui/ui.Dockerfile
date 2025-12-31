@@ -6,12 +6,12 @@ FROM alpine:3.20 AS ui-builder
 RUN apk add --no-cache nodejs npm yarn
 
 WORKDIR /conductor/ui
-COPY ../../ui ./
+COPY ../../ui .
 
 ENV REACT_APP_MONACO_EDITOR_USING_CDN=false
 ENV REACT_APP_ENABLE_ERRORS_INSPECTOR=true
 
-RUN npm install 
+RUN npm install
 RUN cp -r node_modules/monaco-editor public/
 RUN npm run build
 
