@@ -1,14 +1,12 @@
 stages:
   - prepare
   - build_development
-  - deploy_development
+  - deploy_development_server
   - rollback_development
   - build_development_ui
   - deploy_development_ui
 
 variables:
-  HARBOR_USER_OPT: "sysadmin"
-  HARBOR_PASSWORD_OPT: "Icon*123#"
   HELM_NAME: "conductor-server"
   HELM_NS: "conductor"
   HELM_ENV: "dev"
@@ -19,7 +17,7 @@ variables:
   BUILD_VERSION: $(./git_buildNumber.sh HEAD 2014)
 
 
-Prepare Deployment:
+prepare_deployment:
   stage: prepare
   script:
     - git config --global --add safe.directory '*'
@@ -28,7 +26,7 @@ Prepare Deployment:
   tags:
     - conductor-50
 
-Build development Server:
+build_development_server:
   stage: build_development
   before_script:
     - git config --global --add safe.directory "$CI_PROJECT_DIR"
@@ -38,10 +36,10 @@ Build development Server:
     - chmod +x git_buildNumber.sh
   script:
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
-    - podman login --username ${HARBOR_USER_OPT} --password ${HARBOR_PASSWORD_OPT} ${REGISTRY_UI}
+    - podman login --username ${HARBOR_USER_NEW} --password ${HARBOR_PASSWORD_NEW} ${REGISTRY_UI}
     - podman build --no-cache -t ${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-server:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
     - podman push ${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-server:development-v${BUILD_VERSION}
-    - echo ${BUILD_VERSION} > last_successful_commit.txt
+    - echo ${BUILD_VERSION} > server_image_tag.txt
 
   rules:
     - if: '$ROLLBACK == "true"'
@@ -51,16 +49,18 @@ Build development Server:
     - conductor-50
   artifacts:
     paths:
-      - last_successful_commit.txt
+      - server_image_tag.txt
     expire_in: 7 days
 
-Deployment Server:
-  stage: deploy_development
+deployment_server:
+  stage: deploy_development_server
+  dependencies:
+    - build_development_server
   before_script:
     - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - podman system prune -af --volumes || true
   script:
-    - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
+    - IMAGE_TAG="development-v$(cat server_image_tag.txt)"
     - kubectl apply -f kubernetes/conductor-dev.yml
     - kubectl set image deployment/conductor-server server=${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-server:${IMAGE_TAG} -n conductor
     - kubectl rollout status deployment/conductor-server -n conductor --timeout=180s
@@ -73,7 +73,7 @@ Deployment Server:
 
 
 
-Build development UI:
+build_development_ui:
   stage: build_development_ui
   before_script:
     - pwd
@@ -83,10 +83,10 @@ Build development UI:
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
     - export CONTAINER_ID=$(podman ps -q --filter "expose=5001")
   script:
-    - podman login --username ${HARBOR_USER_OPT} --password ${HARBOR_PASSWORD_OPT} ${REGISTRY_UI}
+    - podman login --username ${HARBOR_USER_NEW} --password ${HARBOR_PASSWORD_NEW} ${REGISTRY_UI}
     - podman build --no-cache -t ${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-ui:development-v${BUILD_VERSION} -f docker/ui/ui.Dockerfile .
     - podman push ${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-ui:development-v${BUILD_VERSION}
-    - echo ${BUILD_VERSION} > last_successful_commit.txt
+    - echo ${BUILD_VERSION} > ui_image_tag.txt
 
   rules:
     - if: '$ROLLBACK == "true"'
@@ -96,15 +96,17 @@ Build development UI:
     - conductor-50
   artifacts:
     paths:
-      - last_successful_commit.txt
+      - ui_image_tag.txt
     expire_in: 7 days
 
 
 
-Deployment UI:
+deployment_ui:
   stage: deploy_development_ui
+  dependencies:
+    - build_development_ui
   script:
-    - IMAGE_TAG="development-v$(cat last_successful_commit.txt)"
+    - IMAGE_TAG="development-v$(cat ui_image_tag.txt)"
     - kubectl apply -f kubernetes/conductor-dev.yml
     - kubectl set image deployment/conductor-ui ui=${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-ui:${IMAGE_TAG} -n conductor
     - kubectl rollout status deployment/conductor-ui -n conductor --timeout=180s
