@@ -1,5 +1,4 @@
 stages:
-  - prepare
   - build_development
   - deploy_development_server
   - rollback_development
@@ -16,15 +15,6 @@ variables:
   IMAGE_NAME_UI: "/conductor-opt"
   BUILD_VERSION: $(./git_buildNumber.sh HEAD 2014)
 
-
-prepare_deployment:
-  stage: prepare
-  script:
-    - git config --global --add safe.directory '*'
-    - podman volume prune -f
-    - podman system prune -af
-  tags:
-    - conductor-50
 
 build_development_server:
   stage: build_development
