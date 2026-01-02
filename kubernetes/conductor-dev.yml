@@ -98,7 +98,7 @@ spec:
 
 ---
 # =========================
-# Redis Cluster (6 Nodes)
+# Redis Cluster (3 Nodes)
 # =========================
 apiVersion: apps/v1
 kind: StatefulSet
@@ -107,7 +107,7 @@ metadata:
   namespace: conductor
 spec:
   serviceName: redis
-  replicas: 3
+  replicas: 5
   selector:
     matchLabels:
       app: redis
