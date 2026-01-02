@@ -25,6 +25,41 @@ spec:
 
 ---
 # =========================
+# Redis PVC
+# =========================
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-nfs-pvc
+  namespace: conductor
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
+
+---
+# =========================
+# Redis Static NFS PersistentVolume (Cluster)
+# =========================
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: redis-nfs-pv
+spec:
+  capacity:
+    storage: 500Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 10.71.1.125
+    path: /export/undmesh
+
+
+---
+# =========================
 # Redis Config (Cluster)
 # =========================
 apiVersion: v1
@@ -43,10 +78,7 @@ data:
     cluster-node-timeout 5000
 
     appendonly yes
-    appendfsync everysec
-
-    maxmemory 5gb
-    maxmemory-policy allkeys-lru
+    dir /data
 
 ---
 # =========================
@@ -63,7 +95,6 @@ spec:
     app: redis
   ports:
     - port: 6379
-      targetPort: 6379
 
 ---
 # =========================
@@ -76,7 +107,7 @@ metadata:
   namespace: conductor
 spec:
   serviceName: redis
-  replicas: 6
+  replicas: 3
   selector:
     matchLabels:
       app: redis
@@ -86,34 +117,23 @@ spec:
         app: redis
     spec:
       containers:
-        - name: redis
-          image: redis:7.2
-          command: ["redis-server", "/conf/redis.conf"]
-          ports:
-            - containerPort: 6379
-          resources:
-            requests:
-              memory: "2Gi"
-            limits:
-              memory: "6Gi"
-          volumeMounts:
-            - name: data
-              mountPath: /data
-            - name: config
-              mountPath: /conf
+      - name: redis
+        image: redis:7.2
+        command: ["redis-server", "/conf/redis.conf"]
+        ports:
+          - containerPort: 6379
+        volumeMounts:
+          - name: redis-data
+            mountPath: /data
+          - name: config
+            mountPath: /conf
       volumes:
+        - name: redis-data
+          persistentVolumeClaim:
+            claimName: redis-nfs-pvc
         - name: config
           configMap:
             name: redis-config
-  volumeClaimTemplates:
-    - metadata:
-        name: data
-      spec:
-        accessModes: ["ReadWriteOnce"]
-        storageClassName: local-path
-        resources:
-          requests:
-            storage: 1Gi
 
 ---
 # =========================
