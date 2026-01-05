@@ -52,7 +52,7 @@ deployment_server:
   script:
     - export IMAGE_TAG="development-v$(cat server_image_tag.txt)"
     - export SERVER_IMAGE="${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-server:${IMAGE_TAG}"
-    - envsubst < kubernetes/conductor-dev.yml | kubectl apply -f -
+    - envsubst < kubernetes/conductor-server-dev.yml | kubectl apply -f -
     - kubectl rollout status deployment/conductor-server -n conductor --timeout=180s
   rules:
     - if: '$ROLLBACK == "true"'
@@ -98,7 +98,7 @@ deployment_ui:
   script:
     - export IMAGE_TAG="development-v$(cat ui_image_tag.txt)"
     - export UI_IMAGE="${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-ui:${IMAGE_TAG}"
-    - envsubst < kubernetes/conductor-dev.yml | kubectl apply -f -
+    - envsubst < kubernetes/conductor-ui-dev.yml | kubectl apply -f -
     - kubectl rollout status deployment/conductor-ui -n conductor --timeout=180s
   rules:
     - if: '$ROLLBACK == "true"'
