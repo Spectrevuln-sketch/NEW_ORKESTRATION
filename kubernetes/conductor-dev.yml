@@ -29,7 +29,7 @@ spec:
         - name: conductor-dev-registry-secret
       containers:
         - name: server
-          image: busybox:1.36
+          image: ${SERVER_IMAGE}
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
@@ -90,7 +90,7 @@ spec:
         - name: conductor-dev-registry-secret
       containers:
         - name: ui
-          image: busybox:1.36
+          image: ${UI_IMAGE}
           imagePullPolicy: Always
           ports:
             - containerPort: 80
