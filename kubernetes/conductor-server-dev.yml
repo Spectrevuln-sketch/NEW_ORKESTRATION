@@ -25,6 +25,7 @@ spec:
       labels:
         app: conductor-server
     spec:
+      terminationGracePeriodSeconds: 15
       imagePullSecrets:
         - name: conductor-dev-registry-secret
       containers:
@@ -34,6 +35,10 @@ spec:
           ports:
             - containerPort: 8080
             - containerPort: 9001
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 10"]
           env:
             - name: JAVA_OPTS
               value: "-Dpolyglot.engine.WarnInterpreterOnly=false"
