@@ -25,6 +25,7 @@ spec:
       labels:
         app: conductor-ui
     spec:
+      terminationGracePeriodSeconds: 15
       imagePullSecrets:
         - name: conductor-dev-registry-secret
       containers:
