@@ -19,9 +19,13 @@ variables:
 build_development_server:
   stage: build_development
   before_script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - chmod +x git_buildNumber.sh
+    - test -w . || (echo "Workspace not writable" && exit 1)
+
   script:
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
+    - echo "BUILD_VERSION=$BUILD_VERSION"
     - podman login --username ${HARBOR_USER_NEW} --password ${HARBOR_PASSWORD_NEW} ${REGISTRY_UI}
     - podman build --no-cache -t ${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-server:development-v${BUILD_VERSION} -f docker/server/server.Dockerfile .
     - podman push ${REGISTRY_UI}${IMAGE_NAME_UI}/conductor-server:development-v${BUILD_VERSION}
@@ -61,6 +65,7 @@ deployment_server:
 build_development_ui:
   stage: build_development_ui
   before_script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - chmod +x git_buildNumber.sh
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
     - export CONTAINER_ID=$(podman ps -q --filter "expose=5001")
