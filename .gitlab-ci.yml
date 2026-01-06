@@ -66,6 +66,7 @@ build_development_ui:
   stage: build_development_ui
   before_script:
     - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - chown -R ansible:ansible /home/ansible/builds
     - chmod +x git_buildNumber.sh
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
     - export CONTAINER_ID=$(podman ps -q --filter "expose=5001")
