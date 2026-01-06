@@ -19,10 +19,6 @@ variables:
 build_development_server:
   stage: build_development
   before_script:
-    # - git config --global --add safe.directory "$CI_PROJECT_DIR"
-    # - pwd
-    # - ls -lah
-    # - ls -lah ./git_buildNumber.sh
     - chmod +x git_buildNumber.sh
   script:
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
@@ -47,7 +43,6 @@ deployment_server:
   dependencies:
     - build_development_server
   before_script:
-    # - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - podman system prune -af --volumes || true
   script:
     - export IMAGE_TAG="development-v$(cat server_image_tag.txt)"
@@ -66,9 +61,6 @@ deployment_server:
 build_development_ui:
   stage: build_development_ui
   before_script:
-    # - pwd
-    # - ls -lah
-    # - ls -lah ./git_buildNumber.sh
     - chmod +x git_buildNumber.sh
     - export BUILD_VERSION=$(./git_buildNumber.sh HEAD 2014)
     - export CONTAINER_ID=$(podman ps -q --filter "expose=5001")
